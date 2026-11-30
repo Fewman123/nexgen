@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B4FD0">
+<title>Nexgen — this page needs a bit longer</title>
+<link rel="icon" href="data:,">
+<!--
+  NEXGEN · stub (2026-11-30) · every link of the home page, the logo aside, lands here.
+  Stands on the system of home.html: the same tokens, grid, type roles, .dsc, .btn--accent, the header logo. Nothing new in the system.
+  Placement, desktop (12 cols): descriptor over the heading, column 1 (--dsc-gap) · heading 1–10, two lines ·
+    → --head-gap → the line of text 7–10 (the axis of blocks 4–7 of the home page) → --gap-in → the accent button.
+    The statement pulls up-left, the action down-right, as in block 7 of the home page. The group stands a little above the middle of the window (air: --section-gap above, 1.5 × below, the rest split evenly).
+  Phone / tablet: a plain stack, everything spans the full width.
+  Motion: ONE animation on the page — a soft band of light passes inside the letters of the heading (a gradient clipped to the text),
+    as light over a coated panel. With "reduce motion" the band stands still. background-position is animated on purpose:
+    a gradient clipped to glyphs cannot be moved by transform; it is one heading, a few seconds apart.
+  The joke rests on a line of the client's own site: Ceramic Spray "requires 0 cure time".
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+/* ───────── TOKENS: the subset of home.html this page uses, same names and values ───────── */
+:root {
+  --p-ink: #231F20;
+  --p-white: #FFFFFF;
+  --p-blue: #0B4FD0;
+  --p-s5: 20px; --p-s7: 32px; --p-s8: 40px; --p-s10: 72px; --p-s11: 96px;
+
+  /* designer 30.11: the stub is the bright moment — the page in the brand blue, everything inverted */
+  --bg: var(--p-blue);
+  --text: var(--p-white);
+  --title: color-mix(in srgb, var(--p-white) 84%, var(--p-blue));   /* the heading a step below white, so the light in the letters can be white */
+  --line: rgb(255 255 255 / 0.24);
+  --accent: var(--p-white);                                          /* the button turns: white plate, blue label */
+  --accent-contrast: var(--p-blue);
+  --accent-press: color-mix(in srgb, var(--p-white) 88%, var(--p-blue));
+  --focus: var(--p-white);
+  --shine: var(--p-white);
+
+  --space-2: 8px; --space-5: var(--p-s5);
+  --r-1: 6px;
+  --z-raised: 1; --z-header: 10;
+  --dsc-slash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16C3 15.2 5 13.8 6.3 12 8 9.6 9 7 10.4 4.8 12.4 1.8 16-.2 20 .2 16.4.8 14.4 3.6 13.2 6.4 12 9 11 11.4 9.2 13.2 6.8 15.4 3.4 16 0 16Z'/%3E%3C/svg%3E");
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-press: 160ms; --dur-hover: 150ms;
+
+  --cols: 4; --margin: 16px; --gutter: 12px;
+  --header-h: 58px;
+  --control-h: 48px;
+  --dsc-gap: 10px;
+  --section-gap: var(--p-s10);
+  --head-gap: var(--p-s7);
+  --gap-in: var(--p-s5);
+
+  --font: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --h1-size: calc(100cqw / 10.5); --h1-lh: 1.1; --h1-ls: -0.02em;
+  --body-size: 14px; --body-lh: 1.35; --body-ls: -0.009em;
+  --spec-size: 12px;
+  --label-size: 16px; --label-ls: -0.013em;
+}
+@media (min-width: 768px) {
+  :root { --cols: 8; --margin: 32px; --gutter: 16px; --section-gap: var(--p-s11); --head-gap: var(--p-s8); --header-h: 72px;
+          --h1-size: calc(100cqw / 13); --h1-lh: 1; --h1-ls: -0.026em; }
+}
+@media (min-width: 1200px) {
+  :root { --cols: 12; --margin: 60px; --gutter: 12px; --dsc-gap: 12px; --section-gap: 136px; --head-gap: 42px; --gap-in: 22px;
+          --control-h: 52px;
+          --h1-size: calc(100cqw / 21.5); --h1-ls: -0.03em;
+          --body-size: 16px; --body-lh: 1.3; --body-ls: -0.013em; --spec-size: 13px; }
+}
+@media (min-width: 1800px) {
+  :root { --margin: 80px; --gutter: 15px; --dsc-gap: 16px; --section-gap: 180px; --head-gap: 56px; --gap-in: 30px; --header-h: 80px;
+          --h1-ls: -0.034em;
+          --body-size: 17px; --body-ls: -0.015em; }
+}
+
+/* ───────── BASE (as home.html) ───────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font); font-stretch: 100%; font-weight: 400;
+  font-size: var(--body-size); line-height: var(--body-lh); letter-spacing: var(--body-ls);
+  -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
+}
+img { max-width: 100%; height: auto; display: block; }
+h1, p { margin: 0; padding: 0; }
+a { color: inherit; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.wrap { width: min(100%, 1920px); margin-inline: auto; padding-inline: var(--margin); container-type: inline-size; }
+.grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
+.t-h1 { font-stretch: 75%; font-weight: 600; text-wrap: balance; font-size: var(--h1-size); line-height: var(--h1-lh); letter-spacing: var(--h1-ls); }
+
+.btn { position: relative; z-index: var(--z-raised); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+       min-height: var(--control-h); padding: 0 var(--space-5); border-radius: var(--r-1);
+       font-size: var(--label-size); letter-spacing: var(--label-ls); font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap;
+       transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-hover) ease; }
+.btn:active { transform: scale(0.96); }
+.btn--accent { background: var(--accent); color: var(--accent-contrast); }
+@media (hover: hover) and (pointer: fine) { .btn--accent:hover { background: var(--accent-press); } }
+
+.dsc { font-family: var(--font-mono); font-size: var(--spec-size); font-weight: 500; line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase;
+       color: var(--text); white-space: nowrap; text-box: trim-both cap alphabetic; }
+.dsc::before { content: ""; display: inline-block; margin-right: 0.65em; width: 2.3cap; height: 1.8cap; vertical-align: -0.4cap; background: var(--text);
+               -webkit-mask: var(--dsc-slash) center / 100% 100% no-repeat; mask: var(--dsc-slash) center / 100% 100% no-repeat; }
+
+/* header: the logo of the home page, nothing else — this page has one way out */
+.header { position: relative; z-index: var(--z-header); background: var(--bg); }
+.header::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); pointer-events: none; }
+.header__row { display: flex; align-items: center; justify-content: space-between; gap: var(--gutter); height: var(--header-h); }
+.header__note { white-space: normal; text-align: right; }
+.logo { position: relative; display: block; flex: none; }
+.logo::after { content: ""; position: absolute; inset: -9px 0; }
+.logo img { height: 26px; width: auto; }
+@media (min-width: 1200px) { .logo img { height: 30px; } }
+
+/* ───────── THE PAGE ───────── */
+.stub { min-height: calc(100svh - var(--header-h)); align-content: center;
+        padding-block: var(--section-gap) calc(var(--section-gap) * 1.5); }   /* the group stands a little above the middle of the window */
+.stub > * { grid-column: 1 / -1; }
+.stub__dsc { margin-bottom: var(--dsc-gap); }
+/* the box keeps room for the descenders of the last line: the gradient is painted only inside the box */
+.stub__title { justify-self: start; padding-bottom: 0.14em; margin-bottom: -0.14em; color: var(--title); }
+.nw { white-space: nowrap; }   /* not &nbsp;: at width 75 the no-break space keeps the full width and reads as a double space */
+.stub__text { margin-top: var(--head-gap); max-width: 36em; }
+.stub__cta { margin-top: var(--gap-in); justify-self: start; }
+@media (min-width: 1200px) {
+  .stub__title { grid-column: 1 / span 10; text-wrap: nowrap; }
+  .stub__text, .stub__cta { grid-column: 7 / span 4; }
+}
+
+/* the shine: a gradient clipped to the glyphs; the band leans as the stroke of the logo */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .stub__title {
+    background: linear-gradient(110deg, var(--title) 45%, var(--shine) 49.6%, var(--shine) 50.4%, var(--title) 55%) 62% 0 / 300% 100% no-repeat var(--title);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stub__title { animation: shine 5.6s ease-in-out 0.7s infinite backwards; }
+}
+/* 100% → 0%: the band enters from the left and leaves on the right, then the heading rests in plain ink */
+@keyframes shine { 0% { background-position-x: 100%; } 42%, 100% { background-position-x: 0%; } }
+@media (forced-colors: active) {
+  .stub__title { background: none; -webkit-text-fill-color: currentColor; animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: background-color var(--dur-hover) ease; }
+  .btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__row">
+    <a class="logo" href="index.html" aria-label="Nexgen home">
+      <img src="home-assets/logo-nexgen-white-mono.png" width="2329" height="787" alt="Nexgen">
+    </a>
+    <p class="dsc header__note">Like the direction? Let’s buff out the rest together</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid stub">
+    <p class="dsc stub__dsc">Redesign concept</p>
+    <h1 class="t-h1 stub__title">Ceramic Spray needs zero <span class="nw">cure time.</span><br>This page needs <span class="nw">a bit longer.</span></h1>
+    <p class="stub__text">This is a redesign concept: the homepage shows the new direction, and the other pages come with the full redesign.</p>
+    <a class="btn btn--accent stub__cta" href="index.html" id="back">Back to the homepage</a>
+  </div>
+</main>
+
+<script>
+/* back to where the visitor left the home page; opened directly (no history) — the plain link to home.html works */
+document.getElementById('back').addEventListener('click', function (e) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  if (history.length > 1) { e.preventDefault(); history.back(); }
+});
+</script>
+</body>
+</html>

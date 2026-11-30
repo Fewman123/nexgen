@@ -1,0 +1,2110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Nexgen — Detail like a pro</title>
+<link rel="icon" href="data:,">
+<!--
+  NEXGEN · home · final (2026-11-30) · the designer's choices are fixed in the code; the levers panel and every variant that was not chosen are deleted.
+  What is fixed (desktop 1920 / 1440):
+    grid 12 columns, margins 80, gutter 15 at 1920 · spacing: between blocks 180, inside a group 30, between groups 50, heading → content 56, best sellers head → cards 40;
+      1440 (1200–1799): the same × 0.75 (see GRID AND SPACING below) ·
+    descriptor: the stroke of the logo as a slash · accent: "New blue" #0B4FD0 ·
+    VIP banner: big type + the bottle; the renewal terms are a line in the left column under the price, an "i" opens the rest ·
+    Shop menu: closed until "Shop" is hovered or pressed.
+  The blocks: block 4 — the figures · block 5b — partner logos, one grey at rest, own colour / full ink on hover · block 6b — the VIP banner ·
+    block 7 — the statement, a square tile of two columns (11–12), two links on the lines of columns 7 and 9 ·
+    footer — brand + newsletter + socials 1–4, Shop 7–8, Help 9–10, Company 11–12, the support address in the legal line ·
+    header — sticky, hides on the way down, a hairline under it · Shop menu — see the CSS note "3b. SHOP MENU"; the phone menu is not drawn.
+  Block 7 and the footer on phone and tablet: a plain stack for now.
+  Assets: home-assets/ (partner logos: logo-*-hq.png, one ink on transparent, cleaned of the upscaler haze, and logo-*-color.png, official colour files, cropped to the drawing;
+    spray-hero-cut.png = the bottle alone, 1079 × 2367, for the VIP banner).
+  Promo bar + header + the home blocks:
+    1 First screen · 2 Pick by job (+ guides) · 3 Best sellers ·
+    4 Why Nexgen · 5 Reviews · 5b Partners · 6 No surprises · 6b VIP banner · 7 Final call · footer.
+  Everything stands on the system below; no new button kinds or tags.
+  A block is never taller than 900 px at 1920, the first screen aside (block 2: --step-h, the fixed card height).
+
+  ═══ SYSTEM FOR BLOCKS 4–6 (reuse, do not redraw) ═══════════════════════════════════════════════
+
+  BUTTONS — exactly three kinds on the whole site
+    1  .link          leads to another page. Ink text + the diagonal arrow (#i-arrow-out, as on the tiles), one underline under the whole button, arrow included.
+                      <a class="link" href="stub.html">Shipping &amp; returns <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+                      Any "→" is this kind. No blue text links, no grey plates with an arrow.
+    2  .btn.btn--quiet    secondary: grey fill (--surface-sunken; on a sunken panel .on-sunken makes it white,
+                          on a product photo it goes one step darker by itself)
+    3  .btn.btn--accent   main action: accent fill (--accent), text --accent-contrast
+    Shapes (modifiers of 2 and 3, not new kinds):
+       .btn--small  44 high · .btn--block  full width · .btn--icon  40 square, icon only (needs aria-label) ·
+       .btn--tile   the big "Add all" tile = kind 3 in another shape (a full-width button below 1200)
+    "Added" state: put .btn__idle and .btn__done inside; the script toggles .is-added.
+    Cart: a container with data-item data-name data-size data-price data-img; inside it a button with data-add.
+          A set: <button data-add-all="set-id"> adds every [data-item] of #set-id.
+
+  TAG — one style:  <p class="tag">Our best seller</p>
+    black plate (--surface-inverse), mono capitals, hexagon marker (--accent-on-inverse). No light or coloured variants.
+
+  HEXAGON — every marker that used to be a dot: clip-path: var(--hex) on a box with aspect-ratio 0.866.
+    Ready-made: .tag::before · .stepno::before ("⬢ STEP 01") · .tab::before (active tab). Icon: <use href="#i-hex"/>.
+
+  DESCRIPTOR — the small label "what this block is about":  <p class="dsc">Why Nexgen</p>
+    Mono capitals, --spec-size. Stands in column 1; its capitals are level with the capitals of the block heading:
+    give BOTH  text-box: trim-both cap alphabetic  and  align-self: start  (see .jobs__dsc / .jobs__title).
+    Always on. The mark is the stroke of the logo "X" as a slash, in the accent; .dsc::before draws it — nothing to add in the markup.
+
+  GRID AND SPACING — CSS variables on :root, set once per width (the designer's final choice; nothing is read from the browser or switched on <html>).
+    Use them and a new block stands on the same steps with no extra code:
+      --cols --margin --gutter      grid of the current width;  --col = one column (inside .wrap only)
+      --section-gap                 between blocks: .section already has it as padding-top
+      --head-gap                    block heading → content
+      --gap-groups                  between groups inside a block   (ladder: the farthest)
+      --gap-in                      inside a group                  (ladder: nearer)
+      (the gutter)                  between cards of one row        (ladder: the nearest)
+      --hits-gap                    best sellers only: head → cards
+    Final values by width:        phone   768    1440   1920      (1920: set by the designer; 1440 (1200–1799) = × 0.75, even)
+      --cols                        4      8      12     12
+      --margin                     16     32      60     80
+      --gutter                     12     16      12     15
+      --section-gap                72     96     136    180
+      --head-gap                   32     40      42     56
+      --gap-groups                 32     40      38     50
+      --gap-in                     20     20      22     30
+      --hits-gap                   24     24      30     40
+
+  ═══════════════════════════════════════════════════════════════════════════════════════════════
+
+  GRID (mobile-first; block edges sit on column lines)
+  ┌────────────┬──────┬────────┬────────┬───────────────────────────────────────────┐
+  │ width      │ cols │ margin │ gutter │ column width                              │
+  ├────────────┼──────┼────────┼────────┼───────────────────────────────────────────┤
+  │ 360        │  4   │  16    │  12    │ 73                                        │
+  │ 390        │  4   │  16    │  12    │ 80.5                                      │
+  │ 768–1199   │  8   │  32    │  16    │ 74 @768                                   │
+  │ 1200–1799  │ 12   │  60    │  12    │ 99 @1440    (60 = 80 × 1440 / 1920)       │
+  │ ≥1800      │ 12   │  80    │  15    │ 132.9 @1920 (container capped at 1920)    │
+  └────────────┴──────┴────────┴────────┴───────────────────────────────────────────┘
+  Placement, desktop (12 cols):
+    promo bar full bleed, text centred in the container
+    header   logo 1–2 · nav from 3 · actions end at 12
+    Shop menu (under the header, opened by "Shop")  tab list 1–3 (as tall as the panel) · a vertical hairline · from column 4: section name + "Shop all" link on the top line of the list,
+             four small product cards (.hit--s: photo 1:1, name left, price right, "+" on the photo) on its bottom line; the panel is about 60% of the window
+    block 1  headline 1–8 (one line) · lead 10–12, capitals level with the headline capitals ·
+             media 1–12 down to the fold · product card ON the media, top-left:
+             width = 1/5 of the content width, inset = --pad (the card follows the media, not the columns)
+    block 2  descriptor from column 1 · right half 7–12: heading, intro + "All guides" link, tab list
+             nearness in the head: (heading → 0.8 × --gap-groups → (intro → 0.8 × --gap-in → link)) → --gap-groups → tab list
+                                   at 1920: 24 < 40 < 50 — three levels that follow the spacing steps
+             then, full width, a ladder of nearness:
+               tab list → --gap-groups → ONE row = set description (left) + "Read the … guide" link (right)
+                        → --gap-in → step cards + the "Add all" tile, all of one height, a gutter apart
+               2 steps  card 1–5 · card 6–10 · tile 11–12
+               1 item   card 1–6 · tile 7–8; the card has no "+ Add" of its own, the tile is the only button
+               3 steps  three equal cards + tile of 2 columns; a card narrower than 420 px turns vertical (photo on top)
+    block 3  descriptor left (the h2 stays for screen readers), "Shop all" ends at 12
+             → --hits-gap → four cards, 3 cols each: no button in the body, the whole card is the link;
+             on the photo: rating tag top-left, square "+" (adds the usual size) top-right
+    blocks 4, 5, 6 share one axis (.axis): descriptor in column 1, content from column 7
+    block 4  descriptor 1 · manifest 7–12, capitals level with the descriptor
+             → --head-gap → figures 2×2, 3 cols each: figure (--fig-size = 1.5 × h1, bold, its foot cut by the line) · hairline · mono caption; rows --gap-groups apart
+    block 5  two bands between two equal hairlines (see the CSS note of the block): head row (descriptor "Reviews · 4.52 from 2,216") · hairline ·
+             left cell 1–6: counter on top, square photo at the bottom (--rev-photo = 7.3 × the review size) · divider at the end of column 6 ·
+             right cell 7–12: name + source (mono) on top, hexagon top-right, the whole review (--quote-size) at the bottom, its last baseline on the bottom of the photo ·
+             hairline · arrows centred under the frame
+    block 5b heading centred (h2 size from 768) → --head-gap → tape of logos, full bleed, --gap-in inside; a short vertical line between logos
+    block 6  descriptor 1 · heading 7–12 → --head-gap → three rows 7–12: number 7 · name 8–9 · term 10–12 → --gap-in → link from 7
+    block 7  descriptor over the statement 1–8 · square tile 11–12, its top on the last baseline of the statement · links on the lines of 7 and 9, on the tile's bottom · hairline
+    footer   logo + newsletter + socials 1–4 · Shop 7–8 · Help 9–10 · Company 11–12 · legal line 1–12 (with the support address)
+    block 6b dark panel 1–12 (padding --gap-in): descriptor 1–6 · the big line 1–12 with the bottle over it · price 1–6 and the renewal terms 1–3 under it ·
+             three benefits 10–12 and the accent button under them, as wide as the table. See the CSS note of the block
+  Phone (4 cols): everything spans 1–4; step cards stack and the tile becomes a full-width button;
+    best sellers scroll sideways, card = 3 cols.
+    block 4 figures stay 2×2 (2 cols each); block 5: photo 1–2, counter top-right, hairline, name, review, hairline, arrows;
+    block 6 rows: number, then name over the term; block 6b: one column, the button full width.
+
+  TYPE  Instrument Sans (width 75 for headings, 100 for text) + IBM Plex Mono for specs and figures
+    h1       34 @390 · 31 @360 · 54 @768 · 61 @1440 · 82 @1920
+    h2       32 phone · 48 @1440 · 60 @1920
+    h3       20 phone · 24 @1440 · 28 @1920
+    figure   1.5 × h1 (block 4: the cut by the line needs mass) · review  24 phone · 34 @1440 · 44 @1920 (block 5) — both asked for by the designer, round 6
+    body     14 phone/tablet · 16 @1440 · 17 @1920
+    small    13 phone · 14 desktop
+    spec     mono 12 phone · 13 desktop (sizes, step labels, sources, percentages, descriptors)
+
+  ACCENT — one colour, variables only (no blue is written anywhere outside the tokens)
+    --accent            fills: accent buttons, promo bar, "Add all" tile, cart counter, hexagon markers, descriptor slash
+    --accent-contrast   text on the fill
+    --accent-on-inverse hexagon on the black tag
+    The accent is never text: links and prices are ink.
+    "New blue" #0B4FD0, white text on the fill (6.9:1). The logo: logo-nexgen-blue.png.
+    Blue marks an action, a choice, an order or the brand. It is never a background for its own sake.
+
+  OTHER COMPONENTS
+    .pcard   product card: the CARD carries the line, the photo sits flush and has no line of its own
+    .cover   the link inside a card that makes the whole card clickable; buttons stay above it
+    .stepno  "⬢ STEP 01" label
+    .added   the "added to cart" bar at the bottom
+    radii 4 / 6 / 8 · thin lines only where they group
+
+  Designer notes on the page (yellow, dashed) are in Russian on purpose: they are not site copy.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+/* ───────────────────────── 1. TOKENS ───────────────────────── */
+:root {
+  --p-ink: #231F20;            /* logo letters */
+  --p-white: #FFFFFF;
+  --p-gray-50: #F3F4F6;        /* = background of the product photo series */
+  --p-gray-100: #E7E9EC;
+  --p-gray-600: #5C6368;
+  --p-slate-700: #3E4B53;
+  --p-blue: #0B4FD0;           /* the accent ("New blue") */
+  --p-note: #FFF1B8;
+  --p-s1: 4px; --p-s2: 8px; --p-s3: 12px; --p-s4: 16px; --p-s5: 20px; --p-s6: 24px;
+  --p-s7: 32px; --p-s8: 40px; --p-s9: 56px; --p-s10: 72px; --p-s11: 96px; --p-s12: 128px; --p-s13: 176px;
+
+  /* colour */
+  --bg: var(--p-white);
+  --surface: var(--p-white);
+  --surface-sunken: var(--p-gray-50);
+  --surface-pressed: var(--p-gray-100);
+  --surface-inverse: var(--p-ink);
+  --surface-inverse-raised: color-mix(in srgb, var(--p-ink) 92%, var(--p-white));   /* a window on the inverse surface (VIP terms): one step lighter */
+  --media-stub: var(--p-slate-700);
+  --text: var(--p-ink);
+  --text-muted: var(--p-gray-600);          /* 6.1:1 on white, 5.6:1 on sunken */
+  --text-inverse: var(--p-white);
+  --text-inverse-muted: rgb(255 255 255 / 0.72);   /* 9:1 on the inverse surface */
+  --line-inverse: rgb(255 255 255 / 0.2);
+  --line: rgb(35 31 32 / 0.16);
+  --line-strong: var(--p-ink);
+  --scrim: rgb(35 31 32 / 0.28);            /* the page under the open Shop menu: darker, still read */
+  --accent: var(--p-blue);
+  --accent-contrast: var(--p-white);
+  --accent-on-inverse: color-mix(in srgb, var(--accent) 55%, var(--p-white));
+  --accent-press: color-mix(in srgb, var(--accent) 84%, #000);
+  --note-bg: var(--p-note);
+  --focus: var(--p-ink);
+
+  /* space */
+  --space-1: var(--p-s1); --space-2: var(--p-s2); --space-3: var(--p-s3); --space-4: var(--p-s4);
+  --space-5: var(--p-s5); --space-6: var(--p-s6); --space-7: var(--p-s7); --space-8: var(--p-s8);
+  --space-9: var(--p-s9);
+  --pad: var(--p-s3);
+  --card-pad: var(--p-s3);                   /* inner padding of every product card */
+  --fold-pad: var(--p-s4);                   /* air under the first screen */
+  --dsc-gap: 10px;                           /* a descriptor standing OVER its heading (block 7): baseline → capitals of the heading. Round 11: 12 at 1440, 16 at 1920 —
+                                                a caption to the heading: nearer than "inside a group" (--gap-in), yet not glued to a 60 px line */
+  --foot-gap: var(--p-s10);                  /* the closing hairline of block 7 → the footer */
+  /* SPACING STEPS (set per width below; blocks only read them) */
+  --section-gap: var(--p-s10);               /* between blocks */
+  --head-gap: var(--p-s7);                   /* block heading → content */
+  --gap-in: var(--p-s5);                     /* ladder, step 2: inside a group (description row → its cards) */
+  --gap-groups: var(--p-s7);                 /* ladder, step 3: between groups (tab list → description + cards) */
+  --hits-gap: var(--p-s6);                   /* best sellers: head → cards */
+                                             /* ladder, step 1 is the gutter: card ↔ card ↔ tile */
+
+  /* radius: small and exact */
+  --r-0: 4px;                                /* chips, tags */
+  --r-1: 6px;                                /* buttons */
+  --r-2: 8px;                                /* cards, media, panels */
+
+  --shadow-raised: 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.14);
+  --shadow-float: 0 2px 4px rgb(0 0 0 / 0.06), 0 12px 32px rgb(35 31 32 / 0.14);
+  --z-raised: 1; --z-header: 10; --z-toast: 20;
+
+  /* marks */
+  --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);   /* on a box of aspect 0.866 = a regular hexagon */
+  /* honeycomb in hairlines, one tile 46 × 78 (cell side 26); the vertical lines stand on whole pixels. Used as a mask */
+  --hex-net: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='78' viewBox='0 0 46 78'%3E%3Cpath fill='none' stroke='%23000' d='M-11.5 0 11.5 13 34.5 0 57.5 13M11.5 13v26M-11.5 52 11.5 39 34.5 52 57.5 39M34.5 52v26'/%3E%3C/svg%3E");
+  --hex-net-ink: 0.07;                       /* how much of the white the lines take: felt, not read (white text on a line is still 12:1) */
+  --dsc-slash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16C3 15.2 5 13.8 6.3 12 8 9.6 9 7 10.4 4.8 12.4 1.8 16-.2 20 .2 16.4.8 14.4 3.6 13.2 6.4 12 9 11 11.4 9.2 13.2 6.8 15.4 3.4 16 0 16Z'/%3E%3C/svg%3E");
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-press: 160ms; --dur-hover: 150ms; --dur-swap: 180ms; --dur-enter: 240ms; --dur-exit: 150ms;
+
+  /* grid */
+  --cols: 4; --margin: 16px; --gutter: 12px;
+  --col: calc((100cqw - (var(--cols) - 1) * var(--gutter)) / var(--cols));
+  --bar-h: 36px;
+  --header-h: 58px;
+  --control-h: 48px;
+  --plate-ratio: 588 / 724;
+
+  /* type */
+  --font: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --h1-size: calc(100cqw / 10.5); --h1-lh: 1.1; --h1-ls: -0.02em;
+  --h2-size: 32px;    --h2-lh: 1.1;   --h2-ls: -0.019em;
+  --h3-size: 20px;    --h3-lh: 1.15;  --h3-ls: -0.01em;
+  --fig-size: calc(var(--h1-size) * 1.5);                     /* block 4: the figures (the designer, round 6) */
+  --quote-size: 24px; --quote-lh: 1.12; --quote-ls: -0.014em; /* block 5: the review (the designer, round 6) */
+  --body-size: 14px;  --body-lh: 1.35; --body-ls: -0.009em;
+  --small-size: 13px; --small-lh: 1.35; --small-ls: -0.007em;
+  --spec-size: 12px;
+  --tag-size: 11px;
+  --label-size: 16px; --label-ls: -0.013em;
+  --hit-s-size: var(--label-size);           /* the small product card (Shop menu): name and price */
+}
+@media (min-width: 768px) {
+  :root { --cols: 8; --margin: 32px; --gutter: 16px; --fold-pad: var(--p-s7); --section-gap: var(--p-s11); --head-gap: var(--p-s8);
+          --gap-groups: var(--p-s8);
+          --header-h: 72px; --bar-h: 40px;
+          --h1-size: calc(100cqw / 13); --h1-lh: 1; --h1-ls: -0.026em; }
+}
+@media (min-width: 1200px) {
+  /* spacing at 1440 = the designer's 1920 values × 0.75, rounded to an even number */
+  :root { --cols: 12; --margin: 60px; --gutter: 12px; --card-pad: var(--p-s4); --fold-pad: var(--p-s8); --foot-gap: var(--p-s9); --dsc-gap: 12px; --section-gap: 136px; --head-gap: 42px;
+          --gap-in: 22px; --gap-groups: 38px; --hits-gap: 30px;
+          --quote-size: 34px; --quote-lh: 1.1; --quote-ls: -0.019em;
+          --control-h: 52px;
+          --h1-size: calc(100cqw / 21.5); --h1-ls: -0.03em;
+          --h2-size: 48px; --h2-lh: 1; --h2-ls: -0.026em;
+          --h3-size: 24px; --h3-ls: -0.013em;
+          --body-size: 16px; --body-lh: 1.3; --body-ls: -0.013em;
+          --small-size: 14px; --small-ls: -0.009em; --spec-size: 13px; --tag-size: 12px; }
+}
+@media (min-width: 1800px) {
+  /* spacing at 1920: the designer's final values */
+  :root { --margin: 80px; --gutter: 15px; --foot-gap: var(--p-s10); --dsc-gap: 16px; --hit-s-size: 20px; --section-gap: 180px; --head-gap: 56px; --gap-in: 30px; --gap-groups: 50px; --hits-gap: 40px;
+          --quote-size: 44px; --quote-lh: 1.08; --quote-ls: -0.024em; --step-h: 236px; --header-h: 80px; --pad: var(--p-s4); --card-pad: var(--p-s5); --fold-pad: var(--p-s9);
+          --h1-ls: -0.034em;
+          --h2-size: 60px; --h2-ls: -0.03em;
+          --h3-size: 28px; --h3-ls: -0.016em;
+          --body-size: 17px; --body-ls: -0.015em; }
+}
+
+/* ───────────────────────── 2. BASE ───────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font); font-stretch: 100%; font-weight: 400;
+  font-size: var(--body-size); line-height: var(--body-lh); letter-spacing: var(--body-ls);
+  -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
+}
+img, svg, video { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, h4, p, ul, ol, dl, dt, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+         -webkit-tap-highlight-color: transparent; user-select: none; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.wrap { width: min(100%, 1920px); margin-inline: auto; padding-inline: var(--margin); container-type: inline-size; }
+.grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
+
+/* type roles */
+.t-h1, .t-h2, .t-h3 { font-stretch: 75%; font-weight: 600; text-wrap: balance; }
+.t-h1 { font-size: var(--h1-size); line-height: var(--h1-lh); letter-spacing: var(--h1-ls); }
+.t-h2 { font-size: var(--h2-size); line-height: var(--h2-lh); letter-spacing: var(--h2-ls); }
+.t-h3 { font-size: var(--h3-size); line-height: var(--h3-lh); letter-spacing: var(--h3-ls); }
+.t-small { font-size: var(--small-size); line-height: var(--small-lh); letter-spacing: var(--small-ls); }
+.muted { color: var(--text-muted); }
+.num { font-variant-numeric: tabular-nums; }
+/* the bottle-label voice: specs, figures, sources */
+.mono { font-family: var(--font-mono); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.spec { font-family: var(--font-mono); font-size: var(--spec-size); line-height: 1.35; letter-spacing: 0; }
+.spec--key { text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon--fill { fill: currentColor; stroke: none; }
+
+/* ── BUTTONS: three kinds for the whole site ──
+   1 .link         leads to another page: ink text + the diagonal arrow, ONE underline under the whole thing, arrow included
+   2 .btn--quiet   secondary: grey fill
+   3 .btn--accent  main action: accent fill
+   shapes: --small · --block · --icon (square, icon only) · --tile (the big "Add all" tile: kind 3 in another shape) */
+.link { position: relative; display: inline-block; font-weight: 500; color: var(--text); text-decoration: none; white-space: nowrap;
+        text-box: trim-both cap alphabetic; }                          /* the box is the letters: capital top → baseline, so groups end flat */
+.link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: currentColor; }   /* hangs under the baseline, arrow included */
+.link::before { content: ""; position: absolute; inset: -16px 0; }     /* hit area 44 */
+.link:focus-visible { outline-offset: 9px; }                           /* the ring goes round the underline too */
+.link .icon { display: none; }   /* designer 30.11: black link buttons carry no arrow — the underline says "link"; the ↗ stays only on the blue tile */
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .icon { transform: translate(2px, -2px); }   /* the arrow goes where it points */
+}
+
+.btn { position: relative; z-index: var(--z-raised); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+       min-height: var(--control-h); padding: 0 var(--space-5); border-radius: var(--r-1);
+       font-size: var(--label-size); letter-spacing: var(--label-ls); font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap;
+       transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-hover) ease; }
+.btn:active { transform: scale(0.96); }
+.btn--accent { background: var(--accent); color: var(--accent-contrast); }
+.btn--quiet { background: var(--surface-sunken); color: var(--text); }
+.btn--small { min-height: 44px; padding: 0 var(--space-4); }
+.btn--block { width: 100%; }
+.btn--icon { width: 40px; min-height: 40px; padding: 0; }
+.btn--icon::after { content: ""; position: absolute; inset: -2px; }
+.on-sunken .btn--quiet, .btn--quiet.on-sunken { background: var(--surface); }
+.photo .btn--quiet { background: var(--surface-pressed); }            /* on a product photo the grey goes one step down, or it melts into the plate */
+@media (hover: hover) and (pointer: fine) {
+  .btn--accent:hover { background: var(--accent-press); }
+  .btn--quiet:hover { background: var(--surface-pressed); }
+  .photo .btn--quiet:hover { background: color-mix(in srgb, var(--surface-pressed) 88%, var(--p-ink)); }
+}
+.btn__idle { display: inline-flex; align-items: center; gap: var(--space-2); }
+.btn__done { display: none; }
+.is-added > .btn__idle { display: none; }
+.is-added > .btn__done { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+/* product card logic, one for the whole page: the CARD carries the line, the photo sits flush inside it and has no line of its own */
+.pcard { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2); overflow: hidden; }
+.photo { position: relative; background: var(--surface-sunken); overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo--blend img { mix-blend-mode: multiply; object-fit: contain; }
+/* the whole card leads to the product page; buttons stay above the cover */
+.cover { text-decoration: none; }
+.cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.cover:focus-visible { outline: 0; }
+.cover:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) {
+  .pcard { transition: border-color var(--dur-hover) ease; }
+  .pcard:hover { border-color: var(--line-strong); }
+}
+
+.rating { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+.rating .icon { width: 14px; height: 14px; }
+.rating b { font-weight: 600; }
+.size { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.size .mono { padding: 1px 6px; border: 1px solid var(--line); border-radius: var(--r-0); font-size: var(--spec-size); }
+
+/* TAG: one style — black plate, mono caps, hexagon marker */
+.tag { display: inline-flex; align-items: center; gap: 7px; padding: 4px 8px; border-radius: var(--r-0);
+       background: var(--surface-inverse); color: var(--text-inverse);
+       font-family: var(--font-mono); font-size: var(--tag-size); font-weight: 500; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+/* hexagon marker, shared by the tag, the step label and the active tab */
+.tag::before, .stepno::before, .tab::before { content: ""; flex: none; height: 10px; aspect-ratio: 0.866; clip-path: var(--hex); background: var(--accent); }
+.tag::before { background: var(--accent-on-inverse); }
+/* "⬢ STEP 01" */
+.stepno { display: inline-flex; align-items: center; gap: var(--space-2); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+
+/* DESCRIPTOR: a small label "what this block is about". One element: <p class="dsc">Pick by job</p>
+   It stands in column 1; its capitals sit level with the capitals of the block heading (both are trimmed to the capital height).
+   Always on; the mark is the stroke of the logo "X" as a slash, in the accent:   / PICK BY JOB */
+.dsc { font-family: var(--font-mono); font-size: var(--spec-size); font-weight: 500; line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase;
+       color: var(--text); white-space: nowrap; text-box: trim-both cap alphabetic; }
+.dsc::before { content: ""; display: inline-block; margin-right: 0.65em; width: 2.3cap; height: 1.8cap; vertical-align: -0.4cap; background: var(--accent);
+               -webkit-mask: var(--dsc-slash) center / 100% 100% no-repeat; mask: var(--dsc-slash) center / 100% 100% no-repeat; }
+
+/* designer layer: notes — loud on purpose, never mistaken for UI */
+.note { padding: var(--space-3) var(--space-4); background: var(--note-bg); color: var(--text);
+        border: 1px dashed var(--line-strong); border-radius: var(--r-0);
+        font-size: var(--small-size); line-height: var(--small-lh); letter-spacing: 0; }
+.note b { font-weight: 600; }
+.note--fill { display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; border-radius: 0; border: 0; outline: 1px dashed var(--line-strong); outline-offset: -8px; }
+
+/* ───────────────────────── 3. PROMO BAR + HEADER ───────────────────────── */
+.promo { display: block; background: var(--accent); color: var(--accent-contrast); text-decoration: none; }
+.promo__row { display: flex; align-items: center; justify-content: center; gap: var(--space-3); min-height: var(--bar-h);
+              font-size: var(--small-size); line-height: 1.2; letter-spacing: 0; text-align: center; }
+.promo b { font-weight: 500; }
+.promo__tag { padding: 3px 8px; border-radius: var(--r-0); background: var(--accent-contrast); color: var(--accent); font-weight: 600; white-space: nowrap; }
+.promo .icon { width: 16px; height: 16px; }
+.promo:focus-visible { outline-color: var(--accent-contrast); outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) { .promo { transition: background-color var(--dur-hover) ease; } .promo:hover { background: var(--accent-press); } }
+
+.header { position: relative; z-index: var(--z-header); background: var(--bg); }
+.header::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); pointer-events: none; }   /* inside --header-h: the first screen keeps its height */
+.header__row { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: var(--gutter); }
+.logo { position: relative; display: block; flex: none; }
+.logo::after { content: ""; position: absolute; inset: -9px 0; }
+.logo img { height: 26px; width: auto; }
+.nav { display: none; }
+.header__actions { display: flex; align-items: center; gap: var(--space-4); }
+.iconbtn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+           min-width: 34px; height: 34px; border-radius: var(--r-1); text-decoration: none; font-weight: 500; }
+.iconbtn::after { content: ""; position: absolute; inset: -5px; }
+.iconbtn--label { padding: 0 var(--space-3); background: var(--surface-sunken); }
+.cart__count { min-width: 20px; height: 20px; padding: 0 var(--space-1); border-radius: 10px; background: var(--accent); color: var(--accent-contrast);
+               font-family: var(--font-mono); font-size: 11px; font-weight: 500; line-height: 20px; text-align: center; letter-spacing: 0; }
+.only-desktop { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .iconbtn { transition: background-color var(--dur-hover) ease; }
+  .iconbtn:hover { background: var(--surface-pressed); }
+}
+@media (min-width: 1200px) {
+  .header__row { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+  .logo { grid-column: 1 / span 2; justify-self: start; }
+  .logo img { height: 30px; }
+  .nav { display: flex; grid-column: 3 / span 7; gap: var(--space-7); }
+  .nav a, .nav__btn { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; font-weight: 500; text-decoration: none; }
+  .nav__btn .icon { width: 16px; height: 16px; }
+  .nav__btn[aria-expanded="true"] .icon { transform: scaleY(-1); }
+  .header__actions { grid-column: 10 / -1; justify-self: end; }
+  .only-desktop { display: inline-flex; }
+  .only-phone { display: none; }
+  /* round 9: the header stays at the top; it leaves on the way down (the page is read) and comes back on the way up (the visitor wants to go somewhere).
+     transform only; coming back is slower than leaving; focus inside always brings it back. The script only sets .is-away, see "header" there. */
+  .header { position: sticky; top: 0; transition: transform var(--dur-enter) var(--ease-out); }
+  .header.is-away:not(:focus-within):not(.is-menu) { transform: translateY(-100%); transition-duration: var(--dur-swap); }
+}
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  .nav a, .nav__btn > span { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.3em;
+           transition: text-decoration-color var(--dur-hover) ease; }
+  .nav a:hover, .nav__btn:hover > span { text-decoration-color: currentColor; }
+}
+.nav__btn[aria-expanded="true"] > span { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+
+/* ───────────────────────── 3b. SHOP MENU (round 11, desktop only; geometry: Placebo) ─────────────────────────
+   The same gesture as block 2: a list on the left, the answer on the right.
+   A panel under the header, as wide as the page, on the page white, closed by the hairline of the system; about 60% of the window (capped, so a tall screen does not stretch the list).
+     left, columns 1–3   the tab list of block 2 (.tab: rows on hairlines, the hexagon on the active one); its rows share the height of the panel
+     between             one vertical hairline, --gap-in from the list and --gap-in from the cards: it touches no line of the list (the divider of block 5)
+     right, from 4       no plate. The section name (h2) with the "Shop all …" link (.link) on its baseline: capitals on the top line of the list;
+                         four product cards: their bottom on the bottom line of the list. All eight sections lie in one cell, so the panel never changes height.
+   The card is THE product card of the site (.hit + .pcard + .cover, block 3) in its small size, .hit--s: square photo, one row "name — price", the grey "+" on the photo,
+   the rating tag only where the site gives a rating. No second card style, no "↗" mark.
+   A product the site has no photograph of gets a drawing (.ill): one manner for all — a 1.5 line (the weight of the icons) on the plate grey, one detail in the accent,
+   the grade of a compound in the mono face.
+   Shown at once from the keyboard, with a 120 ms fade for the pointer; hidden at once. The script only sets .is-menu on the header. */
+.hit--s .hit__photo { aspect-ratio: 1; }
+.hit--s .hit__tag { top: var(--space-3); left: var(--space-3); }
+.hit .hit__add { display: none; }   /* designer 30.11: no quick "+" on product cards (menu and best sellers) — the whole card leads to the product page */
+/* Shop menu rows come FROM the cards (30.11): a card is 6 tab rows (square photo + name line), the heading zone 2 rows,
+   so the list of 8 tabs ends exactly where the cards end and every card top sits on a tab line. Not a round 50 px:
+   8 × 50 = 400 px is shorter than heading + gap + a square-photo card (≈ 520 px at 1920). */
+.smenu__in { container-type: inline-size; }
+.smenu__in > * { --colw: calc((100cqi - 11 * var(--gutter)) / 12);
+                 --cardw: calc((9 * var(--colw) + 5 * var(--gutter)) / 4);
+                 --row-h: round(calc((var(--cardw) + 50px) / 6), 1px); }
+.hit--s { height: calc(var(--row-h) * 6); }
+.hit--s .hit__photo { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; height: auto; }
+.photo--ill .ill { display: none; }
+.photo--ill::after { content: ""; position: absolute; inset: 0; background: url("home-assets/logo-nexgen-black.png") center / 46% auto no-repeat; filter: grayscale(1); opacity: .22; }   /* designer 30.11: one shared placeholder for products without a photo — light grey plate + Nexgen logo, not per-item drawings */
+.hit--s .hit__tag-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* a narrow card: the tag must not reach the "+" */
+.hit--s .hit__body { padding: var(--space-3) var(--card-pad) var(--space-4); }
+.hit--s .hit__title { font-stretch: 75%; font-weight: 600; font-size: var(--hit-s-size); line-height: var(--h3-lh); letter-spacing: var(--h3-ls); }
+.hit--s .hit__name { text-wrap: balance; }
+.hit--s .hit__price { white-space: nowrap; }
+.hit--s .hit__price .muted { font-weight: 500; }
+.ill { width: 100%; height: 100%; fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ill__g * { vector-effect: non-scaling-stroke; }
+.ill__a { stroke: var(--accent); }
+.ill__no { fill: var(--text); stroke: none; font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.smenu { display: none; }
+@media (min-width: 1200px) {
+  .smenu { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .header.is-menu .smenu { display: block; }
+  .header.is-menu.is-menu-soft .smenu { animation: fade 120ms var(--ease-out); }
+  .smenu__dim { position: absolute; top: calc(100% + 1px); left: 0; right: 0; height: 100vh; background: var(--scrim); }   /* under the panel, down to the end of the window; fades in with the panel */
+  .smenu__in { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--gap-in); }
+  .smenu__tabs { grid-column: 1 / span 3; display: grid; grid-auto-rows: var(--row-h); margin-right: calc(var(--gap-in) * 2 - var(--gutter)); border-bottom: 1px solid var(--line); }
+  .smenu .tab { width: 100%; min-height: 0; }
+  .smenu__field { position: relative; grid-column: 4 / -1; display: grid; min-width: 0; }
+  .smenu__field::before { content: ""; position: absolute; left: calc(var(--gap-in) * -1); top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .smenu__pane { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--gap-groups);   /* name → cards: never nearer than two groups; the free height of the panel goes here */
+                 min-width: 0; visibility: hidden; }
+  .smenu__pane.is-open { visibility: visible; }
+  .smenu__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--gutter); }   /* both boxes are trimmed to the letters, so their bottoms are one baseline */
+  .smenu__title { text-box: trim-both cap alphabetic; }
+  .smenu__cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+}
+
+/* ───────────────────────── 4. BLOCK 1 · FIRST SCREEN (geometry: Stenger) ───────────────────────── */
+.hero__inner { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h) - var(--bar-h)); padding-block: var(--space-2) var(--fold-pad); }
+.hero__head { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-3); }
+.hero h1 { grid-column: 1 / -1; text-align: right; text-wrap: nowrap; white-space: nowrap; }
+.hero__lead { grid-column: 1 / -1; max-width: 600px; }
+.hero__stage { flex: 1; display: flex; flex-direction: column; gap: var(--pad); margin-top: var(--space-4); }
+.hero__media { position: relative; flex: 1; min-height: 200px; border-radius: var(--r-2); overflow: hidden; background: var(--media-stub); }
+.hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.hero__video { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) { .hero__video { display: block; } }
+.hero__note { position: absolute; left: var(--pad); bottom: var(--pad); max-width: calc(100% - 2 * var(--pad)); }
+.hero__note span { display: none; }
+
+/* product card: photo and button first, then name, then price, then rating and size */
+.pick { display: grid; grid-template-columns: 104px minmax(0, 1fr); }
+.pick__photo { grid-row: 1 / span 2; }
+.pick__tag { grid-column: 2; justify-self: start; margin: var(--pad) var(--pad) 0; }
+.pick__body { grid-column: 2; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2) var(--pad) var(--pad); min-width: 0; }
+.pick__title { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.pick__price { font-weight: 500; }
+.pick__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); }
+.pick__cta { grid-column: 1 / -1; padding: var(--pad); border-top: 1px solid var(--line); }
+
+@media (min-width: 768px) {
+  .hero__inner { padding-top: var(--space-4); }
+  .hero h1 { text-align: left; }
+  .hero__stage { display: grid; margin-top: var(--space-5); }
+  .hero__media, .hero__pick { grid-area: 1 / 1; }
+  .hero__media { min-height: 420px; }
+  .hero__media img, .hero__video { object-position: 72% 50%; }
+  .hero__note { left: auto; right: var(--pad); width: calc(var(--col) * 4 + var(--gutter) * 3 - var(--pad)); }
+  .hero__note span { display: inline; }
+  .hero__pick { z-index: var(--z-raised); margin: var(--pad); justify-self: start; align-self: start; width: clamp(248px, 20cqw, 380px); }
+  .pick { display: flex; flex-direction: column; border: 0; box-shadow: var(--shadow-raised); }
+  .pick__photo { aspect-ratio: 1 / 1; }
+  .pick__photo img { object-fit: contain; }
+  .pick__tag { position: absolute; top: var(--pad); left: var(--pad); margin: 0; }
+  .pick__body { padding: var(--pad) var(--pad) 0; }
+  .pick__cta { border-top: 0; }
+}
+@media (min-width: 1200px) {
+  .hero__inner { padding-top: var(--space-5); }
+  .hero__head { align-items: start; }
+  .hero h1 { grid-column: 1 / span 8; text-box: trim-both cap alphabetic; }
+  .hero h1 br { display: none; }
+  .hero__lead { grid-column: 10 / -1; text-box: trim-both cap alphabetic; }   /* capitals level with the headline capitals */
+  .hero__stage { margin-top: var(--space-6); }
+}
+
+/* ───────────────────────── 5. BLOCK 2 · PICK BY JOB (geometry: SAPIX) ───────────────────────── */
+.section { padding-top: var(--section-gap); }
+.section:last-of-type { padding-bottom: var(--section-gap); }
+
+.jobs { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
+.jobs > * { grid-column: 1 / -1; }
+.jobs__dsc { margin-bottom: var(--space-5); }
+.jobs__title { text-box: trim-both cap alphabetic; }
+/* nearness, round 6: (heading (intro + link)) → tab list. Three levels; each inner one is 0.8 of a spacing step, so the ladder holds if the steps are changed:
+   intro ↔ link 0.8 × --gap-in (24 at 1920) · heading → that pair 0.8 × --gap-groups (40) · the group → tab list --gap-groups (50), and the same under the list.
+   All three are measured letter to letter (the boxes are trimmed to the capitals and the baseline). */
+.jobs__intro { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--gap-in) * 0.8); max-width: 600px; margin-top: calc(var(--gap-groups) * 0.8); }
+.jobs__intro p { text-box: trim-both cap alphabetic; }
+
+/* tab list: plain rows on hairlines; the active one gets a hexagon on the LEFT and its label steps aside.
+   The marker is a hint, not a second heading: never taller than a lowercase letter of the tab name and never bigger than the system marker (10 px, as in "STEP 01");
+   it is centred on the lowercase letters (half the x-height above the baseline), not on the line box */
+.tabs__list { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); margin-top: var(--gap-groups); border-bottom: 1px solid var(--line); }
+.tab { position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: 48px; text-align: left;
+       font-stretch: 75%; font-size: 17px; line-height: 1.15; letter-spacing: -0.01em; font-weight: 500; color: var(--text-muted);
+       border-top: 1px solid var(--line); }
+.tab[aria-selected="true"] { color: var(--text); font-weight: 600; }
+.tab:focus-visible { outline-offset: -2px; }
+.tab::before { --hex-h: min(1ex, 10px); position: absolute; left: 1px; top: 50%; height: var(--hex-h); margin-top: calc((1cap - 1ex) / 2 - var(--hex-h) / 2);
+               opacity: 0; transform: scale(0.9); transition: opacity var(--dur-swap) ease, transform var(--dur-swap) var(--ease-out); }
+.tab__name { transition: transform var(--dur-swap) var(--ease-out); }
+.tab[aria-selected="true"]::before { opacity: 1; transform: none; }
+.tab[aria-selected="true"] .tab__name { transform: translateX(16px); }
+.tab__meta { display: none; margin-left: auto; font-stretch: 100%; font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .tab { transition: color var(--dur-hover) ease; }
+  .tab:hover { color: var(--text); }
+}
+
+/* the answer, a ladder of nearness: tab list → (--gap-groups) → description + guide link → (--gap-in) → cards ↔ tile (gutter) */
+.jobs__panes { margin-top: var(--gap-groups); }
+.pane { display: none; }
+.pane.is-open { display: block; }
+.pane__bar { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); margin-bottom: var(--gap-in); }
+.pane__sum { max-width: 600px; text-box: trim-both cap alphabetic; }
+.is-fading { animation: fade var(--dur-swap) var(--ease-out); }
+@keyframes fade { from { opacity: 0; } }
+
+.set { display: grid; gap: var(--pad); }
+.steps { display: contents; }
+.step { display: grid; container: step / inline-size; }
+.step__in { display: grid; grid-template-columns: 36% minmax(0, 1fr); min-width: 0; }
+.step__photo::before { content: ""; display: block; padding-top: calc(100% * 724 / 588); }   /* the card is never shorter than the whole bottle */
+.step__photo > * { position: absolute; inset: 0; }
+.step__body { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--card-pad); min-width: 0; }
+.step__body .stepno { margin-bottom: var(--space-2); }
+.step__size { margin-top: var(--space-1); }
+.step__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); margin-top: auto; padding-top: var(--space-3); }
+
+/* main action of the block = the accent button in another shape. Phone and tablet: full width under the cards. Desktop: a tile in the row, as tall as a card */
+.btn--tile { line-height: 1.15; white-space: normal; }
+.btn--tile:active { transform: scale(0.98); }
+.tile__idle { align-items: baseline; gap: 0.3em; }
+.tile__idle .icon { display: none; }
+
+@media (min-width: 768px) {
+  .tab { min-height: 52px; }
+  .tab__meta { display: block; }
+  .pane__bar { flex-direction: row; align-items: baseline; justify-content: space-between; gap: var(--gutter); }
+  .set { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .btn--tile { grid-column: 1 / -1; }
+}
+@media (min-width: 1200px) {
+  /* descriptor in column 1, the heading on the right, over the description */
+  .jobs__dsc { grid-column: 1 / span 6; grid-row: 1; margin-bottom: 0; }
+  .jobs__title { grid-column: 7 / -1; grid-row: 1; }
+  .jobs__intro { grid-column: 7 / -1; grid-row: 2; }
+  .tabs__list { grid-column: 7 / -1; grid-row: 3; grid-template-columns: 1fr; }
+  .jobs__panes { grid-row: 4; }
+  .tab { min-height: 56px; font-size: var(--h3-size); letter-spacing: var(--h3-ls); }
+  .tab[aria-selected="true"] .tab__name { transform: translateX(18px); }
+  .set { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+  .set[data-count="1"] .step { grid-column: span 6; }
+  .set[data-count="2"] .step { grid-column: span 5; }
+  .set[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)) calc(var(--col) * 2 + var(--gutter)); }
+  .btn--tile { grid-column: span 2; align-items: stretch; justify-content: flex-start; padding: var(--card-pad); border-radius: var(--r-2); text-align: left; }
+  .set[data-count="3"] > .btn--tile { grid-column: auto; }
+  .tile__idle { flex-direction: column; align-items: flex-start; gap: var(--space-1); width: 100%; }
+  /* round 9: the mark stands in the top-right corner ("+" adds here, "↗" leads to a page: out and on). The glyph, not its 24 px box, is --card-pad from both edges */
+  .tile__idle .icon { display: block; width: 24px; height: 24px; align-self: flex-end; margin: -5px -5px auto 0; }
+  .tile__dash { display: none; }
+  .tile__idle { font-stretch: 75%; font-size: var(--h3-size); line-height: var(--h3-lh); letter-spacing: var(--h3-ls); }
+  .tile__idle > span { text-wrap: balance; }
+  .btn--tile > .btn__done { align-self: flex-end; }
+  /* round 5: from 1800 the block must fit 900 px, so the card gets a fixed height (--step-h) and the photo column follows it:
+     the whole bottle is scaled down in proportion, never cropped (object-fit: contain on the plate grey) */
+  @media (min-width: 1800px) {
+    .step__in { grid-template-columns: calc(var(--step-h) * 588 / 724) minmax(0, 1fr); }
+    .step__photo img { object-fit: contain; }
+    .step__body .stepno { margin-bottom: var(--space-1); }
+    .step__buy { padding-top: var(--space-2); }
+    .tab { min-height: 50px; }
+  }
+  /* three cards and a tile at 1440: a card this narrow would squeeze the photo, so it turns vertical */
+  @container step (max-width: 420px) {
+    .step__in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .step__photo::before { padding-top: 68%; }
+    .step__photo img { object-fit: contain; }
+  }
+}
+
+/* ───────────────────────── 6. BLOCK 3 · BEST SELLERS (geometry: KOR Bottles catalogue) ───────────────────────── */
+/* head: descriptor on the left (the h2 stays for screen readers), "Shop all" on the right, one flat bottom; then --hits-gap to the cards */
+.hits__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4) var(--gutter); }
+.hits__title { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hits__list { display: grid; grid-auto-flow: column; grid-auto-columns: calc(var(--col) * 3 + var(--gutter) * 2); gap: var(--gutter);
+              margin-top: var(--hits-gap); margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin);
+              overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margin);
+              overscroll-behavior-x: contain; scrollbar-width: none; }
+.hits__list::-webkit-scrollbar { display: none; }
+/* THE product card of the site: photo (rating tag top-left, only when there is a rating; square "+" top-right) · name + price.
+   No button in the body: the whole card leads to the product page. Variables: --card-pad, --plate-ratio, --r-2, --line */
+.hit { display: flex; flex-direction: column; min-width: 0; scroll-snap-align: start; }
+.hit__photo { aspect-ratio: var(--plate-ratio); }
+.hit__tag { position: absolute; top: var(--card-pad); left: var(--card-pad); }
+.hit__add { position: absolute; top: var(--card-pad); right: var(--card-pad); }
+@media (max-width: 359px) { .hit__tag-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }   /* a 213 px card: the tag must not reach the "+" */
+.hit__body { padding: var(--card-pad); }
+.hit__title { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+
+/* light sweeps across the bottle like across paint: hover only, this row only */
+.shine::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 42%; pointer-events: none;
+                background: linear-gradient(100deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.7) 50%, rgb(255 255 255 / 0));
+                transform: translateX(-140%) skewX(-12deg); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hit:hover .shine::after { transform: translateX(340%) skewX(-12deg); transition: transform 700ms var(--ease-out); }
+}
+@media (min-width: 768px) {
+  .hits__list { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: 0; padding-inline: 0; overflow: visible; }
+}
+@media (min-width: 1200px) {
+  .hits__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ───────────────────────── 7. BLOCKS 4–6: ONE AXIS ─────────────────────────
+   Round 4, part B. All three blocks stand on the same two lines: the descriptor in column 1, the content from column 7.
+   Nothing new in the system: .dsc, .link, .btn--quiet.btn--icon, .spec, the type scale and the spacing steps of part A.
+   .t-h3 + .t-run = a running paragraph in the h3 size (manifest, review): weight 500, as an inactive tab of block 2. */
+.t-run { font-weight: 500; line-height: 1.2; text-wrap: pretty; }
+.axis { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
+.axis > * { grid-column: 1 / -1; }
+.axis__dsc { margin-bottom: var(--space-5); }
+.axis__title { text-box: trim-both cap alphabetic; }
+/* the descriptor names the block; the heading stays for screen readers only (as in block 3) */
+.axis__title--swap { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 1200px) {
+  .axis__dsc { grid-column: 1 / span 6; grid-row: 1; align-self: start; margin-bottom: 0; }
+}
+
+/* ───────────────────────── 8. BLOCK 4 · WHY NEXGEN (geometry: Airbus "About the company", figures 2×2) ─────────────────────────
+   descriptor 1 · manifest 7–12 · → --head-gap → four figures, 3 columns each: figure in the heading face, hairline, mono caption.
+   Rows of figures are --gap-groups apart. */
+.why__manifest { text-box: trim-both cap alphabetic; }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-groups) var(--gutter); margin-top: var(--head-gap); }
+/* the figure is bold and its foot is cut by the line: the box is the capitals, the lowest --fig-cut of it is clipped,
+   and the caption line is pulled up to the cut. Static.
+   Round 7: the cut is 0.075em, about 90% of the capital height stays. At 0.13em (82%) the line took the whole bottom stroke of the round figures
+   (the stroke is about 0.13em thick), so "0", "3", "5", "6", "9" stood open and had to be guessed; now half of that stroke stays and every bowl is closed.
+   Round 6: 1.5 × the h1 size (123 px at 1920, 92 at 1440, 51 at 390). The cut reads as a move only on a heavy figure; on a light one it looks like a rendering fault. */
+.fig__num { --fig-cut: 0.075em;
+            font-stretch: 75%; font-weight: 700; font-size: var(--fig-size); line-height: 1; letter-spacing: var(--h1-ls); white-space: nowrap;
+            font-variant-numeric: lining-nums; text-box: trim-both cap alphabetic;
+            clip-path: inset(-0.3em -0.1em var(--fig-cut) -0.1em); margin-bottom: calc(var(--fig-cut) * -1); }
+.fig__cap { padding-top: var(--space-3); border-top: 1px solid var(--line); color: var(--text-muted); text-wrap: pretty; }
+@media (min-width: 1200px) {
+  .why__manifest { grid-column: 7 / -1; grid-row: 1; }
+  .figs { grid-column: 7 / -1; grid-row: 2; }
+  .fig__cap { padding-top: var(--space-4); padding-right: var(--gutter); }
+}
+
+/* ───────────────────────── 9. BLOCK 5 · REVIEWS (round 6) ─────────────────────────
+   What holds the block is two bands with air between them: the upper one (counter ↔ name) and the lower one (photo ↔ review).
+   The reference (Suren Akopian, "Feedbacks") is an example that this works; what is taken from it are relations, not looks:
+     · the review is proof, so it is printed whole (the full sentence about nine months in Arizona), in --quote-size, 4–5 lines;
+     · the photo answers the review, not the grid: --rev-photo = 7.3 × --quote-size (321 px at 1920), so five lines of the review fill about 70% of the photo's height;
+       its last baseline stands on the bottom of the photo, its first line starts a little under the top of the photo;
+     · counter → photo = a third of the photo: the upper band is clearly apart from the lower one;
+     · the frame is two equal hairlines (under the head row and under the cells) and the divider between the cells. No right line, no dark corner,
+       no marker at the photo: those were the look of the reference and say nothing in this system.
+   All slides lie in one grid cell, so the block never changes height. The photo is fitted whole (object-fit: contain), never cropped. */
+.hexmark { display: block; flex: none; height: 12px; aspect-ratio: 0.866; clip-path: var(--hex); background: var(--accent); }
+.rev { --rev-photo: calc(var(--quote-size) * 7.3); }
+.rev__box { display: grid; grid-template-columns: subgrid; border-bottom: 1px solid var(--line); }   /* the same line as under the head row */
+.rev__box > * { grid-column: 1 / -1; }
+.rev__head { padding-bottom: var(--space-5); border-bottom: 1px solid var(--line); }
+.rev__dsc { margin-bottom: 0; }
+.rev__side { display: grid; grid-template-columns: subgrid; align-items: start; padding-block: var(--gap-in); }
+.rev__pic { grid-column: 1 / span 2; grid-row: 1; }
+.rev__photos { display: grid; aspect-ratio: 1; border-radius: var(--r-2); }
+.rev__photos .rev__shot { grid-area: 1 / 1; min-height: 0; object-fit: contain; opacity: 0; visibility: hidden; }
+.rev__shot--blend { mix-blend-mode: multiply; }                 /* a shot on white takes the grey of the plate */
+.rev__count { grid-column: 3 / -1; grid-row: 1; justify-self: end; color: var(--text); text-box: trim-both cap alphabetic; }
+.rev__slides { position: relative; display: grid; padding-block: var(--gap-in); border-top: 1px solid var(--line); }
+.rev__slides > .hexmark { position: absolute; top: var(--gap-in); right: 0; }
+.rev__slide { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--gap-groups); opacity: 0; visibility: hidden; }
+.rev__shot.is-on, .rev__slide.is-on { opacity: 1; visibility: visible; transition: opacity var(--dur-enter) var(--ease-out); }   /* the new one fades in, the old one is gone at once */
+.is-instant .rev__shot, .is-instant .rev__slide { transition: none; }                                                           /* keyboard: no animation */
+.rev__who { display: flex; flex-direction: column; gap: var(--space-3); padding-right: var(--space-6); }
+.rev__name { text-box: trim-both cap alphabetic; }
+.rev__src { text-box: trim-both cap alphabetic; }
+/* the review is the one loud place of the block; a lighter weight than a heading. Whole sentences of the original, word for word */
+.rev__quote { margin-top: auto; font-stretch: 75%; font-weight: 500; font-size: var(--quote-size); line-height: var(--quote-lh); letter-spacing: var(--quote-ls);
+              text-wrap: pretty; text-box: trim-both cap alphabetic; }
+.rev__ctl { display: flex; justify-content: center; margin-top: var(--space-4); }
+.rev__arrows { display: flex; gap: var(--space-2); }
+.rev__arrows .btn:first-child .icon { transform: scaleX(-1); }
+@media (min-width: 768px) {
+  .rev__side { grid-column: 1 / span 3; grid-row: 2; grid-template-columns: none; grid-template-rows: auto 1fr; row-gap: calc(var(--rev-photo) / 3); }
+  .rev__count { grid-column: 1; grid-row: 1; justify-self: start; }
+  .rev__pic { grid-column: 1; grid-row: 2; align-self: end; width: var(--rev-photo); }
+  .rev__slides { grid-column: 4 / -1; grid-row: 2; border-top: 0; padding-right: var(--gutter); }
+  .rev__slides > .hexmark { right: var(--gutter); }
+  .rev__slides::before { content: ""; position: absolute; left: calc(var(--gutter) * -1); top: var(--space-5); bottom: var(--space-5); width: 1px; background: var(--line); }
+}
+@media (min-width: 1200px) {
+  .rev__side { grid-column: 1 / span 6; }
+  .rev__slides { grid-column: 7 / -1; }
+  .rev__quote { max-width: calc(var(--col) * 5 + var(--gutter) * 4); }   /* columns 7–11: the whole review stands in 5 lines, about 2/3 of the photo; across all six columns it is 4 long lines, half the photo */
+}
+
+/* ───────────────────────── 10. BLOCK 5b · PARTNERS (heading: Terminal; tape: full-bleed marquee with a mark between items) ─────────────────────────
+   A centred heading, then a tape of logos across the whole screen.
+   The script copies the set until the tape is wider than the screen, then the track runs left by exactly one set: no jump at the joint.
+   Hover pauses it; off screen it pauses too; without the script or with reduced motion it is a still, centred row. */
+.partners__title { max-width: 20em; margin-inline: auto; text-align: center; }
+/* Round 7. Files: logo-NAME-hq.png (one ink, dark on transparent, enlarged 8×) and logo-NAME-color.png (official colour files).
+   At rest all six are one grey: the one-ink files at --logo-rest, the colour files the same plus grayscale + a darker tone, so no logo shouts in the row.
+   Hover: a one-ink logo goes to full ink, a colour logo goes to its own colour. No requests on hover, no script.
+   --h is set per logo for equal visual mass, not equal height (the dense IDA badge is held back, the thin "onsite shine" line is let wider);
+   --logo-u is the size of one unit of --h. Every file is at least 2× the size it is shown at on 1920 (McKenna, 96 px high, sets its own limit: 48 px).
+   Between logos: a short vertical line, centred in the flow (0.525 of --logo-max: 43 px at 1920), so it parts the logos and does not rule the tape. */
+.marquee { --mq-gap: var(--space-8); --logo-u: 1px; --logo-max: 46; --logo-rest: 0.6;
+           margin-top: var(--head-gap); padding-block: var(--gap-in); overflow: hidden; }
+.marquee__track { display: flex; justify-content: center; }
+.marquee__set { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-5) var(--mq-gap); padding-inline: var(--margin); }
+.marquee__set li { display: flex; align-items: center; gap: var(--mq-gap); }
+.marquee__set li::after { content: ""; flex: none; width: 1px; height: calc(var(--logo-max) * var(--logo-u) * 0.525); background: var(--line-strong); opacity: 0.4; }
+.marquee__set li::after { display: none; }                        /* the still row (reduced motion, no script) may wrap: no lines left hanging at line ends */
+.mq__logo { position: relative; display: block; }
+.mq__logo img { width: auto; max-width: none; height: calc(var(--h) * var(--logo-u)); opacity: var(--logo-rest); transition: opacity var(--dur-hover) ease, filter var(--dur-hover) ease; }
+.mq__logo--color img { filter: grayscale(1) brightness(var(--rest-light, 0.5)); }   /* --rest-light: per file, so its grey lands on the tone of the one-ink logos and the drawing is still read */
+@media (hover: hover) and (pointer: fine) {
+  .mq__logo:hover img { opacity: 1; }
+  .mq__logo--color:hover img { filter: grayscale(0) brightness(1); }
+}
+.marquee__set[aria-hidden="true"] { display: none; }
+.marquee.is-live .marquee__track { justify-content: flex-start; width: max-content; animation: marquee var(--mq-dur, 40s) linear infinite; }
+.marquee.is-live .marquee__set { flex: none; flex-wrap: nowrap; padding-inline: 0 var(--mq-gap); }
+.marquee.is-live .marquee__set[aria-hidden="true"] { display: flex; }
+.marquee.is-live .marquee__set li::after { display: block; }
+.marquee.is-off .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(calc(-100% / var(--mq-n, 2))); } }
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+}
+@media (min-width: 1200px) {
+  .partners__title { font-size: var(--h2-size); line-height: var(--h2-lh); letter-spacing: var(--h2-ls); }   /* a block heading now, one step up from h3 */
+  .marquee { --mq-gap: var(--space-9); --logo-u: 1.4px; }
+}
+@media (min-width: 1800px) {
+  .marquee { --logo-u: 1.8px; --mq-gap: var(--p-s10); }
+}
+
+/* ───────────────────────── 11. BLOCK 6 · NO SURPRISES (geometry: "Values" numbered rows, no big figure) ─────────────────────────
+   descriptor 1 · heading from 7 · → --head-gap → a table on the same line: number (mono) · short name · one line of the term;
+   hairlines between rows; no arrows in rows. One link under the table. */
+.terms__title { margin-bottom: var(--head-gap); }
+.trow { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); column-gap: var(--gutter); row-gap: var(--space-1); align-items: baseline;
+        padding-block: var(--space-4); border-top: 1px solid var(--line); }
+.trow:last-child { border-bottom: 1px solid var(--line); }
+.trow__no { color: var(--text-muted); }
+.trow__name { font-size: inherit; line-height: inherit; letter-spacing: inherit; font-weight: 600; }
+.trow__txt { grid-column: 2; }
+.terms__more { justify-self: start; margin-top: var(--gap-in); }
+@media (min-width: 768px) {
+  .trow { grid-template-columns: 1fr 2fr 3fr; }
+  .trow__txt { grid-column: auto; }
+}
+@media (min-width: 1200px) {
+  .terms__title { grid-column: 7 / -1; grid-row: 1; }
+  .trows { grid-column: 7 / -1; }
+  .trow { grid-template-columns: repeat(6, minmax(0, 1fr)); padding-block: var(--space-5); }
+  .trow__name { grid-column: 2 / span 2; }
+  .trow__txt { grid-column: 4 / -1; }
+  .terms__more { grid-column: 7 / -1; }
+}
+
+/* ───────────────────────── 11b. BLOCK 6b · VIP, a promo banner ─────────────────────────
+   One dark "lacquered" panel on the page grid (subgrid, so column 7 is still the axis of blocks 4–6). Facts: the VIP page of the site.
+   Big type + the object. A banner, not a cover: the panel is as tall as its content (about 650 at 1920), see the note at the media query below.
+   Why: pride in one's own thing — the bottle is the hero, as on a cover; the force is the scale, not an effect.
+   Phone and tablet: two lines, the bottle on the second one. Desktop: see the note at the media query below.
+   Everything else is quiet: the price line (h2), small benefits, one button. Nothing moves.
+   The big words are for the eye only (aria-hidden): the h2 carries the same sentence for screen readers. */
+.vip__panel { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: subgrid; row-gap: var(--gap-in);
+              padding: var(--gap-groups) var(--gap-in); border-radius: var(--r-2);
+              background: var(--surface-inverse); color: var(--text-inverse); --focus: var(--p-white);
+              --vip-f: calc((100cqw - 2 * var(--gap-in)) / 3.58); }    /* "30 DAYS" is 2.73 em wide, the bottle 0.92 em: it steps onto the edge of the "S" only, the word stays whole */
+/* a still honeycomb on the panel, the pattern of the box. A texture, not an effect: hairlines at --hex-net-ink of white, nothing moves, nothing answers the cursor. Under the text and the bottle */
+.vip__panel::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--text-inverse); opacity: var(--hex-net-ink);
+                      -webkit-mask: var(--hex-net) 0 0 / 46px 78px; mask: var(--hex-net) 0 0 / 46px 78px; }
+.vip__dsc, .vip__title, .vip__perks, .vip__note, .vip__cta, .vip__big { grid-column: 1 / -1; position: relative; z-index: var(--z-raised); }
+.vip__fine { display: none; }                                                           /* desktop only: the renewal terms as a line, see the media query below */
+.vip .dsc { color: var(--text-inverse); margin-bottom: 0; }
+.vip .dsc::before { background: var(--accent-on-inverse); }
+.vip__title { text-box: trim-both cap alphabetic; max-width: 14em; margin-top: var(--space-2); }
+.vip__t1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* the first sentence of the heading is said by the big words */
+.vip__perks li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); column-gap: var(--gutter); align-items: baseline;
+                 padding-block: var(--space-3); border-top: 1px solid var(--line-inverse); }
+.vip__perks li:last-child { border-bottom: 1px solid var(--line-inverse); }
+.vip__perks li > p { font-stretch: 100%; font-size: var(--body-size); line-height: var(--body-lh); letter-spacing: var(--body-ls); }   /* the benefits are quiet */
+.vip__perks .spec, .vip__note { color: var(--text-inverse-muted); }
+.vip__note { max-width: 420px; }
+.vip__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6) var(--space-7); }
+.vip .link { color: var(--text-inverse); }
+@media (max-width: 767px) {
+  .vip__cta .btn { width: 100%; }
+}
+
+/* ── phone and tablet: two lines, the bottle stands on the second one and rises over the first ── */
+.vip__big { display: flex; flex-wrap: wrap; align-items: flex-end; row-gap: 0.14em; margin-top: var(--space-2);
+            font-stretch: 75%; font-weight: 700; font-size: var(--vip-f); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; text-transform: uppercase; }
+.vip__w1, .vip__w2 { text-box: trim-both cap alphabetic; }
+.vip__w1 { order: 1; flex: 0 0 100%; }
+.vip__w2 { order: 2; }
+.vip__slot { order: 3; flex: 1; align-self: stretch; display: flex; justify-content: flex-end; }
+.vip__obj { position: absolute; bottom: 0; width: auto; max-width: none; height: 1.8em;
+            filter: drop-shadow(0 0 0.24em color-mix(in srgb, var(--accent) 50%, transparent)); }   /* the accent light behind the object: the black box would sink into the dark panel without it */
+
+@media (min-width: 1200px) {
+  /* one line across the panel, set as plain words; the bottle is closer to the viewer than the line and bigger than the frame.
+     It stands OVER the letters (its black head is read against the white "S" and "F", the upper half of every letter stays, so the stock phrase is still read at once),
+     and it leaves through the bottom edge of the panel. --vip-obj-h is the whole bottle, --vip-obj-x its left edge from the left edge of the line, both in em of the big line: one scale.
+     The panel is as tall as its content — descriptor, the line, then ONE band: on the left the price and the renewal terms under it, on the right the table and the button as wide as the table.
+     The bottle hangs from the top (0.35 em under the top of the letters), so the lower panel cuts more of it: the head and the top of the label are left.
+     Padding: --gap-in on all four sides. Steps: descriptor → line 20 · line → band --gap-in · price → terms 20 · table → button 20.
+     Rows: descriptor (1) · line (2) · price (3) · terms (4, takes what is left of the table's height) · button (5); the table spans 3–4, so its top stays on the price line. */
+  .vip__panel { grid-template-rows: auto auto auto 1fr auto; row-gap: 0; padding-block: var(--gap-in);
+                --vip-f: calc((100cqw - 2 * var(--gap-in)) / 4.44);   /* the line measured: 4.42 em, and a hair of reserve */
+                --vip-obj-h: 2em; --vip-obj-x: 2.3em; }
+  @media (min-width: 1800px) { .vip__panel { --vip-obj-h: 1.8em; } }   /* 1920: the panel shows about 70% of the bottle, as at 1440: the head, the white shoulder and the name */
+  .vip__dsc { grid-column: 1 / span 6; grid-row: 1; align-self: end; }
+  .vip__big { position: static; display: block; grid-row: 2; margin-top: var(--space-5); text-box: trim-both cap alphabetic; }
+  .vip__w1, .vip__w2 { text-box: none; }
+  .vip__slot { display: inline; }
+  .vip__slot::after { content: " "; }
+  .vip__obj { z-index: calc(var(--z-raised) + 1); left: calc(var(--gap-in) + var(--vip-obj-x)); top: calc(var(--gap-in) + var(--space-7) + 0.35em); bottom: auto; height: var(--vip-obj-h); filter: none; }
+  .vip__title { grid-column: 1 / span 6; grid-row: 3; align-self: start; margin-top: var(--gap-in); }
+  /* "the price" and "what it buys" are read as a pair, so the table starts on the price line: its top hairline is level with the capitals of "Then $12.57 a month." */
+  .vip__perks { grid-column: 10 / -1; grid-row: 3 / span 2; align-self: start; margin-top: var(--gap-in); }
+  .vip__cta { grid-column: 10 / -1; grid-row: 5; align-self: start; margin-top: var(--space-5); }
+  .vip__cta .btn { width: 100%; }                 /* the button closes the table: one width, one group */
+  .vip__cta .link { display: none; }              /* the link to the terms lives in the window of the "i" */
+  @media (max-width: 1799px) {                    /* 1440: three columns are 321 px, the numbers go and the text keeps its line */
+    .vip__perks li { grid-template-columns: minmax(0, 1fr); }
+    .vip__perks .spec { display: none; }
+  }
+  /* the renewal terms. The law on subscriptions wants them clear at the consent, and the client has complaints about charges:
+     the small print says the renewal itself; an "i" opens the rest (who can join, that it is optional) and the link to the full terms.
+     It stands in the left column under "Then $12.57 a month.": the renewal is a note to the price, so it is read as a pair with it (lesson C16),
+     and the right column is left as "what VIP gives → the button".
+     The window of the "i" opens to the RIGHT and down, in the free field between the print and the bottle: it covers neither the price nor the table. */
+  .vip__note { display: none; }
+  .vip__fine { display: block; position: relative; z-index: calc(var(--z-raised) + 2); grid-column: 1 / span 3; grid-row: 4; align-self: start; margin-top: var(--space-5); color: var(--text-inverse-muted); }
+  .vip__i { position: relative; display: inline-flex; vertical-align: -0.24em; margin-left: 2px; border-radius: 50%; color: var(--text-inverse); }
+  .vip__i .icon { width: 18px; height: 18px; }
+  .vip__i::after { content: ""; position: absolute; inset: -11px; }   /* hit area 40 */
+  .vip__pop { position: absolute; left: calc(100% + var(--gutter)); top: 0; width: calc(var(--col) * 3 + var(--gutter) * 2);
+              display: grid; justify-items: start; gap: var(--space-5); padding: var(--card-pad) var(--card-pad) calc(var(--card-pad) + 6px);
+              border: 1px solid var(--line-inverse); border-radius: var(--r-2); background: var(--surface-inverse-raised); color: var(--text-inverse-muted); box-shadow: var(--shadow-float);   /* in the tone of the banner: one step lighter than its ground, a hairline round it; the link inside is the light .link of the banner */
+              animation: fade 120ms var(--ease-out); }
+  .vip__pop[hidden] { display: none; }
+  .vip__pop::after { content: ""; position: absolute; right: 100%; top: 0; bottom: 0; width: var(--gutter); }   /* the pointer crosses the gap without closing the window */
+}
+
+
+/* ───────────────────────── 11c. BLOCK 7 · FINAL CALL (round 11; geometry: SAPIX "contacts", laid on our grid; desktop only so far) ─────────────────────────
+   What holds the block is a pull in two directions on one horizontal: the statement pulls up and left, the square pulls down and right, and the square hangs from the last baseline of the statement.
+   The reference is an example that this works; taken from it are relations, not looks (measured: statement 62% of the width; the square 15% of the width and about 41% of the block's height,
+   its top right under the statement; the small group near the middle of the width, its bottom on the bottom of the square):
+     · statement (h2) from column 1, two thirds of the width (1–8); the descriptor OVER it, --dsc-gap from its baseline to the capitals of the statement;
+     · square accent tile "Shop now", two columns (16% of the width), 11–12: on the right margin, where every block of the page ends (the reference keeps an inset; here it would break that edge);
+       its top edge on the last baseline of the statement;
+     · two .link in a row, each from the line of its column: 7 (the axis of blocks 4–6, the middle of the width) and 9; their underline on the bottom edge of the tile —
+       with the tile they make one bottom line under the statement;
+     · hairline --gap-groups below: it closes the call and parts it from the footer.
+   Light, not dark as the reference: the dark VIP banner stands right above, two dark blocks in a row would weigh the bottom of the page down. */
+.cta { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--gap-groups);
+       padding-bottom: var(--gap-groups); border-bottom: 1px solid var(--line); }
+.cta > * { grid-column: 1 / -1; }
+.cta__title { text-box: trim-both cap alphabetic; }
+.cta__links { display: flex; flex-wrap: wrap; gap: var(--space-6) var(--gap-groups); }
+.cta__tile .tile__idle { display: inline-flex; }
+@media (min-width: 1200px) {
+  .cta { row-gap: 0; }
+  .cta__dsc { grid-column: 1 / span 8; grid-row: 1; margin-bottom: var(--dsc-gap); }
+  .cta__title { grid-column: 1 / span 8; grid-row: 2; }
+  .cta > .cta__tile { grid-column: 11 / -1; grid-row: 3; aspect-ratio: 1; }
+  .cta__links { display: contents; }
+  .cta__links .link { grid-row: 3; align-self: end; justify-self: start; margin-bottom: 6px; }   /* 6px: the underline of .link hangs under its box, it stands on the bottom edge of the tile */
+  .cta__links .link:nth-child(1) { grid-column: 7 / span 2; }
+  .cta__links .link:nth-child(2) { grid-column: 9 / span 2; }
+  .cta__tile .tile__idle { height: 100%; }   /* the label stays in the h3 size of the "Add all" tile: the statement is the first accent, the tile holds by its colour and size */
+}
+
+/* ───────────────────────── 11d. FOOTER (round 11; desktop only so far) ─────────────────────────
+   Round 11: the navigation is back. The header leaves on the way down, so at the end of the page the footer is the only navigation there is.
+   Brand, 1–4: logo, newsletter (field, button, consent), socials — "stay in touch" in one group. Then three SHORT lists (what overloaded the old footer was long lists and five columns):
+   Shop 7–8 (plain links into the catalogue with the category chosen), Help 9–10, Company 11–12. The support address stands in the legal line next to the company, in ink.
+   Socials under the newsletter, not in the legal line: that line already holds the company, the address, the e-mail and four documents (at 1440 a fifth group does not fit in one row),
+   and the brand column is shorter than the Shop list, so they add no height.
+   No band of its own on desktop: it stands on the page and makes one zone with block 7; the hairline of block 7 parts them, --foot-gap below it.
+   Column heads are .spec.spec--key, links are plain ink with the underline on hover (as the header nav), the button is .btn--accent.btn--small.
+   .field: 44 high as the small button, the line of the cards. */
+.footer { background: var(--surface-sunken); padding-block: var(--p-s10) var(--space-6); }
+.footer__grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--gap-groups) var(--gutter); }
+.footer__grid > * { grid-column: 1 / -1; }
+.footer__logo { display: block; width: max-content; }
+.footer__logo img { height: 30px; width: auto; }
+.footer__mail { font-weight: 500; color: var(--text); white-space: nowrap; }
+.footer__head { margin-bottom: var(--space-4); text-box: trim-both cap alphabetic; }
+.footer__list li + li { margin-top: var(--space-3); }
+.footer a { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.footer a.is-lined { text-decoration-color: currentColor; }
+.footer a.btn, .footer a.iconbtn, .footer__logo { text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .footer a { transition: text-decoration-color var(--dur-hover) ease; }
+  .footer a:hover { text-decoration-color: currentColor; }
+}
+.footer__form { display: flex; gap: var(--space-2); margin-top: var(--gap-in); }
+.field { flex: 1; min-width: 0; height: 44px; padding: 0 var(--space-4); border: 1px solid var(--line); border-radius: var(--r-1); background: var(--surface); color: var(--text);
+         font: inherit; font-size: max(16px, var(--body-size)); }
+.field::placeholder { color: var(--text-muted); opacity: 1; }
+.field:hover { border-color: var(--text-muted); }
+.footer__consent { margin-top: var(--space-3); color: var(--text-muted); text-wrap: pretty; }
+.footer__social { display: flex; gap: var(--space-2); margin-top: var(--space-4); margin-left: -7px; }   /* -7px: the glyph of the first icon stands on the column line, not its 34 px plate */
+.footer__social .iconbtn { color: var(--text-muted); }
+.footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3) var(--gap-groups); padding-top: var(--space-5); border-top: 1px solid var(--line); color: var(--text-muted); }
+.footer__legal ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+@media (min-width: 1200px) {
+  .section:last-of-type { padding-bottom: 0; }
+  .footer { background: none; padding-top: var(--foot-gap); }
+  .footer__brand { grid-column: 1 / span 4; }
+  .footer__col:nth-of-type(1) { grid-column: 7 / span 2; }
+  .footer__col:nth-of-type(2) { grid-column: 9 / span 2; }
+  .footer__col:nth-of-type(3) { grid-column: 11 / span 2; }
+  .footer__legal { margin-top: var(--gap-groups); }
+}
+
+/* ───────────────────────── 12. "ADDED" BAR (as in variant A: light, with the product) ───────────────────────── */
+.added { position: fixed; z-index: var(--z-toast); left: var(--margin); right: var(--margin); bottom: calc(var(--margin) + env(safe-area-inset-bottom, 0px));
+         display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2);
+         background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2); box-shadow: var(--shadow-float);
+         transition: transform var(--dur-enter) var(--ease-out), opacity var(--dur-enter) var(--ease-out), visibility 0s; }
+.added[data-open="false"] { transform: translateY(12px); opacity: 0; visibility: hidden;
+         transition: transform var(--dur-exit) ease, opacity var(--dur-exit) ease, visibility 0s var(--dur-exit); }
+.added__thumb { width: 44px; height: 54px; flex: none; border-radius: var(--r-0); background: var(--surface-sunken); overflow: hidden; }
+.added__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.added__text { flex: 1; min-width: 0; letter-spacing: 0; }
+.added__text p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.added__text b { font-weight: 600; }
+@media (min-width: 768px) { .added { left: auto; width: 480px; bottom: var(--space-6); } }
+
+/* ───────────────────────── 14. REDUCED MOTION ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .header, .header.is-away { transition: none; }
+  .btn { transition: background-color var(--dur-hover) ease; }
+  .btn:active, .btn--tile:active { transform: none; }
+  .link .icon { transition: none; }
+  .link:hover .icon { transform: none; }
+  .tab::before, .tab__name { transition: none; }
+  .is-fading { animation: none; }
+  .header.is-menu.is-menu-soft .smenu, .vip__pop { animation: none; }
+  .added, .added[data-open="false"] { transform: none; transition-property: opacity, visibility; }
+  .marquee.is-live .marquee__track { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.6 3.6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 20 20"><path d="M2.5 3.5h2l1.9 8.6h8.3l1.6-6.1H5.3"/><circle cx="7.6" cy="15.6" r="1"/><circle cx="13.6" cy="15.6" r="1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12M11.5 5.5 16 10l-4.5 4.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 20 20"><path d="m5.5 8 4.5 4.5L14.5 8"/></symbol>
+  <symbol id="i-arrow-out" viewBox="0 0 20 20"><path d="M5.5 14.5 14.5 5.5M7.5 5.5h7v7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.6 3.6 7.4-8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="m5.5 5.5 9 9m0-9-9 9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></symbol>
+  <symbol id="i-star" viewBox="0 0 20 20"><path d="m10 2.2 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L2.2 7.9l5.4-.8Z"/></symbol>
+  <symbol id="i-hex" viewBox="0 0 20 20"><path d="M10 1.4 17.45 5.7v8.6L10 18.6 2.55 14.3V5.7Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M10 9.2v4.6M10 6.3h.01"/></symbol>
+  <!-- drawings for products the site has no photograph of (Shop menu): one manner — the 1.5 line of the icons, one detail in the accent (.ill__a) -->
+  <symbol id="ill-bottle" viewBox="0 0 200 200"><g class="ill__g">
+    <path d="M91 50v8c-12 4-19 11-19 24v82a8 8 0 0 0 8 8h40a8 8 0 0 0 8-8V82c0-13-7-20-19-24v-8"/>
+    <path d="M72 100h56M72 146h56"/>
+    <rect class="ill__a" x="87" y="30" width="26" height="20" rx="3"/>
+  </g></symbol>
+  <symbol id="ill-mitt" viewBox="0 0 200 200"><g class="ill__g">
+    <path d="M70 146V92c0-26 14-44 34-44s34 18 34 44v54"/>
+    <path d="M70 122c-12-3-22-13-21-26 1-9 11-11 15-3l6 12"/>
+    <path d="M84 82q6-9 12 0M104 76q6-9 12 0M92 102q6-9 12 0M112 100q6-9 12 0M84 124q6-9 12 0M106 124q6-9 12 0"/>
+    <rect class="ill__a" x="64" y="146" width="80" height="18" rx="4"/>
+  </g></symbol>
+  <symbol id="ill-gun" viewBox="0 0 200 200"><g class="ill__g">
+    <path d="M78 110h46v48a8 8 0 0 1-8 8H86a8 8 0 0 1-8-8Z"/>
+    <path d="M86 110V98h30v12M78 128h46"/>
+    <rect x="70" y="70" width="62" height="28" rx="5"/>
+    <path d="M70 78H54a8 8 0 0 0-8 8v34M40 120h12v10H40ZM60 98c6 6 8 14 4 22M94 70v-9h16v9"/>
+    <path class="ill__a" d="M132 76h12l12-7v30l-12-7h-12"/>
+  </g></symbol>
+  <symbol id="ill-pad" viewBox="0 0 200 200"><g class="ill__g">
+    <ellipse cx="100" cy="92" rx="56" ry="32"/>
+    <path d="M44 92v16c0 18 25 32 56 32s56-14 56-32V92"/>
+    <ellipse class="ill__a" cx="100" cy="92" rx="42" ry="22" stroke-dasharray="4 5"/>
+  </g></symbol>
+  <!-- socials (footer): drawn in the same 1.5 stroke as the rest, not the brand plates -->
+  <symbol id="i-facebook" viewBox="0 0 20 20"><path d="M10.6 17.5V6.8a3.3 3.3 0 0 1 3.3-3.3h.9M7.2 10h6.6"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="4"/><circle cx="10" cy="10" r="3.2"/><path d="M14.1 5.9h.01"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 20 20"><path d="M11.4 2.8v9.6a2.9 2.9 0 1 1-2.9-2.9M11.4 2.8c.2 2.2 1.7 3.8 4.1 4"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 20 20"><rect x="2.2" y="4.6" width="15.6" height="10.8" rx="3"/><path d="m8.6 7.8 3.7 2.2-3.7 2.2Z"/></symbol>
+</svg>
+
+<!-- sale: a bright, contrast line at the very top, not a caption under the card -->
+<a class="promo" href="stub.html">
+  <div class="wrap promo__row">
+    <span class="promo__tag">Black Friday</span>
+    <span class="only-desktop"><span><b class="mono">25%</b> off everything · <b class="mono">30%</b> off $100+ · <b class="mono">35%</b> off $150+ · applied in your cart · ends Dec&nbsp;1</span></span>
+    <span class="only-phone"><b class="mono">25–35%</b> off · ends Dec&nbsp;1</span>
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+  </div>
+</a>
+
+<header class="header">
+  <div class="wrap header__row">
+    <a class="logo" href="index.html" aria-label="Nexgen home">
+      <img id="logo-img" src="home-assets/logo-nexgen-blue.png" width="2329" height="787" alt="Nexgen">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <button class="nav__btn" type="button" id="shop-btn" aria-expanded="false" aria-controls="shop-menu"><span>Shop</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <a href="stub.html">Kits</a>
+      <a href="stub.html">Guides</a>
+      <a href="stub.html">Find a store</a>
+      <a href="stub.html">About</a>
+    </nav>
+    <div class="header__actions">
+      <a class="iconbtn only-desktop" href="stub.html" aria-label="Search products">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      </a>
+      <a class="iconbtn" href="stub.html" id="cart-link" aria-label="Cart, 0 items">
+        <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>
+        <span class="cart__count" id="cart-count" aria-hidden="true">0</span>
+      </a>
+      <a class="iconbtn iconbtn--label only-phone" href="stub.html">Menu</a>
+    </div>
+  </div>
+  <!-- round 11 · SHOP MENU (desktop). Sections: the mega menu of the current site, cleaned. Cards: THE product card of the site (.hit, small: .hit--s), as in block 3.
+       Photos: the product photos of the site on the dark studio ground (home-assets/menu-*.jpg); a product with no photograph gets a line drawing in one manner (#ill-*).
+       Opened by hover or by the "Shop" button; the script toggles .is-menu on the header and [aria-expanded] on the button. .smenu__dim: the page under the menu goes darker, a click on it closes the menu. -->
+  <div class="smenu" id="shop-menu">
+    <div class="wrap">
+      <div class="smenu__in">
+        <div class="smenu__tabs" role="tablist" aria-label="Shop sections" aria-orientation="vertical">
+          <button class="tab" type="button" role="tab" id="sm-tab-1" aria-selected="true" aria-controls="sm-pane-1"><span class="tab__name">Best sellers</span></button>
+          <button class="tab" type="button" role="tab" id="sm-tab-2" aria-selected="false" aria-controls="sm-pane-2" tabindex="-1"><span class="tab__name">Ceramics</span></button>
+          <button class="tab" type="button" role="tab" id="sm-tab-3" aria-selected="false" aria-controls="sm-pane-3" tabindex="-1"><span class="tab__name">Exterior</span></button>
+          <button class="tab" type="button" role="tab" id="sm-tab-4" aria-selected="false" aria-controls="sm-pane-4" tabindex="-1"><span class="tab__name">Interior</span></button>
+          <button class="tab" type="button" role="tab" id="sm-tab-5" aria-selected="false" aria-controls="sm-pane-5" tabindex="-1"><span class="tab__name">Accessories</span></button>
+          <button class="tab" type="button" role="tab" id="sm-tab-6" aria-selected="false" aria-controls="sm-pane-6" tabindex="-1"><span class="tab__name">Compounds</span></button>
+          <button class="tab" type="button" role="tab" id="sm-tab-7" aria-selected="false" aria-controls="sm-pane-7" tabindex="-1"><span class="tab__name">Kits</span></button>
+          <button class="tab" type="button" role="tab" id="sm-tab-8" aria-selected="false" aria-controls="sm-pane-8" tabindex="-1"><span class="tab__name">All products</span></button>
+        </div>
+        <div class="smenu__field">
+          <div class="smenu__pane is-open" role="tabpanel" id="sm-pane-1" aria-labelledby="sm-tab-1">
+            <div class="smenu__head"><p class="smenu__title t-h2">Best sellers</p><a class="link" href="stub.html">Shop all best sellers <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a></div>
+            <ul class="smenu__cards">
+              <li class="hit hit--s pcard" data-item data-name="Ceramic Spray" data-size="" data-price="44.95" data-img="home-assets/menu-ceramic-spray.jpg"><div class="hit__photo photo"><img src="home-assets/menu-ceramic-spray.jpg" width="640" height="640" alt="" loading="lazy"><p class="hit__tag tag"><span><span class="sr-only">Rated </span>4.67<span class="sr-only"> out of 5,</span><span aria-hidden="true"> · </span>1,003<span class="hit__tag-word"> reviews</span></span></p><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-1-1" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-1-1"><a class="cover" href="stub.html">Ceramic Spray</a></p><p class="hit__price num">$44.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Carbon Flex" data-size="" data-price="169.95" data-img="home-assets/menu-carbon-flex.jpg"><div class="hit__photo photo"><img src="home-assets/menu-carbon-flex.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-1-2" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-1-2"><a class="cover" href="stub.html">Carbon Flex</a></p><p class="hit__price num">$169.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Quick Detail Spray" data-size="" data-price="15.96" data-img="home-assets/menu-quick-detail-spray.jpg"><div class="hit__photo photo"><img src="home-assets/menu-quick-detail-spray.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-1-3" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-1-3"><a class="cover" href="stub.html">Quick Detail Spray</a></p><p class="hit__price num">$15.96</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Waterless Wash" data-size="" data-price="14.95" data-img="home-assets/menu-waterless-wash.jpg"><div class="hit__photo photo"><img src="home-assets/menu-waterless-wash.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-1-4" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-1-4"><a class="cover" href="stub.html">Waterless Wash</a></p><p class="hit__price num">$14.95</p></div></div></li>
+            </ul>
+          </div>
+          <div class="smenu__pane" role="tabpanel" id="sm-pane-2" aria-labelledby="sm-tab-2">
+            <div class="smenu__head"><p class="smenu__title t-h2">Ceramics</p><a class="link" href="stub.html">Shop all ceramics <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a></div>
+            <ul class="smenu__cards">
+              <li class="hit hit--s pcard" data-item data-name="Ceramic Spray" data-size="" data-price="44.95" data-img="home-assets/menu-ceramic-spray.jpg"><div class="hit__photo photo"><img src="home-assets/menu-ceramic-spray.jpg" width="640" height="640" alt="" loading="lazy"><p class="hit__tag tag"><span><span class="sr-only">Rated </span>4.67<span class="sr-only"> out of 5,</span><span aria-hidden="true"> · </span>1,003<span class="hit__tag-word"> reviews</span></span></p><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-2-1" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-2-1"><a class="cover" href="stub.html">Ceramic Spray</a></p><p class="hit__price num">$44.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Ceramic Soap" data-size="" data-price="20.76" data-img="home-assets/menu-ceramic-soap.jpg"><div class="hit__photo photo"><img src="home-assets/menu-ceramic-soap.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-2-2" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-2-2"><a class="cover" href="stub.html">Ceramic Soap</a></p><p class="hit__price num">$20.76</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Interior Ceramic" data-size="" data-price="39.95" data-img="home-assets/menu-interior-ceramic.jpg"><div class="hit__photo photo"><img src="home-assets/menu-interior-ceramic.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-2-3" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-2-3"><a class="cover" href="stub.html">Interior Ceramic</a></p><p class="hit__price num">$39.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Carbon Flex" data-size="" data-price="169.95" data-img="home-assets/menu-carbon-flex.jpg"><div class="hit__photo photo"><img src="home-assets/menu-carbon-flex.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-2-4" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-2-4"><a class="cover" href="stub.html">Carbon Flex</a></p><p class="hit__price num">$169.95</p></div></div></li>
+            </ul>
+          </div>
+          <div class="smenu__pane" role="tabpanel" id="sm-pane-3" aria-labelledby="sm-tab-3">
+            <div class="smenu__head"><p class="smenu__title t-h2">Exterior</p><a class="link" href="stub.html">Shop all exterior <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a></div>
+            <ul class="smenu__cards">
+              <li class="hit hit--s pcard" data-item data-name="Ceramic Spray" data-size="" data-price="44.95" data-img="home-assets/menu-ceramic-spray.jpg"><div class="hit__photo photo"><img src="home-assets/menu-ceramic-spray.jpg" width="640" height="640" alt="" loading="lazy"><p class="hit__tag tag"><span><span class="sr-only">Rated </span>4.67<span class="sr-only"> out of 5,</span><span aria-hidden="true"> · </span>1,003<span class="hit__tag-word"> reviews</span></span></p><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-3-1" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-3-1"><a class="cover" href="stub.html">Ceramic Spray</a></p><p class="hit__price num">$44.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Glass Cleaner" data-size="" data-price="31.95" data-img="home-assets/menu-glass-cleaner.jpg"><div class="hit__photo photo"><img src="home-assets/menu-glass-cleaner.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-3-2" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-3-2"><a class="cover" href="stub.html">Glass Cleaner</a></p><p class="hit__price num">$31.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Wet Look Tire Shine" data-size="" data-price="36.95" data-img="home-assets/menu-wet-look-tire-shine.jpg"><div class="hit__photo photo"><img src="home-assets/menu-wet-look-tire-shine.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-3-3" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-3-3"><a class="cover" href="stub.html">Wet Look Tire Shine</a></p><p class="hit__price num">$36.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Scratch &amp; Swirl Remover" data-size="" data-price="43.95" data-img="home-assets/menu-scratch-swirl-remover.jpg"><div class="hit__photo photo"><img src="home-assets/menu-scratch-swirl-remover.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-3-4" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-3-4"><a class="cover" href="stub.html">Scratch &amp; Swirl Remover</a></p><p class="hit__price num">$43.95</p></div></div></li>
+            </ul>
+          </div>
+          <div class="smenu__pane" role="tabpanel" id="sm-pane-4" aria-labelledby="sm-tab-4">
+            <div class="smenu__head"><p class="smenu__title t-h2">Interior</p><a class="link" href="stub.html">Shop all interior <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a></div>
+            <ul class="smenu__cards">
+              <li class="hit hit--s pcard" data-item data-name="Interior Cleaner" data-size="" data-price="14.95" data-img="home-assets/menu-interior-cleaner.jpg"><div class="hit__photo photo"><img src="home-assets/menu-interior-cleaner.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-4-1" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-4-1"><a class="cover" href="stub.html">Interior Cleaner</a></p><p class="hit__price num">$14.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Interior Ceramic" data-size="" data-price="39.95" data-img="home-assets/menu-interior-ceramic.jpg"><div class="hit__photo photo"><img src="home-assets/menu-interior-ceramic.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-4-2" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-4-2"><a class="cover" href="stub.html">Interior Ceramic</a></p><p class="hit__price num">$39.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Interior Conditioner" data-size="" data-price="25.95" data-img="home-assets/menu-interior-conditioner.jpg"><div class="hit__photo photo"><img src="home-assets/menu-interior-conditioner.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-4-3" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-4-3"><a class="cover" href="stub.html">Interior Conditioner</a></p><p class="hit__price num">$25.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Quick Detail Spray" data-size="" data-price="15.96" data-img="home-assets/menu-quick-detail-spray.jpg"><div class="hit__photo photo"><img src="home-assets/menu-quick-detail-spray.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-4-4" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-4-4"><a class="cover" href="stub.html">Quick Detail Spray</a></p><p class="hit__price num">$15.96</p></div></div></li>
+            </ul>
+          </div>
+          <div class="smenu__pane" role="tabpanel" id="sm-pane-5" aria-labelledby="sm-tab-5">
+            <div class="smenu__head"><p class="smenu__title t-h2">Accessories</p><a class="link" href="stub.html">Shop all accessories <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a></div>
+            <ul class="smenu__cards">
+              <li class="hit hit--s pcard" data-item data-name="Microfiber Towels" data-size="" data-price="3.95" data-img="home-assets/menu-microfiber-towels.jpg"><div class="hit__photo photo"><img src="home-assets/menu-microfiber-towels.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-5-1" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-5-1"><a class="cover" href="stub.html">Microfiber Towels</a></p><p class="hit__price num"><span class="muted">from</span> $3.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Chenille Wash Mitt" data-size="" data-price="14.95" data-img=""><div class="hit__photo photo photo--ill"><svg class="ill" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#ill-mitt"/></svg><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-5-2" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-5-2"><a class="cover" href="stub.html">Chenille Wash Mitt</a></p><p class="hit__price num">$14.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Low Pressure Foam Gun" data-size="" data-price="48.95" data-img=""><div class="hit__photo photo photo--ill"><svg class="ill" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#ill-gun"/></svg><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-5-3" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-5-3"><a class="cover" href="stub.html">Low Pressure Foam Gun</a></p><p class="hit__price num">$48.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="5″ Round Microfiber Pad" data-size="" data-price="6.00" data-img=""><div class="hit__photo photo photo--ill"><svg class="ill" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#ill-pad"/></svg><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-5-4" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-5-4"><a class="cover" href="stub.html">5″ Round Microfiber Pad</a></p><p class="hit__price num">$6.00</p></div></div></li>
+            </ul>
+          </div>
+          <div class="smenu__pane" role="tabpanel" id="sm-pane-6" aria-labelledby="sm-tab-6">
+            <div class="smenu__head"><p class="smenu__title t-h2">Compounds</p><a class="link" href="stub.html">Shop all compounds <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a></div>
+            <ul class="smenu__cards">
+              <li class="hit hit--s pcard" data-item data-name="1000 Deep Cut" data-size="" data-price="39.95" data-img=""><div class="hit__photo photo photo--ill"><svg class="ill" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#ill-bottle"/><text class="ill__no" x="100" y="128" text-anchor="middle">1000</text></svg><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-6-1" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-6-1"><a class="cover" href="stub.html">1000 Deep Cut</a></p><p class="hit__price num">$39.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="2000 Heavy Cut" data-size="" data-price="34.95" data-img=""><div class="hit__photo photo photo--ill"><svg class="ill" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#ill-bottle"/><text class="ill__no" x="100" y="128" text-anchor="middle">2000</text></svg><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-6-2" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-6-2"><a class="cover" href="stub.html">2000 Heavy Cut</a></p><p class="hit__price num">$34.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="3000 Medium Cut" data-size="" data-price="34.95" data-img=""><div class="hit__photo photo photo--ill"><svg class="ill" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#ill-bottle"/><text class="ill__no" x="100" y="128" text-anchor="middle">3000</text></svg><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-6-3" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-6-3"><a class="cover" href="stub.html">3000 Medium Cut</a></p><p class="hit__price num">$34.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="4000 Finishing Polish" data-size="" data-price="34.95" data-img=""><div class="hit__photo photo photo--ill"><svg class="ill" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#ill-bottle"/><text class="ill__no" x="100" y="128" text-anchor="middle">4000</text></svg><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-6-4" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-6-4"><a class="cover" href="stub.html">4000 Finishing Polish</a></p><p class="hit__price num">$34.95</p></div></div></li>
+            </ul>
+          </div>
+          <div class="smenu__pane" role="tabpanel" id="sm-pane-7" aria-labelledby="sm-tab-7">
+            <div class="smenu__head"><p class="smenu__title t-h2">Kits</p><a class="link" href="stub.html">Shop all kits <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a></div>
+            <ul class="smenu__cards">
+              <li class="hit hit--s pcard" data-item data-name="Ceramic Wash Kit" data-size="" data-price="114.50" data-img="home-assets/menu-ceramic-wash-kit.jpg"><div class="hit__photo photo"><img src="home-assets/menu-ceramic-wash-kit.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-7-1" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-7-1"><a class="cover" href="stub.html">Ceramic Wash Kit</a></p><p class="hit__price num">$114.50</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Motorcycle Kit" data-size="" data-price="74.95" data-img="home-assets/menu-motorcycle-kit.jpg"><div class="hit__photo photo"><img src="home-assets/menu-motorcycle-kit.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-7-2" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-7-2"><a class="cover" href="stub.html">Motorcycle Kit</a></p><p class="hit__price num">$74.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Ultimate Cleaning Kit" data-size="" data-price="154.95" data-img="home-assets/menu-ultimate-cleaning-kit.jpg"><div class="hit__photo photo"><img src="home-assets/menu-ultimate-cleaning-kit.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-7-3" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-7-3"><a class="cover" href="stub.html">Ultimate Cleaning Kit</a></p><p class="hit__price num">$154.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Off Road Kit" data-size="" data-price="79.95" data-img="home-assets/menu-off-road-kit.jpg"><div class="hit__photo photo"><img src="home-assets/menu-off-road-kit.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-7-4" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-7-4"><a class="cover" href="stub.html">Off Road Kit</a></p><p class="hit__price num">$79.95</p></div></div></li>
+            </ul>
+          </div>
+          <div class="smenu__pane" role="tabpanel" id="sm-pane-8" aria-labelledby="sm-tab-8">
+            <div class="smenu__head"><p class="smenu__title t-h2">All products</p><a class="link" href="stub.html">Shop all products <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a></div>
+            <ul class="smenu__cards">
+              <li class="hit hit--s pcard" data-item data-name="Ceramic Spray" data-size="" data-price="44.95" data-img="home-assets/menu-ceramic-spray.jpg"><div class="hit__photo photo"><img src="home-assets/menu-ceramic-spray.jpg" width="640" height="640" alt="" loading="lazy"><p class="hit__tag tag"><span><span class="sr-only">Rated </span>4.67<span class="sr-only"> out of 5,</span><span aria-hidden="true"> · </span>1,003<span class="hit__tag-word"> reviews</span></span></p><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-8-1" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-8-1"><a class="cover" href="stub.html">Ceramic Spray</a></p><p class="hit__price num">$44.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Ceramic Soap" data-size="" data-price="20.76" data-img="home-assets/menu-ceramic-soap.jpg"><div class="hit__photo photo"><img src="home-assets/menu-ceramic-soap.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-8-2" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-8-2"><a class="cover" href="stub.html">Ceramic Soap</a></p><p class="hit__price num">$20.76</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Water Spot Remover" data-size="" data-price="26.95" data-img="home-assets/menu-water-spot-remover.jpg"><div class="hit__photo photo"><img src="home-assets/menu-water-spot-remover.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-8-3" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-8-3"><a class="cover" href="stub.html">Water Spot Remover</a></p><p class="hit__price num">$26.95</p></div></div></li>
+              <li class="hit hit--s pcard" data-item data-name="Quick Detail Spray" data-size="" data-price="15.96" data-img="home-assets/menu-quick-detail-spray.jpg"><div class="hit__photo photo"><img src="home-assets/menu-quick-detail-spray.jpg" width="640" height="640" alt="" loading="lazy"><button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add to cart" aria-describedby="sm-8-4" title="Add to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button></div><div class="hit__body"><div class="hit__title"><p class="hit__name" id="sm-8-4"><a class="cover" href="stub.html">Quick Detail Spray</a></p><p class="hit__price num">$15.96</p></div></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="smenu__dim" id="shop-dim" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ═════════ 1 · FIRST SCREEN ═════════ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__inner">
+    <div class="hero__head">
+      <h1 class="t-h1" id="hero-title">Detail like a pro. <br>Simply spray, buff &amp;&nbsp;go.</h1>
+      <p class="hero__lead">Ceramic car care for the car you drive every day. Spray it on, wipe, buff&nbsp;— and watch the water roll&nbsp;off.</p>
+    </div>
+
+    <div class="hero__stage">
+      <figure class="hero__media">
+        <picture>
+          <source media="(min-width: 768px)" srcset="home-assets/hero-wide.jpg" width="2400" height="1340">
+          <img src="home-assets/hero-phone.jpg" width="1856" height="2304" alt="A hand holds a bottle of Nexgen Ceramic Spray over the wet hood of a car parked in a driveway">
+        </picture>
+        <!-- loop 10 s, Kling 2.5 from the approved still (out/06-video-brief.md); desktop only for now — the phone keeps the still until the adaptive stage -->
+        <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="home-assets/hero-wide.jpg" aria-hidden="true" tabindex="-1">
+          <source src="home-assets/hero.mp4" type="video/mp4">
+        </video>
+      </figure>
+
+      <div class="hero__pick">
+        <article class="pick pcard" data-item data-name="Ceramic Spray" data-size="16 oz" data-price="44.95" data-img="home-assets/spray.png">
+          <div class="pick__photo photo">
+            <img src="home-assets/spray.png" width="588" height="724" alt="Nexgen Ceramic Spray bottle and box">
+          </div>
+          <p class="pick__tag tag">Our best seller</p>
+          <div class="pick__body">
+            <div class="pick__title">
+              <h2 class="t-h3"><a class="cover" href="stub.html">Ceramic Spray</a></h2>
+              <p class="pick__price t-h3 num">$44.95</p>
+            </div>
+            <div class="pick__meta t-small">
+              <span class="rating"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-star"/></svg><b class="num"><span class="sr-only">Rated </span>4.67<span class="sr-only"> out of 5</span></b> <span class="muted num">(1,003 reviews)</span></span>
+              <span class="size"><span class="muted">Size</span> <span class="mono">16 oz</span></span>
+            </div>
+          </div>
+          <div class="pick__cta">
+            <button class="btn btn--accent btn--block" type="button" data-add aria-label="Add Ceramic Spray, 16 oz to cart"><span class="btn__idle">Add to cart</span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 2 · PICK BY JOB (+ guides) ═════════ -->
+<section class="section" aria-labelledby="jobs-title">
+  <div class="wrap">
+    <div class="jobs" id="jobs">
+      <p class="dsc jobs__dsc">Pick by job</p>
+      <h2 class="t-h2 jobs__title" id="jobs-title">Choose what your car needs. <br>See the steps in order.</h2>
+
+      <!-- fixed: does not change with the tab -->
+      <div class="jobs__intro">
+        <p>Six jobs, one to three products each, listed in the order you use them. Add the whole set in one go, or only the bottle you are missing.</p>
+        <a class="link" href="stub.html">All step-by-step guides <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+      </div>
+
+      <div class="tabs__list" role="tablist" aria-label="Jobs" aria-orientation="vertical">
+          <button class="tab" type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="pane-1"><span class="tab__name">Protect &amp; shine</span><span class="tab__meta spec">2 steps</span></button>
+          <button class="tab" type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="pane-2" tabindex="-1"><span class="tab__name">Wash</span><span class="tab__meta spec">2 steps</span></button>
+          <button class="tab" type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="pane-3" tabindex="-1"><span class="tab__name">Interior</span><span class="tab__meta spec">3 steps</span></button>
+          <button class="tab" type="button" role="tab" id="tab-4" aria-selected="false" aria-controls="pane-4" tabindex="-1"><span class="tab__name">Scratches &amp; water spots</span><span class="tab__meta spec">3 steps</span></button>
+          <button class="tab" type="button" role="tab" id="tab-5" aria-selected="false" aria-controls="pane-5" tabindex="-1"><span class="tab__name">Wheels &amp; tires</span><span class="tab__meta spec">1 step</span></button>
+          <button class="tab" type="button" role="tab" id="tab-6" aria-selected="false" aria-controls="pane-6" tabindex="-1"><span class="tab__name">Kits</span><span class="tab__meta spec">1 kit</span></button>
+      </div>
+
+      <!-- changes with the tab: one row (set description + its guide), then the cards and the "Add all" tile -->
+      <div class="jobs__panes">
+          <div class="pane is-open" role="tabpanel" id="pane-1" aria-labelledby="tab-1">
+            <div class="pane__bar">
+              <p class="pane__sum">Wash the paint first, then seal it: spray, wipe, buff.</p>
+              <a class="link" href="stub.html">Read the protect &amp; shine guide <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+            </div>
+            <div class="set" id="set-1" data-count="2">
+              <ol class="steps" role="list">
+              <li class="step pcard" data-item data-name="Ceramic Soap" data-size="8 oz" data-price="20.76" data-img="home-assets/soap.png">
+                <div class="step__in">
+                  <div class="step__photo photo"><img src="home-assets/soap.png" width="588" height="724" alt="" loading="lazy"></div>
+                  <div class="step__body">
+                    <span class="stepno spec">Step 01</span>
+                    <h3 class="t-h3"><a class="cover" href="stub.html">Ceramic Soap</a></h3>
+                    <p>pH-balanced and SiO₂-infused; won’t strip wax or a coating.</p>
+                    <p class="step__size size t-small"><span class="muted">Size</span> <span class="mono">8 oz</span></p>
+                    <div class="step__buy">
+                      <p class="step__price t-h3 num">$20.76</p>
+                      <button class="btn btn--quiet btn--small" type="button" data-add aria-label="Add Ceramic Soap, 8 oz to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add</span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="step pcard" data-item data-name="Ceramic Spray" data-size="16 oz" data-price="44.95" data-img="home-assets/spray.png">
+                <div class="step__in">
+                  <div class="step__photo photo"><img src="home-assets/spray.png" width="588" height="724" alt="" loading="lazy"></div>
+                  <div class="step__body">
+                    <span class="stepno spec">Step 02</span>
+                    <h3 class="t-h3"><a class="cover" href="stub.html">Ceramic Spray</a></h3>
+                    <p>Spray, wipe, buff. Zero cure time.</p>
+                    <p class="step__size size t-small"><span class="muted">Size</span> <span class="mono">16 oz</span></p>
+                    <div class="step__buy">
+                      <p class="step__price t-h3 num">$44.95</p>
+                      <button class="btn btn--quiet btn--small" type="button" data-add aria-label="Add Ceramic Spray, 16 oz to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add</span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              </ol>
+              <button class="btn btn--accent btn--tile" type="button" data-add-all="set-1"><span class="btn__idle tile__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Add all 2 steps</span><span class="tile__dash">—</span><span class="tile__sum num" data-sum>$65.71</span></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+            </div>
+          </div>
+          <div class="pane" role="tabpanel" id="pane-2" aria-labelledby="tab-2">
+            <div class="pane__bar">
+              <p class="pane__sum">Soap for the paint, then the glass.</p>
+              <a class="link" href="stub.html">Read the wash guide <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+            </div>
+            <div class="set" id="set-2" data-count="2">
+              <ol class="steps" role="list">
+              <li class="step pcard" data-item data-name="Ceramic Soap" data-size="8 oz" data-price="20.76" data-img="home-assets/soap.png">
+                <div class="step__in">
+                  <div class="step__photo photo"><img src="home-assets/soap.png" width="588" height="724" alt="" loading="lazy"></div>
+                  <div class="step__body">
+                    <span class="stepno spec">Step 01</span>
+                    <h3 class="t-h3"><a class="cover" href="stub.html">Ceramic Soap</a></h3>
+                    <p>Only 1–2&nbsp;oz for a complete wash.</p>
+                    <p class="step__size size t-small"><span class="muted">Size</span> <span class="mono">8 oz</span></p>
+                    <div class="step__buy">
+                      <p class="step__price t-h3 num">$20.76</p>
+                      <button class="btn btn--quiet btn--small" type="button" data-add aria-label="Add Ceramic Soap, 8 oz to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add</span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="step pcard" data-item data-name="Glass Cleaner" data-size="16 oz" data-price="31.95" data-img="home-assets/glass-cleaner.png">
+                <div class="step__in">
+                  <div class="step__photo photo"><img src="home-assets/glass-cleaner.png" width="588" height="724" alt="" loading="lazy"></div>
+                  <div class="step__body">
+                    <span class="stepno spec">Step 02</span>
+                    <h3 class="t-h3"><a class="cover" href="stub.html">Glass Cleaner</a></h3>
+                    <p>Ammonia-free and tint-safe.</p>
+                    <p class="step__size size t-small"><span class="muted">Size</span> <span class="mono">16 oz</span></p>
+                    <div class="step__buy">
+                      <p class="step__price t-h3 num">$31.95</p>
+                      <button class="btn btn--quiet btn--small" type="button" data-add aria-label="Add Glass Cleaner, 16 oz to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add</span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              </ol>
+              <button class="btn btn--accent btn--tile" type="button" data-add-all="set-2"><span class="btn__idle tile__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Add all 2 steps</span><span class="tile__dash">—</span><span class="tile__sum num" data-sum>$52.71</span></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+            </div>
+          </div>
+          <div class="pane" role="tabpanel" id="pane-3" aria-labelledby="tab-3">
+            <div class="pane__bar">
+              <p class="pane__sum">Clean, condition, protect&nbsp;— in that order.</p>
+              <a class="link" href="stub.html">Read the interior guide <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+            </div>
+            <div class="set" id="set-3" data-count="3">
+              <ol class="steps" role="list">
+              <li class="step pcard" data-item data-name="Interior Cleaner" data-size="8 oz" data-price="14.95" data-img="home-assets/interior-cleaner.png">
+                <div class="step__in">
+                  <div class="step__photo photo"><img src="home-assets/interior-cleaner.png" width="588" height="724" alt="" loading="lazy"></div>
+                  <div class="step__body">
+                    <span class="stepno spec">Step 01</span>
+                    <h3 class="t-h3"><a class="cover" href="stub.html">Interior Cleaner</a></h3>
+                    <p>Lifts grime with no shiny residue.</p>
+                    <p class="step__size size t-small"><span class="muted">Size</span> <span class="mono">8 oz</span></p>
+                    <div class="step__buy">
+                      <p class="step__price t-h3 num">$14.95</p>
+                      <button class="btn btn--quiet btn--small" type="button" data-add aria-label="Add Interior Cleaner, 8 oz to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add</span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="step pcard" data-item data-name="Interior Conditioner" data-size="" data-price="25.95" data-img="home-assets/interior-conditioner.png">
+                <div class="step__in">
+                  <div class="step__photo photo"><img src="home-assets/interior-conditioner.png" width="588" height="724" alt="" loading="lazy"></div>
+                  <div class="step__body">
+                    <span class="stepno spec">Step 02</span>
+                    <h3 class="t-h3"><a class="cover" href="stub.html">Interior Conditioner</a></h3>
+                    <p>A quick, easy way to get the interior looking like new.</p>
+                    <div class="step__buy">
+                      <p class="step__price t-h3 num">$25.95</p>
+                      <button class="btn btn--quiet btn--small" type="button" data-add aria-label="Add Interior Conditioner to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add</span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="step pcard" data-item data-name="Interior Ceramic" data-size="16 oz" data-price="39.95" data-img="home-assets/interior-ceramic.png">
+                <div class="step__in">
+                  <div class="step__photo photo"><img src="home-assets/interior-ceramic.png" width="588" height="724" alt="" loading="lazy"></div>
+                  <div class="step__body">
+                    <span class="stepno spec">Step 03</span>
+                    <h3 class="t-h3"><a class="cover" href="stub.html">Interior Ceramic</a></h3>
+                    <p>Adds SiO₂ and UV blockers to leather, vinyl and plastic.</p>
+                    <p class="step__size size t-small"><span class="muted">Size</span> <span class="mono">16 oz</span></p>
+                    <div class="step__buy">
+                      <p class="step__price t-h3 num">$39.95</p>
+                      <button class="btn btn--quiet btn--small" type="button" data-add aria-label="Add Interior Ceramic, 16 oz to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add</span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              </ol>
+              <button class="btn btn--accent btn--tile" type="button" data-add-all="set-3"><span class="btn__idle tile__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Add all 3 steps</span><span class="tile__dash">—</span><span class="tile__sum num" data-sum>$80.85</span></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+            </div>
+          </div>
+          <div class="pane" role="tabpanel" id="pane-4" aria-labelledby="tab-4">
+            <div class="pane__bar">
+              <p class="pane__sum">Take off the spots, work out light swirls, then seal the corrected paint.</p>
+              <a class="link" href="stub.html">Read the paint correction guide <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+            </div>
+            <div class="set" id="set-4" data-count="3">
+              <ol class="steps" role="list">
+              <li class="step pcard" data-item data-name="Water Spot Remover" data-size="" data-price="26.95" data-img="home-assets/water-spot-remover.png">
+                <div class="step__in">
+                  <div class="step__photo photo"><img src="home-assets/water-spot-remover.png" width="588" height="724" alt="" loading="lazy"></div>
+                  <div class="step__body">
+                    <span class="stepno spec">Step 01</span>
+                    <h3 class="t-h3"><a class="cover" href="stub.html">Water Spot Remover</a></h3>
+                    <p>Removes hard water spots.</p>
+                    <div class="step__buy">
+                      <p class="step__price t-h3 num">$26.95</p>
+                      <button class="btn btn--quiet btn--small" type="button" data-add aria-label="Add Water Spot Remover to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add</span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="step pcard" data-item data-name="Scratch &amp; Swirl Remover" data-size="16 oz" data-price="43.95" data-img="home-assets/scratch-swirl-remover.jpg">
+                <div class="step__in">
+                  <div class="step__photo photo"><img src="home-assets/scratch-swirl-remover.jpg" width="1000" height="1241" alt="" loading="lazy"></div>
+                  <div class="step__body">
+                    <span class="stepno spec">Step 02</span>
+                    <h3 class="t-h3"><a class="cover" href="stub.html">Scratch &amp; Swirl Remover</a></h3>
+                    <p>Light swirls and minor scratches come out instead of being filled.</p>
+                    <p class="step__size size t-small"><span class="muted">Size</span> <span class="mono">16 oz</span></p>
+                    <div class="step__buy">
+                      <p class="step__price t-h3 num">$43.95</p>
+                      <button class="btn btn--quiet btn--small" type="button" data-add aria-label="Add Scratch and Swirl Remover, 16 oz to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add</span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="step pcard" data-item data-name="Ceramic Spray" data-size="16 oz" data-price="44.95" data-img="home-assets/spray.png">
+                <div class="step__in">
+                  <div class="step__photo photo"><img src="home-assets/spray.png" width="588" height="724" alt="" loading="lazy"></div>
+                  <div class="step__body">
+                    <span class="stepno spec">Step 03</span>
+                    <h3 class="t-h3"><a class="cover" href="stub.html">Ceramic Spray</a></h3>
+                    <p>Seals the corrected paint. Spray, wipe, buff.</p>
+                    <p class="step__size size t-small"><span class="muted">Size</span> <span class="mono">16 oz</span></p>
+                    <div class="step__buy">
+                      <p class="step__price t-h3 num">$44.95</p>
+                      <button class="btn btn--quiet btn--small" type="button" data-add aria-label="Add Ceramic Spray, 16 oz to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add</span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              </ol>
+              <button class="btn btn--accent btn--tile" type="button" data-add-all="set-4"><span class="btn__idle tile__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Add all 3 steps</span><span class="tile__dash">—</span><span class="tile__sum num" data-sum>$115.85</span></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+            </div>
+          </div>
+          <div class="pane" role="tabpanel" id="pane-5" aria-labelledby="tab-5">
+            <div class="pane__bar">
+              <p class="pane__sum">One product: the tires, after the wash.</p>
+              <a class="link" href="stub.html">Read the wheels &amp; tires guide <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+            </div>
+            <div class="set" id="set-5" data-count="1">
+              <ol class="steps" role="list">
+              <li class="step pcard" data-item data-name="Wet Look Tire Shine" data-size="" data-price="36.95" data-img="home-assets/wet-look-tire-shine.jpg">
+                <div class="step__in">
+                  <div class="step__photo photo"><img src="home-assets/wet-look-tire-shine.jpg" width="1000" height="1241" alt="" loading="lazy"></div>
+                  <div class="step__body">
+                    <span class="stepno spec">Step 01</span>
+                    <h3 class="t-h3"><a class="cover" href="stub.html">Wet Look Tire Shine</a></h3>
+                    <p>The one product your tires need.</p>
+                    <div class="step__buy">
+                      <p class="step__price t-h3 num">$36.95</p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              </ol>
+              <button class="btn btn--accent btn--tile" type="button" data-add-all="set-5"><span class="btn__idle tile__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Add to cart</span><span class="tile__dash">—</span><span class="tile__sum num" data-sum>$36.95</span></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+            </div>
+          </div>
+          <div class="pane" role="tabpanel" id="pane-6" aria-labelledby="tab-6">
+            <div class="pane__bar">
+              <p class="pane__sum">A complete wash, from start to finish, in one box.</p>
+              <a class="link" href="stub.html">See all kits <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+            </div>
+            <div class="set" id="set-6" data-count="1">
+              <ol class="steps" role="list">
+              <li class="step pcard" data-item data-name="Ceramic Wash Kit" data-size="" data-price="114.50" data-img="home-assets/wash-kit.jpg">
+                <div class="step__in">
+                  <div class="step__photo photo photo--blend"><img src="home-assets/wash-kit.jpg" width="720" height="900" alt="" loading="lazy"></div>
+                  <div class="step__body">
+                    <span class="stepno spec">Kit</span>
+                    <h3 class="t-h3"><a class="cover" href="stub.html">Ceramic Wash Kit</a></h3>
+                    <p>Ceramic Soap, a low-pressure foam gun and a chenille wash mitt.</p>
+                    <p class="step__size size t-small"><span class="muted">Inside</span> <span class="mono">3 × 8 oz soap + gun + mitt</span></p>
+                    <div class="step__buy">
+                      <p class="step__price t-h3 num">$114.50</p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              </ol>
+              <button class="btn btn--accent btn--tile" type="button" data-add-all="set-6"><span class="btn__idle tile__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Add the kit</span><span class="tile__dash">—</span><span class="tile__sum num" data-sum>$114.50</span></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Added</span></button>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 3 · BEST SELLERS ═════════ -->
+<section class="section" aria-labelledby="hits-title">
+  <div class="wrap">
+    <div class="hits__head">
+      <p class="dsc hits__dsc" aria-hidden="true">Best sellers</p>
+      <h2 class="t-h2 hits__title" id="hits-title">Best sellers</h2>
+      <a class="link" href="stub.html">Shop all products <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+    </div>
+
+    <ul class="hits__list" id="hits">
+      <li class="hit pcard" data-item data-name="Ceramic Spray" data-size="16 oz" data-price="44.95" data-img="home-assets/spray.png">
+        <div class="hit__photo photo shine"><img src="home-assets/spray.png" width="588" height="724" alt="" loading="lazy">
+          <p class="hit__tag tag"><span><span class="sr-only">Rated </span>4.67<span class="sr-only"> out of 5,</span><span aria-hidden="true"> · </span>1,003<span class="hit__tag-word"> reviews</span></span></p>
+          <button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add 16 oz to cart" aria-describedby="hit-1" title="Add 16 oz to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+        </div>
+        <div class="hit__body">
+          <div class="hit__title">
+            <h3 class="t-h3" id="hit-1"><a class="cover" href="stub.html">Ceramic Spray</a></h3>
+            <p class="t-h3 num">$44.95</p>
+          </div>
+        </div>
+      </li>
+      <li class="hit pcard" data-item data-name="Ceramic Soap" data-size="8 oz" data-price="20.76" data-img="home-assets/soap.png">
+        <div class="hit__photo photo shine"><img src="home-assets/soap.png" width="588" height="724" alt="" loading="lazy">
+          <button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add 8 oz to cart" aria-describedby="hit-2" title="Add 8 oz to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+        </div>
+        <div class="hit__body">
+          <div class="hit__title">
+            <h3 class="t-h3" id="hit-2"><a class="cover" href="stub.html">Ceramic Soap</a></h3>
+            <p class="t-h3 num">$20.76</p>
+          </div>
+        </div>
+      </li>
+      <li class="hit pcard" data-item data-name="Interior Ceramic" data-size="16 oz" data-price="39.95" data-img="home-assets/interior-ceramic.png">
+        <div class="hit__photo photo shine"><img src="home-assets/interior-ceramic.png" width="588" height="724" alt="" loading="lazy">
+          <button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add 16 oz to cart" aria-describedby="hit-3" title="Add 16 oz to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+        </div>
+        <div class="hit__body">
+          <div class="hit__title">
+            <h3 class="t-h3" id="hit-3"><a class="cover" href="stub.html">Interior Ceramic</a></h3>
+            <p class="t-h3 num">$39.95</p>
+          </div>
+        </div>
+      </li>
+      <li class="hit pcard" data-item data-name="Interior Cleaner" data-size="8 oz" data-price="14.95" data-img="home-assets/interior-cleaner.png">
+        <div class="hit__photo photo shine"><img src="home-assets/interior-cleaner.png" width="588" height="724" alt="" loading="lazy">
+          <button class="btn btn--quiet btn--icon hit__add" type="button" data-add aria-label="Add 8 oz to cart" aria-describedby="hit-4" title="Add 8 oz to cart"><span class="btn__idle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="btn__done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+        </div>
+        <div class="hit__body">
+          <div class="hit__title">
+            <h3 class="t-h3" id="hit-4"><a class="cover" href="stub.html">Interior Cleaner</a></h3>
+            <p class="t-h3 num">$14.95</p>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════ 4 · WHY NEXGEN (ref MDAQJGVOFZUDM: label left, statement right, figures 2×2) ═════════ -->
+<section class="section" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="axis why">
+      <p class="dsc axis__dsc" aria-hidden="true">Why Nexgen</p>
+      <h2 class="t-h2 axis__title axis__title--swap" id="why-title">Why Nexgen</h2>
+
+      <p class="t-h3 t-run why__manifest">Nexgen began as a service company, detailing cars inside dealerships. Quality kept fluctuating from brand to brand, so we started making our own formulas. Today the same products are made for every car&nbsp;owner.</p>
+
+      <ul class="figs">
+        <li class="fig">
+          <p class="fig__num">13%</p>
+          <p class="fig__cap spec">SiO₂ in Ceramic Spray. Others: 2% or&nbsp;less</p>
+        </li>
+        <li class="fig">
+          <p class="fig__num">9/10</p>
+          <p class="fig__cap spec">#1 in the independent CarCareReviews test, ahead of CarPro Reload and&nbsp;Adam’s</p>
+        </li>
+        <li class="fig">
+          <p class="fig__num">4–5</p>
+          <p class="fig__cap spec">mid-sized cars from one 8&nbsp;oz&nbsp;bottle</p>
+        </li>
+        <li class="fig">
+          <p class="fig__num">6&nbsp;mo</p>
+          <p class="fig__cap spec">up to six months of protection, zero cure&nbsp;time</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 5 · REVIEWS (ref MDH98DNU3VVVT: portrait left, one review right, counter + arrows) ═════════ -->
+<section class="section" aria-labelledby="rev-title">
+  <div class="wrap">
+    <div class="axis rev" id="reviews" role="group" aria-roledescription="carousel" aria-label="Customer reviews">
+      <div class="rev__box">
+        <div class="rev__head">
+          <p class="dsc rev__dsc" aria-hidden="true">Reviews · 4.52 from 2,216</p>
+          <h2 class="t-h2 axis__title axis__title--swap" id="rev-title">Reviews<span class="sr-only">: rated 4.52 out of 5 from 2,216 ratings</span></h2>
+        </div>
+
+        <div class="rev__side">
+          <p class="spec num rev__count" aria-hidden="true"><span id="rev-now">01</span>/03</p>
+          <div class="rev__pic">
+            <div class="rev__photos photo">
+              <img class="rev__shot is-on" src="home-assets/spray.png" width="588" height="724" alt="Ceramic Spray, a bottle with its box" loading="lazy">
+              <img class="rev__shot rev__shot--blend" src="home-assets/wash-kit.jpg" width="720" height="900" alt="Nexgen products: three bottles of Ceramic Soap, a foam cannon, a wash mitt and a hose nozzle" loading="lazy">
+              <img class="rev__shot" src="home-assets/spray.png" width="588" height="724" alt="Ceramic Spray, a bottle with its box" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="rev__slides" id="rev-slides" aria-live="polite">
+          <i class="hexmark" aria-hidden="true"></i>
+          <figure class="rev__slide is-on" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <figcaption class="rev__who">
+              <b class="t-h3 rev__name">James Lang</b>
+              <span class="spec spec--key rev__src">Ceramic Spray · 16&nbsp;oz · Reviews.io</span>
+            </figcaption>
+            <blockquote class="rev__quote">“Simple to use. No hard buffing. Gives a great shine that last a long time. I&nbsp;get great water beading for at least nine months even in harsh dusty dirty conditions with constant baking sun in Arizona desert. Highly recommend.”</blockquote>
+          </figure>
+          <figure class="rev__slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+            <figcaption class="rev__who">
+              <b class="t-h3 rev__name">Jim Thomas</b>
+              <span class="spec spec--key rev__src">Onsite Shine · Nexgen partner</span>
+            </figcaption>
+            <blockquote class="rev__quote">“We enjoy using Nexgen in the shop because they have everything you need and nothing you don’t. The formulas are easy to use and we go through a lot less product compared to others due to their&nbsp;strength.”</blockquote>
+          </figure>
+          <figure class="rev__slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+            <figcaption class="rev__who">
+              <b class="t-h3 rev__name">Donald Burcham, Columbus</b>
+              <span class="spec spec--key rev__src">Ceramic Spray · Reviews.io</span>
+            </figcaption>
+            <blockquote class="rev__quote">“Used Nexgen Ceramic Spray on my new 2026 Honda CRV and it gave it a better shine than when we purchased the CRV. … It&nbsp;even darken the black plastic way better than Armor&nbsp;All.”</blockquote>
+          </figure>
+        </div>
+      </div>
+
+      <div class="rev__ctl">
+        <div class="rev__arrows">
+          <button class="btn btn--quiet btn--icon" type="button" data-rev="-1" aria-label="Previous review" aria-controls="rev-slides"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn--quiet btn--icon" type="button" data-rev="1" aria-label="Next review" aria-controls="rev-slides"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 5b · PARTNERS (refs MGEYOIXTHJRQM: small centred heading · MGEZETG74AA9Y / MDO8JLC9TV7VU: endless tape, a line between items) ═════════ -->
+<section class="section" aria-labelledby="partners-title">
+  <div class="wrap">
+    <h2 class="t-h3 partners__title" id="partners-title">Used by professional detailers and car dealerships for over a&nbsp;decade</h2>
+  </div>
+  <div class="marquee" id="marquee">
+    <div class="marquee__track">
+      <ul class="marquee__set">
+        <li><span class="mq__logo"><img src="home-assets/logo-ida-hq.png" width="655" height="408" style="--h: 42" alt="International Detailing Association, 2023 member" loading="lazy"></span></li>
+        <li><span class="mq__logo"><img src="home-assets/logo-onsite-shine-hq.png" width="1351" height="162" style="--h: 24" alt="Onsite Shine" loading="lazy"></span></li>
+        <li><span class="mq__logo mq__logo--color"><img src="home-assets/logo-mckenna-color.png" width="274" height="96" style="--h: 26.5; --rest-light: 1.5" alt="McKenna" loading="lazy"></span></li>
+        <li><span class="mq__logo"><img src="home-assets/logo-boniface-hiers-hq.png" width="968" height="352" style="--h: 38" alt="Boniface Hiers Chevrolet" loading="lazy"></span></li>
+        <li><span class="mq__logo"><img src="home-assets/logo-aca-hq.png" width="1447" height="300" style="--h: 32" alt="American Coatings Association" loading="lazy"></span></li>
+        <li><span class="mq__logo mq__logo--color"><img src="home-assets/logo-ica-color.png" width="595" height="232" style="--h: 44" alt="International Carwash Association" loading="lazy"></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 6 · NO SURPRISES (ref MABOUTJ3KXWT5: heading right of centre, numbered rows on hairlines; no big figure) ═════════ -->
+<section class="section" aria-labelledby="terms-title">
+  <div class="wrap">
+    <div class="axis terms">
+      <p class="dsc axis__dsc" aria-hidden="true">Guarantees</p>
+      <h2 class="t-h2 axis__title terms__title" id="terms-title">No surprises.</h2>
+
+      <ol class="trows">
+        <li class="trow">
+          <span class="spec trow__no" aria-hidden="true">01</span>
+          <h3 class="trow__name">Money back</h3>
+          <p class="trow__txt">30-day money-back guarantee</p>
+        </li>
+        <li class="trow">
+          <span class="spec trow__no" aria-hidden="true">02</span>
+          <h3 class="trow__name">Shipping</h3>
+          <p class="trow__txt">Free US shipping over $75 after discounts</p>
+        </li>
+        <li class="trow">
+          <span class="spec trow__no" aria-hidden="true">03</span>
+          <h3 class="trow__name">Arrived damaged?</h3>
+          <p class="trow__txt">We send another at no cost to&nbsp;you</p>
+        </li>
+      </ol>
+
+      <a class="link terms__more" href="stub.html">Shipping &amp; returns <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 6b · VIP, a promo banner. Facts: the VIP page of the site. See the CSS note.
+     Refs — a: MDQC5GQ8XJX7B, MGGMZ5XZ1M6KI, MDYEVX9QQGYY3 (a word the width of the page, the object in front of it) · b: MB2OLKMKM5LLJ, M81TJ2T5Z4PH0 (a car in one colour of light) ═════════ -->
+<section class="section" aria-labelledby="vip-title">
+  <div class="wrap">
+    <div class="axis vip">
+      <div class="vip__panel" id="vip">
+        <p class="dsc vip__dsc" aria-hidden="true">VIP membership</p>
+        <p class="vip__big" aria-hidden="true"><span class="vip__w1">30&nbsp;days</span><span class="vip__slot"><img class="vip__obj" src="home-assets/spray-hero-cut.png" width="1079" height="2367" alt="" loading="lazy"></span><span class="vip__w2">free</span></p>
+        <h2 class="t-h2 vip__title" id="vip-title"><span class="vip__t1">Try VIP free for 30&nbsp;days.</span> <span class="vip__t2">Then <span class="num">$12.57</span> a&nbsp;month.</span></h2>
+
+        <ol class="vip__perks">
+          <li><span class="spec" aria-hidden="true">01</span><p class="t-h3 t-run">Free shipping on all orders, no&nbsp;minimum</p></li>
+          <li><span class="spec" aria-hidden="true">02</span><p class="t-h3 t-run">40% off select products</p></li>
+          <li><span class="spec" aria-hidden="true">03</span><p class="t-h3 t-run">Free samples and giveaways</p></li>
+        </ol>
+
+        <p class="vip__note t-small">Optional: join only if you choose. A&nbsp;monthly subscription for US&nbsp;residents, 18+.</p>
+        <div class="vip__cta">
+          <a class="btn btn--accent" href="stub.html">Start the free trial</a>
+          <a class="link" href="stub.html">VIP terms <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+        </div>
+        <!-- desktop: the renewal said under the price; the "i" opens the rest on hover, focus and click. Phone and tablet: .vip__note and the link in .vip__cta -->
+        <div class="vip__fine t-small" id="vip-fine">
+          <p>Renews monthly at <span class="num">$12.57</span> after the 30-day free trial. Cancel anytime in My&nbsp;Account. <button class="vip__i" type="button" id="vip-i" aria-expanded="false" aria-controls="vip-pop" aria-label="More about the VIP terms"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button></p>
+          <div class="vip__pop t-small" id="vip-pop" hidden>
+            <p>A&nbsp;monthly subscription for US&nbsp;residents, 18+. Optional: join only if you choose.</p>
+            <a class="link" href="stub.html">Full VIP terms <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 7 · FINAL CALL (B-90; ref MDMO1TWGL8T1H, SAPIX: statement top-left, a square to press on the right, small ways out below, a hairline). Facts: the O’Reilly pages of the site ═════════ -->
+<section class="section" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta">
+      <p class="dsc cta__dsc" aria-hidden="true">Get Nexgen</p>
+      <h2 class="t-h2 cta__title" id="cta-title">Nexgen is on the shelf at 6,400+ O’Reilly Auto&nbsp;Parts stores across the&nbsp;U.S. Or&nbsp;order online&nbsp;today.</h2>
+      <a class="btn btn--accent btn--tile cta__tile" href="stub.html"><span class="tile__idle"><svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg><span>Shop now</span></span></a>
+      <div class="cta__links">
+        <a class="link" href="stub.html">Find a store <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+        <a class="link" href="stub.html">For detailers &amp; shops <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═════════ FOOTER (round 11: brand + newsletter + socials left, three short lists — Shop, Help, Company — from the axis, legal line with the support address under a hairline).
+     The navigation is here on purpose: the header leaves on the way down. Facts: contact and policy pages of the site ═════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="footer__logo" href="index.html" aria-label="Nexgen home"><img id="logo-img-foot" src="home-assets/logo-nexgen-blue.png" width="2329" height="787" alt="Nexgen" loading="lazy"></a>
+        <form class="footer__form" action="stub.html" aria-label="Newsletter" onsubmit="event.preventDefault(); location.href='stub.html';">
+          <input class="field" type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+          <button class="btn btn--accent btn--small" type="submit">Subscribe</button>
+        </form>
+        <p class="footer__consent t-small">By subscribing you agree to get emails from Nexgen. Unsubscribe at any time. <a class="is-lined" href="stub.html">Privacy&nbsp;Policy</a></p>
+        <ul class="footer__social">
+          <li><a class="iconbtn" href="stub.html" aria-label="Nexgen on Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+          <li><a class="iconbtn" href="stub.html" aria-label="Nexgen on Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a class="iconbtn" href="stub.html" aria-label="Nexgen on TikTok"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+          <li><a class="iconbtn" href="stub.html" aria-label="Nexgen on YouTube"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+        </ul>
+      </div>
+      <nav class="footer__col" aria-labelledby="foot-shop">
+        <h2 class="spec spec--key footer__head" id="foot-shop">Shop</h2>
+        <ul class="footer__list">
+          <li><a href="stub.html">Ceramics</a></li>
+          <li><a href="stub.html">Exterior</a></li>
+          <li><a href="stub.html">Interior</a></li>
+          <li><a href="stub.html">Accessories</a></li>
+          <li><a href="stub.html">Kits</a></li>
+          <li><a href="stub.html">All products</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="foot-help">
+        <h2 class="spec spec--key footer__head" id="foot-help">Help</h2>
+        <ul class="footer__list">
+          <li><a href="stub.html">Contact us</a></li>
+          <li><a href="stub.html">FAQ</a></li>
+          <li><a href="stub.html">Shipping &amp; returns</a></li>
+          <li><a href="stub.html">Find a store</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-labelledby="foot-company">
+        <h2 class="spec spec--key footer__head" id="foot-company">Company</h2>
+        <ul class="footer__list">
+          <li><a href="stub.html">About</a></li>
+          <li><a href="stub.html">Guides</a></li>
+          <li><a href="stub.html">VIP membership</a></li>
+          <li><a href="stub.html">For detailers &amp; shops</a></li>
+        </ul>
+      </nav>
+      <div class="footer__legal t-small">
+        <p>© 2026 Nexgen Global LLC · 2665 N Atlantic Ave Suite #315, Daytona Beach, FL 32118 · <a class="footer__mail" href="stub.html">support@getnexgen.com</a></p>
+        <ul>
+          <li><a href="stub.html">Privacy Policy</a></li>
+          <li><a href="stub.html">Terms of Service</a></li>
+          <li><a href="stub.html">Accessibility</a></li>
+          <li><a href="stub.html">VIP Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- reply in place: no window over the page, no upsell -->
+<div class="added" id="added" data-open="false" role="status" aria-live="polite">
+  <div class="added__thumb"><img id="added-img" src="home-assets/spray.png" alt="" width="588" height="724"></div>
+  <div class="added__text t-small">
+    <p class="muted" id="added-line1">Added to cart</p>
+    <p id="added-line2"></p>
+  </div>
+  <a class="btn btn--accent btn--small" href="stub.html">Check out</a>
+  <button class="iconbtn" type="button" id="added-close" aria-label="Dismiss cart message">
+    <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+  </button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  var plural = new Intl.PluralRules('en-US');
+  var cartLabel = { one: 'Cart, {n} item', other: 'Cart, {n} items' };
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+
+  /* ── block 2: real tabs (one job at a time); arrows move between tabs ── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs__list .tab'));
+  function selectTab(tab, animate) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      var pane = $(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      pane.classList.toggle('is-open', on);
+      pane.classList.toggle('is-fading', on && animate);
+    });
+  }
+  tabs.forEach(function (tab, i) {
+    /* pointer only: e.detail is 0 for keyboard activation — keyboard actions do not animate */
+    tab.addEventListener('click', function (e) { if (tab.getAttribute('aria-selected') !== 'true') selectTab(tab, e.detail > 0); });
+    tab.addEventListener('keydown', function (e) {
+      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      var next = e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs[tabs.length - 1] : d ? tabs[(i + d + tabs.length) % tabs.length] : null;
+      if (!next) return;
+      e.preventDefault();
+      selectTab(next, false);
+      next.focus();
+    });
+  });
+
+  /* the set total is counted from the cards, so the button can never disagree with them */
+  document.querySelectorAll('[data-add-all]').forEach(function (btn) {
+    var sum = 0;
+    $(btn.dataset.addAll).querySelectorAll('[data-item]').forEach(function (b) { sum += Number(b.dataset.price); });
+    btn.dataset.sum = sum.toFixed(2);
+    btn.querySelector('[data-sum]').textContent = money.format(sum);
+  });
+
+  /* ── cart: one tap adds, the reply appears in place ── */
+  var count = 0;
+  var bar = $('added'), line1 = $('added-line1'), line2 = $('added-line2'), thumb = $('added-img');
+  var countEl = $('cart-count'), cartLink = $('cart-link');
+  function flash(btn) {
+    btn.classList.add('is-added');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () { btn.classList.remove('is-added'); }, 1800);
+  }
+  function reply(n, title, detail, img) {
+    count += n;
+    countEl.textContent = String(count);
+    cartLink.setAttribute('aria-label', cartLabel[plural.select(count)].replace('{n}', String(count)));
+    line1.textContent = 'Added · ' + count + ' in cart';
+    line2.textContent = '';
+    var b = document.createElement('b'); b.textContent = title; line2.appendChild(b);
+    line2.appendChild(document.createTextNode(' ' + detail));
+    thumb.parentNode.hidden = !img;
+    if (img) thumb.src = img;
+    bar.dataset.open = 'true';
+    clearTimeout(bar._t);
+    bar._t = setTimeout(function () { if (!bar.matches(':hover, :focus-within')) bar.dataset.open = 'false'; }, 6000);
+  }
+  document.addEventListener('click', function (e) {
+    var all = e.target.closest('[data-add-all]');
+    if (all) {
+      var items = Array.prototype.slice.call($(all.dataset.addAll).querySelectorAll('[data-item]'));
+      var title = items.length > 1 ? items.length + ' products' : items[0].dataset.name;
+      var detail = (items.length > 1 ? items.map(function (b) { return b.dataset.name; }).join(', ') + ' · ' : '') + money.format(Number(all.dataset.sum));
+      reply(items.length, title, detail, items[0].dataset.img);
+      flash(all);
+      return;
+    }
+    var btn = e.target.closest('[data-add]');
+    if (!btn) return;
+    var it = btn.closest('[data-item]').dataset;   /* the product lives on the card, the button only adds it */
+    reply(1, it.name, (it.size ? it.size + ' · ' : '') + money.format(Number(it.price)), it.img);
+    flash(btn);
+  });
+  $('added-close').addEventListener('click', function () { bar.dataset.open = 'false'; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') bar.dataset.open = 'false'; });
+
+  /* ── header (round 9, from 1200): it leaves on the way down and comes back on the way up.
+        The scroll only tells the direction and sets one class, once per frame; the movement itself is a CSS transition of transform.
+        6 px of slack, so a trembling wheel or a touchpad does not flick it; near the top it always stays. ── */
+  var header = document.querySelector('.header');
+  if (header) (function () {
+    var lastY = window.scrollY, wait = false;
+    function check() {
+      wait = false;
+      var y = window.scrollY, d = y - lastY;
+      if (header.classList.contains('is-menu')) { header.classList.remove('is-away'); lastY = y; return; }   /* round 10: an open menu holds the header */
+      if (Math.abs(d) < 6) return;
+      header.classList.toggle('is-away', d > 0 && y > header.offsetHeight * 2);
+      lastY = y;
+    }
+    window.addEventListener('scroll', function () { if (!wait) { wait = true; requestAnimationFrame(check); } }, { passive: true });
+  })();
+
+  /* ── Shop menu (round 10, from 1200). Hover on "Shop" opens it, hover on a tab changes the right part in place;
+        leaving the header and the panel closes it after a short wait, so a slip of the hand does not flick it.
+        Keyboard: "Shop" is a button with aria-expanded; Enter / Space open it (at once, no fade) and focus goes to the open tab; arrows walk the tabs;
+        Esc closes and gives focus back to "Shop"; focus leaving the header closes too. ── */
+  var shopBtn = $('shop-btn'), shopMenu = $('shop-menu');
+  if (header && shopBtn && shopMenu) (function () {
+    var wide = window.matchMedia('(min-width: 1200px)');
+    var mTabs = Array.prototype.slice.call(shopMenu.querySelectorAll('.tab'));
+    var closeT = 0, tabT = 0, loaded = false;
+    function isOpen() { return header.classList.contains('is-menu'); }
+    function pick(tab) {
+      mTabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        $(t.getAttribute('aria-controls')).classList.toggle('is-open', on);
+      });
+    }
+    function open(soft) {
+      clearTimeout(closeT);
+      if (isOpen() || !wide.matches) return;
+      if (!loaded) { loaded = true; shopMenu.querySelectorAll('img[loading]').forEach(function (img) { img.loading = 'eager'; }); }   /* every section is ready before the first hover on its tab */
+      header.classList.toggle('is-menu-soft', !!soft);
+      header.classList.add('is-menu');
+      header.classList.remove('is-away');
+      shopBtn.setAttribute('aria-expanded', 'true');
+    }
+    function close(refocus) {
+      clearTimeout(closeT); clearTimeout(tabT);
+      if (!isOpen()) return;
+      if (refocus && shopMenu.contains(document.activeElement)) shopBtn.focus();
+      header.classList.remove('is-menu', 'is-menu-soft');
+      shopBtn.setAttribute('aria-expanded', 'false');
+    }
+    /* the pointer left: close after a short wait, unless it came back or the keyboard is working inside the panel */
+    var dim = $('shop-dim');   /* round 11: the darkened page under the panel. It lies inside the header, so for the pointer it counts as "outside": hovering it closes as leaving does, a click closes at once */
+    function inside() { return header.matches(':hover') && !(dim && dim.matches(':hover')); }
+    function later() { clearTimeout(closeT); closeT = setTimeout(function () { if (!inside() && !(shopMenu.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))) close(false); }, 220); }   /* focus left by a click (a tab, a "+") does not hold the panel: only the keyboard does */
+    if (dim) {
+      dim.addEventListener('mouseenter', later);
+      dim.addEventListener('mouseleave', function () { if (inside()) clearTimeout(closeT); });
+      dim.addEventListener('click', function () { close(false); });
+    }
+    shopBtn.addEventListener('mouseenter', function () { open(true); });
+    header.addEventListener('mouseenter', function () { clearTimeout(closeT); });
+    header.addEventListener('mouseleave', later);
+    shopBtn.addEventListener('click', function (e) {
+      if (e.detail > 0) { open(true); return; }                         /* pointer: hover has opened it already; a tap opens it */
+      if (isOpen()) { close(false); return; }
+      open(false);
+      (shopMenu.querySelector('.tab[aria-selected="true"]') || mTabs[0]).focus();
+    });
+    mTabs.forEach(function (tab, i) {
+      tab.addEventListener('mouseenter', function () { clearTimeout(tabT); tabT = setTimeout(function () { pick(tab); }, 80); });   /* 80 ms: a diagonal move to the cards does not change the section on the way */
+      tab.addEventListener('mouseleave', function () { clearTimeout(tabT); });
+      tab.addEventListener('click', function () { pick(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        var next = e.key === 'Home' ? mTabs[0] : e.key === 'End' ? mTabs[mTabs.length - 1] : d ? mTabs[(i + d + mTabs.length) % mTabs.length] : null;
+        if (!next) return;
+        e.preventDefault();
+        pick(next);
+        next.focus();
+      });
+    });
+    header.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !isOpen()) return;
+      shopBtn.focus();
+      close(false);
+    });
+    header.addEventListener('focusout', function (e) { if (isOpen() && e.relatedTarget && !header.contains(e.relatedTarget)) close(false); });
+    document.addEventListener('pointerdown', function (e) { if (isOpen() && !header.contains(e.target) && !bar.contains(e.target)) close(false); });
+    wide.addEventListener('change', function () {
+      if (wide.matches) return;
+      header.classList.remove('is-menu', 'is-menu-soft'); shopBtn.setAttribute('aria-expanded', 'false');
+    });
+  })();
+
+  /* ── block 6b, desktop: the "i" opens a small window with the rest of the terms.
+        Hover and focus show it, a click pins it (and unpins); Esc closes and keeps focus on the "i"; a click outside or focus leaving closes. The window holds a link, so it stays while the pointer or focus is in it. ── */
+  (function () {
+    var fine = $('vip-fine'), btn = $('vip-i'), pop = $('vip-pop');
+    if (!fine || !btn || !pop) return;
+    var pinned = false, t = 0;
+    function show() { clearTimeout(t); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+    function hide() { clearTimeout(t); pinned = false; pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    function soon() { clearTimeout(t); t = setTimeout(function () { if (!pinned && !fine.contains(document.activeElement) && !btn.matches(':hover') && !pop.matches(':hover')) hide(); }, 220); }
+    btn.addEventListener('mouseenter', show);
+    btn.addEventListener('mouseleave', soon);
+    pop.addEventListener('mouseenter', function () { clearTimeout(t); });
+    pop.addEventListener('mouseleave', soon);
+    btn.addEventListener('focus', show);
+    btn.addEventListener('click', function () { if (pinned) hide(); else { pinned = true; show(); } });
+    fine.addEventListener('focusout', function (e) { if (!e.relatedTarget || !fine.contains(e.relatedTarget)) { pinned = false; soon(); } });
+    fine.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); hide(); btn.focus({ preventScroll: true }); pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('pointerdown', function (e) { if (!pop.hidden && !fine.contains(e.target)) hide(); });
+  })();
+
+  /* ── block 5: reviews, one at a time; the photo follows the review. Arrows wrap round; ← → work while focus is inside ── */
+  var rev = $('reviews');
+  if (rev) {
+    var revSlides = Array.prototype.slice.call(rev.querySelectorAll('.rev__slide'));
+    var revShots = Array.prototype.slice.call(rev.querySelectorAll('.rev__shot'));
+    var revNow = $('rev-now'), revAt = 0;
+    var showReview = function (i, animate) {
+      revAt = (i + revSlides.length) % revSlides.length;
+      rev.classList.toggle('is-instant', !animate);          /* keyboard actions do not animate */
+      revSlides.forEach(function (s, k) { s.classList.toggle('is-on', k === revAt); });
+      revShots.forEach(function (s, k) { s.classList.toggle('is-on', k === revAt); });
+      revNow.textContent = ('0' + (revAt + 1)).slice(-2);
+    };
+    rev.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-rev]');
+      if (b) showReview(revAt + Number(b.dataset.rev), e.detail > 0);
+    });
+    rev.addEventListener('keydown', function (e) {
+      var d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      showReview(revAt + d, false);
+    });
+  }
+
+  /* ── block 5b: the tape of logos. The set is copied until the tape covers the screen plus one set;
+        the track then runs left by exactly one set (100% / copies), so the joint cannot jump. Speed is constant: 40 px/s ── */
+  var mq = $('marquee');
+  if (mq) {
+    var mqTrack = mq.firstElementChild, mqSet = mqTrack.firstElementChild;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var fillTape = function () {
+      if (still.matches) { mq.classList.remove('is-live'); mqSet.style.width = ''; return; }
+      mq.classList.add('is-live');
+      var sets = Array.prototype.slice.call(mqTrack.children);
+      sets.forEach(function (s) { s.style.width = ''; });
+      var w = Math.ceil(mqSet.getBoundingClientRect().width);   /* a whole number of pixels: the frame after the joint is the first frame, pixel for pixel */
+      if (!w) return;
+      var n = Math.ceil(window.innerWidth / w) + 1;
+      while (mqTrack.children.length < n) {
+        var copy = mqSet.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        mqTrack.appendChild(copy);
+      }
+      Array.prototype.forEach.call(mqTrack.children, function (s) { s.style.width = w + 'px'; });
+      mqTrack.style.setProperty('--mq-n', String(mqTrack.children.length));
+      mqTrack.style.setProperty('--mq-dur', (w / 40).toFixed(2) + 's');
+    };
+    fillTape();
+    window.addEventListener('resize', fillTape);
+    if (still.addEventListener) still.addEventListener('change', fillTape);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { mq.classList.toggle('is-off', !en[0].isIntersecting); }).observe(mq);
+    }
+  }
+})();
+</script>
+</body>
+</html>
