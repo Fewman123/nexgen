@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexgen: главная — было → стало</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>К обзору</a>
+    <nav class="tabs" aria-label="Страницы отчёта">
+      <a href="index.html">Обзор</a>
+      <a href="map.html">Карта сайта</a>
+      <a href="home.html" aria-current="page">Главная</a>
+      <a href="templates.html">Шаблоны</a>
+      <a href="problems.html">Проблемы</a>
+      <a href="client.html">Что уточним после старта</a>
+      <a href="decisions.html">Решения<span class="cnt" title="Все решения закрыты">✓</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="phead">
+    <div class="eyebrow">Подробно · главная</div>
+    <h1>Главная: 13 блоков в первой версии → 9 в итоге</h1>
+    <p class="lead">Старая главная — витрина без порядка: пять кнопок «купить», ни одной на распродажу, а единственный главный заголовок — вопрос про отзывы. Новая ведёт сверху вниз: <b>результат → выбор → почему верить → без сюрпризов → купить.</b></p>
+    <div class="callout s-dec" style="margin-top:18px;max-width:78ch"><b>Итог 30.11:</b> в первой версии структуры было 13 блоков (больше порога в 10). Дизайнер согласился слить похожие («Да все ок») — вышло 7. При сборке главной два блока снова разделили: «Отзывы» отдельно от «Партнёров», а VIP вынесен из «Без сюрпризов» в свой баннер. Итог — 9 блоков. Ни одна страница не потеряла вход с главной.</div>
+    <nav class="toc" aria-label="На этой странице">
+      <span class="lbl">На странице</span>
+      <a href="#scheme-sec"><span class="n">1</span>Схема</a>
+      <a href="#new"><span class="n">2</span>Новая главная</a>
+      <a href="#old"><span class="n">3</span>Старая главная</a>
+      <a href="#why9"><span class="n">4</span>Почему 9, а не 13</a>
+    </nav>
+  </div>
+
+  <section class="sec" id="scheme-sec">
+    <div class="shead"><h2><span class="n">1</span>Что куда переехало</h2></div>
+    <p class="sub">Наведите на блок — подсветятся его связи. Пунктир — переехала только часть (слоган).</p>
+    <div class="scheme">
+      <svg class="links" aria-hidden="true"></svg>
+      <div class="col">
+        <h3><b>9</b> смысловых блоков на старой главной</h3>
+        <div class="blks">
+          <div class="blk" id="o1" data-to="n1"><span class="i">1</span><div><b>Видео и «Powerful. Professional. Results.»</b><span class="d">безличный слоган, кнопка ведёт на витрину разделов</span></div></div>
+          <div class="blk" id="o2" data-to="n6"><span class="i">2</span><div><b>Логотипы «Trusted for over 20 years»</b><span class="d">а ниже — «больше десяти лет»</span></div></div>
+          <div class="blk" id="o3" data-to="n4 n1~"><span class="i">3</span><div><b>«The Nexgen Difference»</b><span class="d">четыре прилагательных и спрятанный слоган</span></div></div>
+          <div class="blk" id="o4" data-to="n3"><span class="i">4</span><div><b>10 популярных товаров</b><span class="d">цена ниже реальной, кнопок в корзину нет</span></div></div>
+          <div class="blk" id="o5" data-to="n3"><span class="i">5</span><div><b>Слайдер двух наборов</b><span class="d">первый распродан</span></div></div>
+          <div class="blk" id="o6" data-to="n7"><span class="i">6</span><div><b>Гарантии «100%, no questions asked»</b><span class="d">политика обещает другое</span></div></div>
+          <div class="blk" id="o7" data-to="n5"><span class="i">7</span><div><b>«Will you be our next amazing review?»</b><span class="d">и виджет отзывов</span></div></div>
+          <div class="blk" id="o8" data-to="n9"><span class="i">8</span><div><b>Кнопка «Buy now»</b><span class="d">одна из пяти</span></div></div>
+          <div class="blk" id="o9" data-to="n5"><span class="i">9</span><div><b>Цитата эксперта</b><span class="d">с логотипом другой мастерской</span></div></div>
+        </div>
+      </div>
+      <div class="gap" aria-hidden="true"></div>
+      <div class="col">
+        <h3><b>9</b> блоков стало</h3>
+        <div class="blks">
+          <div class="blk s-keep" id="n1"><span class="i">1</span><div><b>Первый экран</b><span class="d">результат и обещание бренда</span><span class="from">← из 1, слоган из 3</span></div></div>
+          <div class="blk s-new" id="n2"><span class="i">2</span><div><b>Подбор по задаче</b><span class="d">6 задач, порядок, набор одной кнопкой</span><span class="from">новый</span></div></div>
+          <div class="blk s-mrg" id="n3"><span class="i">3</span><div><b>Хиты продаж</b><span class="d">честная цена, «+ в корзину»</span><span class="from">← из 4 и 5</span></div></div>
+          <div class="blk s-mrg tall" id="n4"><span class="i">4</span><div><b>Почему Nexgen</b><span class="d">о компании и 4 цифры</span><span class="from">← из 3 + новое</span></div></div>
+          <div class="blk s-mrg" id="n5"><span class="i">5</span><div><b>Отзывы</b><span class="d">3 отзыва с фото товара</span><span class="from">← из 7 и 9</span></div></div>
+          <div class="blk s-mrg" id="n6"><span class="i">6</span><div><b>Партнёры</b><span class="d">бегущая строка логотипов</span><span class="from">← из 2</span></div></div>
+          <div class="blk s-mrg" id="n7"><span class="i">7</span><div><b>Без сюрпризов</b><span class="d">возврат, доставка, замена</span><span class="from">← из 6</span></div></div>
+          <div class="blk s-new" id="n8"><span class="i">8</span><div><b>VIP</b><span class="d">30 дней бесплатно, затем $12.57</span><span class="from">новый</span></div></div>
+          <div class="blk s-mrg" id="n9"><span class="i">9</span><div><b>Финальный призыв</b><span class="d">здесь, в магазине или как бизнес</span><span class="from">← из 8 + новое</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="new">
+    <div class="shead"><h2><span class="n">2</span>Новая главная сверху вниз</h2></div>
+    <p class="sub">У каждого блока — зачем он здесь, что внутри и какое сомнение покупателя закрывает. Откуда взялся и куда ведёт — в раскрывающемся блоке.</p>
+    <div class="filter" data-for="#newlist" role="group" aria-label="Фильтр по метке">
+      <span class="lbl">Показать:</span>
+      <button class="fbtn" type="button" data-f="all" aria-pressed="true">Все <span class="c"></span></button>
+      <button class="fbtn s-keep" type="button" data-f="keep" aria-pressed="false"><i class="dot"></i>был, переделан <span class="c"></span></button>
+      <button class="fbtn s-mrg" type="button" data-f="mrg" aria-pressed="false"><i class="dot"></i>слит <span class="c"></span></button>
+      <button class="fbtn s-new" type="button" data-f="new" aria-pressed="false"><i class="dot"></i>новое внутри <span class="c"></span></button>
+      <button class="fbtn s-dec" type="button" data-f="hyp" aria-pressed="false"><i class="dot"></i>решено 30.11 <span class="c"></span></button>
+    </div>
+
+    <div class="grid g2" id="newlist">
+      <article class="card" data-s="keep">
+        <div class="ctop"><h3>1 · Первый экран</h3><span class="chips"><span class="tag s-keep">был, переделан</span></span></div>
+        <p class="small"><b>Зачем:</b> покупают ради вида — поэтому сначала результат.</p>
+        <ul class="bul" style="margin-top:8px">
+          <li>Кадр будущего видео: рука с бутылкой над мокрым капотом, вода скатывается с блестящего лака. Само видео — позже.</li>
+          <li>Обещание бренда его же словами — «Detail Like a Pro. Simply Spray, Buff &amp; Go.» вместо безличного «Powerful. Professional. Results.»</li>
+          <li>Рядом с кадром — «Our best seller»: Ceramic Spray с ценой, оценкой 4.67 и кнопкой «Add to cart».</li>
+          <li>Распродажа — полосой над шапкой, а не строкой под кнопкой.</li>
+          <li>«AS SEEN ON» FOX, NBC, USA TODAY убран: ссылок на публикации нет, а правила <span class="term" data-t="FTC" data-tip="Федеральная торговая комиссия США. Следит, чтобы реклама, отзывы и «Made in USA» были подтверждены.">FTC</span> требуют подтверждения.</li>
+        </ul>
+        <p class="quote">Отзыв покупателя: <i>«It is like looking into a mirror.»</i></p>
+        <details class="more"><summary>Откуда и куда</summary><div class="in"><p>Из старого блока 1 (видео); слоган — из блока 3.</p></div></details>
+      </article>
+
+      <article class="card" data-s="new">
+        <div class="ctop"><h3>2 · Подбор по задаче</h3><span class="chips"><span class="tag s-new">новый</span></span></div>
+        <p class="small"><b>Зачем:</b> после первого экрана главный вопрос — «что из 58 товаров нужно мне?». Это и есть отличие от конкурентов.</p>
+        <ul class="bul" style="margin-top:8px">
+          <li>Шесть задач: защита и блеск, мойка, салон, царапины и водяные пятна, колёса и шины, наборы.</li>
+          <li>Выбрал задачу — видишь от одного до трёх товаров в порядке нанесения; набор можно добавить в корзину целиком одной кнопкой или взять только недостающую бутылку.</li>
+          <li>У каждой задачи — руководство; под вкладками — вход во все руководства (раньше это был отдельный блок).</li>
+        </ul>
+        <p class="quote">Вопрос из справки: <i>«I have a new car what ceramic product should I use?»</i></p>
+        <details class="more"><summary>Откуда и куда</summary><div class="in"><p>Новый. Сюда слит блок «Руководства по задачам»: блог — главный вход из поиска (66 статей за 2026 год), а на старой главной о нём ни слова. Ведёт в каталог (товары задачи), в корзину и в блог.</p><p>Открыто: карточки задач или квиз — на странице <a href="decisions.html#d-3-3">решений</a>.</p></div></details>
+      </article>
+
+      <article class="card" data-s="mrg hyp">
+        <div class="ctop"><h3>3 · Хиты продаж</h3><span class="chips"><span class="tag s-mrg">слит</span> <span class="tag s-dec">решено 30.11</span></span></div>
+        <p class="small"><b>Зачем:</b> кто знает, чего хочет, — два клика до оплаты, не уходя в каталог.</p>
+        <ul class="bul" style="margin-top:8px">
+          <li>Четыре хита: Ceramic Spray, Ceramic Soap, Interior Ceramic, Interior Cleaner.</li>
+          <li>Цена — только того объёма, что есть в наличии; распроданное не продвигается.</li>
+          <li>Карточка проще: фото, название, цена, оценка. Вся карточка ведёт на страницу товара.</li>
+          <li>Второе действие — быстрое «+ в корзину» <span class="term" data-t="Ходовой объём" data-tip="Размер бутылки, который покупают чаще всего и который есть в наличии. На кнопке подписан: «+ 8 oz».">ходового объёма</span>.</li>
+        </ul>
+        <div class="callout s-dec" style="margin-top:12px">Упрощённая карточка — <b>решено 30.11</b>: дизайнер выбрал «Упростить». <a href="decisions.html#d-hits">Посмотреть решение</a></div>
+        <details class="more"><summary>Откуда и куда</summary><div class="in"><p>Из старых блоков 4 («Top Nexgen Products» — у части цена ниже реальной) и 5 (слайдер, первый набор распродан). Ведёт на страницу товара и в корзину.</p></div></details>
+      </article>
+
+      <article class="card" data-s="mrg new">
+        <div class="ctop"><h3>4 · Почему Nexgen</h3><span class="chips"><span class="tag s-mrg">слит</span> <span class="tag s-new">новое внутри</span></span></div>
+        <p class="small"><b>Зачем:</b> выбирая, человек сомневается, не такое ли это средство, как все. Отвечаем рассказом о компании и четырьмя цифрами с её же сайта.</p>
+        <ul class="bul" style="margin-top:8px">
+          <li>Рассказ: Nexgen начинал как сервис по уходу за машинами в автосалонах; качество у чужих брендов плавало, поэтому компания стала делать свои формулы — теперь их делают для любого владельца.</li>
+          <li>13% <span class="term" data-t="SiO2" data-tip="Диоксид кремния — «керамика» в составе спрея. Чем больше процент, тем плотнее защитный слой.">SiO2</span> в Ceramic Spray (у других — 2% и меньше); 9/10 и первое место в независимом тесте CarCareReviews; 4–5 машин из одной бутылки 8 oz; до шести месяцев защиты без времени на отверждение.</li>
+        </ul>
+        <p class="quote">Сомнение покупателя: <i>«It seems to do the same thing all the other ones do»</i></p>
+        <details class="more"><summary>Откуда и куда</summary><div class="in"><p>Из старого блока 3 «The Nexgen Difference»: прилагательные заменены рассказом и цифрами. Цифры — со страниц самого сайта; 13% — только с протоколом испытаний. Сравнение с мастерской и автомойкой в итоговую версию не вошло. Блок никуда не ведёт: «О компании» — из шапки и подвала.</p></div></details>
+      </article>
+
+      <article class="card" data-s="mrg">
+        <div class="ctop"><h3>5 · Отзывы</h3><span class="chips"><span class="tag s-mrg">слит</span></span></div>
+        <p class="small"><b>Зачем:</b> поверив числам, человек хочет услышать живых покупателей.</p>
+        <ul class="bul" style="margin-top:8px">
+          <li>Три настоящих отзыва — дословно, с именем и источником: James Lang и Donald Burcham о Ceramic Spray, Jim Thomas из Onsite Shine (с подписью, что он партнёр бренда).</li>
+          <li>Рядом — фото товара; отзывы листаются стрелками.</li>
+          <li>Рейтинг из виджета: 4.52 из 5 по 2 216 отзывам. Убраны «thousands», «10,000+», «7,000+», «2,000+» — на сайте было пять разных чисел.</li>
+        </ul>
+        <details class="more"><summary>Откуда и куда</summary><div class="in"><p>Из старых блоков 7 («Will you be our next amazing review?» и виджет) и 9 (цитата эксперта — теперь один из трёх отзывов, с правильной подписью вместо чужого логотипа). Блок отделён от «Партнёров»: голос покупателей и логотипы — разные доказательства.</p></div></details>
+      </article>
+
+      <article class="card" data-s="mrg">
+        <div class="ctop"><h3>6 · Партнёры</h3><span class="chips"><span class="tag s-mrg">слит</span></span></div>
+        <p class="small"><b>Зачем:</b> показать, кто из профессионалов работает с Nexgen.</p>
+        <ul class="bul" style="margin-top:8px">
+          <li>Заголовок: «Used by professional detailers and car dealerships for over a decade».</li>
+          <li>Бегущая строка из шести логотипов: International Detailing Association (член 2023), Onsite Shine, McKenna, Boniface Hiers Chevrolet, American Coatings Association, International Carwash Association.</li>
+          <li>Одна формулировка срока — «больше десяти лет», без «20 лет» рядом.</li>
+        </ul>
+        <details class="more"><summary>Откуда и куда</summary><div class="in"><p>Из старого блока 2 «Trusted for over 20 years by»: те же шесть логотипов, но с одним сроком. История компании на сайте противоречит сама себе («20 лет» и «больше десяти лет»), а юрлицо зарегистрировано в 2020 — клиент уточнит.</p></div></details>
+      </article>
+
+      <article class="card" data-s="mrg">
+        <div class="ctop"><h3>7 · Без сюрпризов</h3><span class="chips"><span class="tag s-mrg">слит</span></span></div>
+        <p class="small"><b>Зачем:</b> перед покупкой страшно, что вернуть будет мучением, а посылка придёт битой.</p>
+        <ul class="bul" style="margin-top:8px">
+          <li>Возврат денег — 30 дней.</li>
+          <li>Бесплатная доставка по США от $75 после скидок.</li>
+          <li>Посылка пришла повреждённой — отправим другую бесплатно.</li>
+        </ul>
+        <p class="small muted" style="margin-top:8px">Гарантия — теми же словами, что в политике и в карточке. Какие слова — уточним после старта.</p>
+        <details class="more"><summary>Откуда и куда</summary><div class="in"><p>Из старого блока 6: «100%, no questions asked» против «partial refund or a denial of claim» в политике. Теперь три коротких условия, а VIP из блока вынесен. Ведёт на «Доставка и возврат».</p></div></details>
+      </article>
+
+      <article class="card" data-s="new">
+        <div class="ctop"><h3>8 · VIP</h3><span class="chips"><span class="tag s-new">новый</span></span></div>
+        <p class="small"><b>Зачем:</b> членство — не мелкая строка в условиях, а честное предложение со своей ценой.</p>
+        <ul class="bul" style="margin-top:8px">
+          <li>Баннер: «Try VIP free for 30 days. Then $12.57 a month.»</li>
+          <li>Три выгоды: бесплатная доставка без минимума, скидка 40% на часть товаров, бесплатные образцы и розыгрыши.</li>
+          <li>Условия продления — рядом с ценой: ежемесячная подписка после бесплатного месяца, только для жителей США от 18 лет, вступление добровольное.</li>
+        </ul>
+        <p class="quote">Жалоба на <span class="term" data-t="BBB" data-tip="Better Business Bureau — американский сайт жалоб и рейтингов компаний.">BBB</span>: <i>«keeps charging my CC $12.57 for a VIP membership that I was unaware of»</i></p>
+        <details class="more"><summary>Откуда и куда</summary><div class="in"><p>Новый. Раньше VIP был пунктом меню без цены, а в предыдущей версии — строкой внутри «Без сюрпризов». Теперь отдельный баннер: цена и продление видны до вступления. Ведёт на страницу VIP и её условия. Если клиент закроет программу, блок уйдёт целиком.</p></div></details>
+      </article>
+
+      <article class="card" data-s="mrg new">
+        <div class="ctop"><h3>9 · Финальный призыв</h3><span class="chips"><span class="tag s-mrg">слит</span> <span class="tag s-new">новое внутри</span></span></div>
+        <p class="small"><b>Зачем:</b> когда понятно, что выбрать и почему верить, страница заканчивается выбором.</p>
+        <ul class="bul" style="margin-top:8px">
+          <li>Фраза: Nexgen стоит на полках 6 400+ магазинов <span class="term" data-t="O'Reilly Auto Parts" data-tip="Сеть автомагазинов в США. Купивший там может загрузить чек и получить кредит на сайте.">O'Reilly</span> по всей стране — или закажите онлайн сегодня.</li>
+          <li>Одна главная кнопка — «Shop now».</li>
+          <li>Рядом, слабее: «Find a store» и «For detailers &amp; shops» — дверь для детейлеров и магазинов, не голой ссылкой.</li>
+        </ul>
+        <details class="more"><summary>Откуда и куда</summary><div class="in"><p>Слиты кнопка «Buy now» (старый блок 8) и два новых пути: «Find a store» (раньше — только в шапке) и «For detailers &amp; shops» (раньше — «Wholesale» в подвале). Ведёт на «Где купить» и «Для бизнеса».</p></div></details>
+      </article>
+
+      <article class="card" data-s="keep" style="background:var(--surface-2)">
+        <div class="ctop"><h3>Полоса, шапка, подвал</h3><span class="chips"><span class="tag s-keep">были, переделаны</span></span></div>
+        <ul class="bul">
+          <li><span class="term" data-t="Полоса объявлений" data-tip="Узкая строка над шапкой сайта с акцией или условием.">Полоса</span> кликается и показывает идущую распродажу Black Friday: 25% на всё, 30% от $100, 35% от $150, до 1 декабря.</li>
+          <li>Шапка: логотип есть и на телефоне; меню — Shop, Kits, Guides, Find a store, About. Shop раскрывается на 8 вкладок-категорий (Best sellers, Ceramics, Exterior, Interior, Accessories, Compounds, Kits, All products) по четыре карточки.</li>
+          <li>Шапка прячется при прокрутке вниз и возвращается при прокрутке вверх.</li>
+          <li>Один подвал вместо двух разных: подписка на рассылку, списки Shop, Help и Company, соцсети, внизу — почта поддержки и юрлицо.</li>
+        </ul>
+      </article>
+      <p class="empty-msg is-hidden">Под эту метку блоков нет.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="old">
+    <div class="shead"><h2><span class="n">3</span>Старая главная сверху вниз</h2></div>
+    <p class="sub">Снимок 29.11.2026, седьмой день распродажи Black Friday. Скриншоты — в раскрывающихся блоках.</p>
+    <div class="grid g3">
+      <article class="card"><div class="ctop"><h3>Полоса «Spend $75 for free US shipping»</h3></div><p class="small">Не кликается. Порога $75 нет ни в одной политике доставки.</p><p class="where">→ стало: полоса объявлений</p></article>
+      <article class="card"><div class="ctop"><h3>Шапка с мега-меню</h3></div><p class="small">8 разделов с распроданными товарами и 13 серых заглушек вместо фото; на телефоне нет логотипа.</p><p class="where">→ стало: шапка</p></article>
+      <article class="card"><div class="ctop"><h3>Пустые секции</h3><span class="tag s-del">убраны</span></div><p class="small">Две пустые секции перед первым экраном и пустое всплывающее окно в конце.</p><p class="where">→ стало: у каждого блока есть причина стоять</p></article>
+      <article class="card"><div class="ctop"><h3>1 · Видео и «Powerful. Professional. Results.»</h3></div><p class="small">Безличный слоган; «Shop now» ведёт на витрину разделов. «AS SEEN ON» без ссылок.</p><p class="where">→ стало: 1 · Первый экран</p>
+        <details class="more"><summary>Скриншоты</summary><div class="in"><div class="shots" style="grid-template-columns:2fr 1fr"><figure><img class="cover" loading="lazy" src="img/screen-home-hero-desktop.jpg" alt="Первый экран старой главной на компьютере"><figcaption>компьютер, 1440</figcaption></figure><figure><img class="cover" loading="lazy" src="img/screen-home-hero-mobile.jpg" alt="Первый экран старой главной на телефоне"><figcaption>телефон, 375</figcaption></figure></div></div></details></article>
+      <article class="card"><div class="ctop"><h3>2 · «Trusted for over 20 years by»</h3></div><p class="small">Бегущая строка логотипов. А ниже на той же главной — «больше десяти лет».</p><p class="where">→ стало: 6 · Партнёры</p>
+        <details class="more"><summary>Логотипы</summary><div class="in"><div class="shots"><figure><img loading="lazy" src="img/home-trusted-2-mckenna.png" alt="Логотип McKenna"></figure><figure><img loading="lazy" src="img/home-trusted-3-intl-carwash-assoc.png" alt="Логотип International Carwash Association"></figure><figure><img loading="lazy" src="img/home-trusted-4-ida-2023.png" alt="Бейдж IDA 2023"><figcaption>бейдж 2023 года — в 2026</figcaption></figure></div></div></details></article>
+      <article class="card"><div class="ctop"><h3>3 · «The Nexgen Difference»</h3></div><p class="small">Четыре пункта-прилагательных и слоган бренда, спрятанный в середину страницы.</p><p class="where">→ стало: 4 · Почему Nexgen; слоган → 1</p>
+        <details class="more"><summary>Значки блока</summary><div class="in"><div class="shots"><figure><img loading="lazy" src="img/home-diff-icon-made-in-usa.png" alt="Значок Made in USA"></figure><figure><img loading="lazy" src="img/home-diff-icon-quality.png" alt="Значок качества"></figure><figure><img loading="lazy" src="img/home-diff-icon-trusted-pros.png" alt="Значок Trusted by the Pros"></figure></div></div></details></article>
+      <article class="card"><div class="ctop"><h3>4 · «Top Nexgen Products»</h3></div><p class="small">10 карточек; у части цена ниже реальной — берётся распроданный объём; кнопок в корзину нет.</p><p class="where">→ стало: 3 · Хиты продаж</p>
+        <details class="more"><summary>Товары</summary><div class="in"><div class="shots"><figure><img loading="lazy" src="img/home-top-01-ceramic-spray.png" alt="Ceramic Spray"></figure><figure><img loading="lazy" src="img/home-top-02-ceramic-soap.png" alt="Ceramic Soap"></figure><figure><img loading="lazy" src="img/home-top-03-interior-ceramic.png" alt="Interior Ceramic"></figure></div></div></details></article>
+      <article class="card"><div class="ctop"><h3>5 · Слайдер двух наборов</h3></div><p class="small">Первый слайд — Clay Bar Detail Kit с кнопкой «Order now», а он распродан.</p><p class="where">→ стало: 3 · Хиты продаж</p></article>
+      <article class="card"><div class="ctop"><h3>6 · Гарантии</h3></div><p class="small">«100% money-back guarantee, no questions asked» — а политика обещает частичный возврат или отказ и обратную доставку за счёт покупателя.</p><p class="where">→ стало: 7 · Без сюрпризов</p>
+        <details class="more"><summary>Значок</summary><div class="in"><div class="shots"><figure><img loading="lazy" src="img/home-guarantee-badge-moneyback.png" alt="Значок 100% money-back guarantee"></figure></div></div></details></article>
+      <article class="card"><div class="ctop"><h3>7 · «Will you be our next amazing review?»</h3></div><p class="small">Единственный главный заголовок всей страницы. Под ним виджет: 4.52 из 5, 2 216 отзывов.</p><p class="where">→ стало: 5 · Отзывы</p></article>
+      <article class="card"><div class="ctop"><h3>8 · Кнопка «Buy now»</h3></div><p class="small">Ведёт в каталог через перенаправление. На главной пять таких призывов, ни одного на распродажу.</p><p class="where">→ стало: 9 · Финальный призыв</p></article>
+      <article class="card"><div class="ctop"><h3>9 · Цитата эксперта</h3></div><p class="small">Над цитатой Jim Thomas — логотип Motorhead Garage, а подписан он как Onsite Shine.</p><p class="where">→ стало: 5 · Отзывы</p>
+        <details class="more"><summary>Как было</summary><div class="in"><div class="shots"><figure><img loading="lazy" src="img/home-review-motorhead-garage-logo.png" alt="Логотип Motorhead Garage над цитатой"><figcaption>логотип над цитатой</figcaption></figure><figure><img class="cover" loading="lazy" src="img/home-review-expert-photo.png" alt="Фото эксперта"><figcaption>фото эксперта</figcaption></figure></div></div></details></article>
+      <article class="card"><div class="ctop"><h3>Два разных подвала</h3></div><p class="small">Для компьютера и телефона — разные ссылки и подписи; в мобильном нет блога, CARFAX, доступности.</p><p class="where">→ стало: один подвал</p></article>
+    </div>
+  </section>
+
+  <section class="sec" id="why9">
+    <div class="shead"><h2><span class="n">4</span>Почему 9, а не 13</h2></div>
+    <p class="sub">Первая версия структуры предлагала 13 блоков — каждый закрывал своё сомнение, но вместе получалось длинно. Похожие по задаче блоки слиты (получилось 7); два из них при сборке снова разделили, потому что доказательства разные.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Почему Nexgen</h3><p class="small" style="margin-top:6px">Забрал «кто за брендом»: рассказ о компании и четыре цифры с сайта в одном месте.</p></div>
+      <div class="card"><h3>Отзывы и Партнёры — два блока</h3><p class="small" style="margin-top:6px">Было слито в «Доверие». Голос покупателей и логотипы профессионалов — разные доказательства, у каждого свой ритм: карусель и бегущая строка.</p></div>
+      <div class="card"><h3>Без сюрпризов и VIP — два блока</h3><p class="small" style="margin-top:6px">Три условия возврата и доставки остались короткими; VIP со своей ценой и продлением ушёл в отдельный баннер.</p></div>
+      <div class="card"><h3>Финальный призыв</h3><p class="small" style="margin-top:6px">«Найти в магазине» + «Для детейлеров и магазинов» + кнопка: все пути к покупке в конце.</p></div>
+      <div class="card"><h3>Подбор по задаче</h3><p class="small" style="margin-top:6px">Забрал блок «Руководства по задачам»: руководство — часть ответа «что мне нужно».</p></div>
+      <div class="card" style="background:var(--surface-2)"><h3>Ничего не потеряно</h3><p class="small" style="margin-top:6px">Блог — из подбора, VIP — из своего баннера, «Где купить» и «Для бизнеса» — из финального призыва, «О компании» — из шапки и подвала.</p></div>
+    </div>
+  </section>
+
+  <nav class="pnav" aria-label="Соседние страницы">
+    <a href="map.html"><small>← Назад</small>Карта сайта</a>
+    <a class="next" href="templates.html"><small>Дальше →</small>Шаблоны</a>
+  </nav>
+</main>
+
+<footer class="foot"><div class="wrap">Источник: out/03-before-after.md, раздел (б); out/03-structure.md, «Блоки»; input/site/home.md. Картинки — файлы текущего getnexgen.com, только для внутренней работы. 30.11.2026.</div></footer>
+<script src="report.js"></script>
+</body>
+</html>
