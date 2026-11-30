@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexgen: решения дизайнера</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>К обзору</a>
+    <nav class="tabs" aria-label="Страницы отчёта">
+      <a href="index.html">Обзор</a>
+      <a href="map.html">Карта сайта</a>
+      <a href="home.html">Главная</a>
+      <a href="templates.html">Шаблоны</a>
+      <a href="problems.html">Проблемы</a>
+      <a href="client.html">Что уточним после старта</a>
+      <a href="decisions.html" aria-current="page">Решения<span class="cnt" title="Все решения закрыты">✓</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="phead">
+    <div class="eyebrow">Для дизайнера · решения закрыты 30.11.2026</div>
+    <h1>Что решил дизайнер</h1>
+    <p class="lead"><b>Все 18 пунктов закрыты 30.11.2026.</b> У каждого — выбранный вариант, дата и комментарий, если он был. Дизайнер везде согласился с рекомендацией агента; к пункту про фирменный цвет добавил свою правку.</p>
+    <div class="note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+      <p>Выбор, комментарии и копирование ответов в странице сохранены для следующих решений: когда появится открытый пункт, у него снова будут поля выбора. Сейчас открытых пунктов нет.</p>
+    </div>
+    <nav class="toc" aria-label="На этой странице">
+      <span class="lbl">На странице</span>
+      <a href="#g-brief"><span class="n">1</span>Бриф</a>
+      <a href="#g-map"><span class="n">2</span>Карта и позиция</a>
+      <a href="#g-struct"><span class="n">3</span>Структура</a>
+      <a href="#g-new"><span class="n">4</span>После ревью пилота</a>
+    </nav>
+  </div>
+
+  <div class="filter" data-for="#dlist" role="group" aria-label="Фильтр по разделу" style="margin-top:28px">
+    <span class="lbl">Показать:</span>
+    <button class="fbtn" type="button" data-f="all" aria-pressed="true">Все <span class="c"></span></button>
+    <button class="fbtn s-acc" type="button" data-f="choice" aria-pressed="false"><i class="dot"></i>выбор варианта <span class="c"></span></button>
+    <button class="fbtn s-keep" type="button" data-f="accept" aria-pressed="false"><i class="dot"></i>записанное агентом <span class="c"></span></button>
+    <button class="fbtn s-dec" type="button" data-f="new" aria-pressed="false"><i class="dot"></i>после пилота <span class="c"></span></button>
+    <label class="fbtn" style="margin-left:auto"><input type="checkbox" id="only-open" style="margin:0;accent-color:var(--acc)"> только без решения</label>
+  </div>
+
+  <div id="dlist"></div>
+  <p class="empty-msg is-hidden" id="none-left">Все пункты в этом разделе решены.</p>
+</main>
+
+<div class="dock">
+  <div class="wrap">
+    <div class="prog" aria-live="polite">
+      <div class="t"><span>Решено</span><b><span id="p-done">0</span> из <span id="p-all">18</span></b></div>
+      <div class="bar2"><i id="p-bar"></i></div>
+    </div>
+    <button class="btn sec" type="button" id="btn-reset">Сбросить</button>
+    <button class="btn pri" type="button" id="btn-copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Скопировать мои ответы</button>
+  </div>
+</div>
+
+<div class="wrap" id="fallback" hidden>
+  <p class="small muted" style="margin-top:16px">Не получилось скопировать автоматически — выделите текст ниже и скопируйте вручную.</p>
+  <textarea class="copybox" id="copybox" readonly></textarea>
+</div>
+
+<div class="wrap">
+  <nav class="pnav" aria-label="Соседние страницы">
+    <a href="client.html"><small>← Назад</small>Что уточним после старта</a>
+    <a class="next" href="index.html"><small>В начало →</small>Обзор</a>
+  </nav>
+</div>
+<footer class="foot"><div class="wrap">Источник: out/dialog-fast.md (лист «Решить» и «Записано» и ответы дизайнера от 30.11.2026), out/03-structure.md, out/pilot-review.md (п. 31).</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var GROUPS = [
+    { id: 'brief', title: 'Точка 1 · Бриф', sub: 'кто покупает и что за сайт' },
+    { id: 'map', title: 'Точка 2 · Карта и позиция', sub: 'какие страницы и чем отличаемся' },
+    { id: 'struct', title: 'Точка 3 · Структура', sub: 'главная мысль и состав страниц' },
+    { id: 'new', title: 'После ревью пилота', sub: 'то, что дизайнер просил обсудить' }
+  ];
+  var ITEMS = [
+    { id: '1.1', g: 'brief', kind: 'choice', q: 'Оформление заказа — серьёзный шаг для покупателя?',
+      why: 'Он платит сразу и к тому же боится незаметной подписки. От ответа зависит, сколько условий показывать до кнопки оплаты.',
+      opts: [
+        { k: 'а', t: 'Да', d: 'Перед оплатой показываем доставку, итог и что подписки не будет.', rec: true },
+        { k: 'б', t: 'Нет', d: 'Обычная покупка; условия можно убрать глубже.' } ] },
+    { id: '1.2', g: 'brief', kind: 'choice', q: 'Кого сайт встречает первым?',
+      why: 'Отзывы, блог и главная сейчас говорят с частным покупателем; бизнес — детейлеры, магазины, дилеры.',
+      opts: [
+        { k: 'а', t: 'Частного владельца машины', d: 'Бизнес — через свой раздел и вход внизу главной.', rec: true },
+        { k: 'б', t: 'Обоих на равных', d: 'Развилка «я покупатель / я бизнес» на первом экране.' } ] },
+    { id: '1.3', g: 'brief', kind: 'choice', q: 'Что это за сайт?',
+      why: 'Бренд продаёт на сайте, через магазины [[O\'Reilly|Сеть автомагазинов в США, 6 400+ точек; Nexgen стоит у них на полках.]] и оптом.',
+      opts: [
+        { k: 'а', t: 'Магазин и производитель', d: 'Есть «Где купить» и «Для бизнеса».', rec: true },
+        { k: 'б', t: 'Только магазин', d: 'Без страниц для офлайна и опта.' } ] },
+    { id: '1.4', g: 'brief', kind: 'choice', q: 'Юридические элементы при оплате и формах (США) — так?',
+      why: 'Политика конфиденциальности, согласие на рассылку и SMS у форм, предупреждение о [[cookie|Файлы, которыми сайт запоминает посетителя; для аналитики и рекламы нужно предупреждение.]], условия продажи, юрлицо и адрес в подвале, место под предупреждение [[Prop 65|Закон Калифорнии: предупреждение о веществах из особого списка — на товаре и при покупке.]] в карточке и на оплате; возрастной маркировки нет. Агент не юрист — нужна проверка юристом.',
+      opts: [
+        { k: 'а', t: 'Так', rec: true },
+        { k: 'б', t: 'Поправить', d: 'Что именно — в комментарии.' } ] },
+    { id: '1.5', g: 'brief', kind: 'choice', q: 'С какой самой узкой ширины экрана сайт должен работать без сдвигов?',
+      why: 'Данных о посетителях нет; 360 px — самый узкий из распространённых телефонов.',
+      opts: [
+        { k: 'а', t: '360 px', rec: true },
+        { k: 'б', t: 'Другая ширина', d: 'Укажите в комментарии.' } ] },
+    { id: '1.6', g: 'brief', kind: 'accept', q: 'Записано агентом по брифу',
+      list: [
+        'Главное действие сайта — покупка: в корзину → оформить заказ.',
+        'Покупатели: частные владельцы машин (решают и платят сами) и бизнес — детейлеры, магазины, дилеры.',
+        'Товаров много; выбирают по задаче, стойкости и объёму бутылки.',
+        'Рынок — США и Канада, сайт на английском.',
+        'Бренд знают и сравнивают с другими.',
+        'Айдентика есть: сохраняем логотип и фирменный цвет — цвет чуть насыщеннее для сайта (см. комментарий дизайнера).',
+        'Доказательства собраны: отзывы, независимый тест, партнёры — 16 штук.',
+        'По умолчанию: промо на первом экране, формы, аналитика, поиск; сложных секций и 3D нет.',
+        'Обещание — слоган «Detail Like a Pro. Simply Spray, Buff & Go.» до ответа клиента.' ] },
+
+    { id: '2.1', g: 'map', kind: 'choice', q: 'Карта: 15 шаблонов вместо 213 адресов, рекламные страницы и дубли убрать или слить?',
+      why: 'Полный список — на странице «Карта сайта».', link: 'map.html#all',
+      opts: [
+        { k: 'а', t: 'Так', rec: true },
+        { k: 'б', t: 'Поправить', d: 'Какие адреса — в комментарии.' } ] },
+    { id: '2.2', g: 'map', kind: 'choice', q: 'Как показывать распродажу?',
+      why: 'Сейчас страница Black Friday есть, но на неё не ведёт ни одна ссылка.',
+      opts: [
+        { k: 'а', t: 'Режим каталога «Sale»', d: 'Условия акции наверху + полоса объявлений + строка на первом экране; отдельной страницы нет.', rec: true },
+        { k: 'б', t: 'Отдельная страница акции', d: 'Свой шаблон под каждую распродажу.' } ] },
+    { id: '2.3', g: 'map', kind: 'choice', q: 'Что делать с VIP?',
+      why: 'Все жалобы на [[BBB|Better Business Bureau — американский сайт жалоб и рейтингов компаний.]] — о списаниях за VIP, про которые люди не знали.',
+      opts: [
+        { k: 'а', t: 'Оставить честной страницей', d: 'Цена, дата списания, отмена онлайн; вступление только галочкой.', rec: true },
+        { k: 'б', t: 'Убрать VIP с сайта', d: 'До решения клиента.' } ] },
+    { id: '2.4', g: 'map', kind: 'choice', q: 'Чем сайт отличается от конкурентов?',
+      why: 'Подбора по задаче нет ни у одного из трёх конкурентов, и содержание у бренда уже есть. Концентрацию числом тоже никто не называет, но без протокола испытаний это непроверенное заявление.',
+      opts: [
+        { k: 'а', t: 'Подбор по задаче', rec: true },
+        { k: 'б', t: 'Концентрация керамики числом — 13%' },
+        { k: 'в', t: 'Оба' } ] },
+    { id: '2.5', g: 'map', kind: 'accept', q: 'Записано агентом по карте и позиции',
+      list: [
+        'Тройка конкурентов: Chemical Guys, Adam\'s Polishes, Griot\'s Garage (агент выбрал сам, без отбора из пяти).',
+        '12 сомнений покупателя и место на сайте, где закрывается каждое.',
+        'Покупают из желания — ради вида машины; проблему осознают.',
+        'Догадки о [[«дырах»|То, чего нет ни у одного из конкурентов, — место, где сайт может выиграть.]] у конкурентов и о том, с чем ещё сравнивают: студия детейлинга, автомойка, Amazon.',
+        'Рекомендация по позиции — подбор по задаче.' ] },
+
+    { id: '3.1', g: 'struct', kind: 'choice', q: 'Главная мысль сайта',
+      why: 'Её несут первый экран и блоки «Почему Nexgen» и «Доверие». Тексты сайта — по-английски.',
+      opts: [
+        { k: 'а', t: '«Pro-level shine at home in minutes — spray, buff, go»', d: 'Блеск как после детейлинга — дома и за минуты.', rec: true },
+        { k: 'б', t: '«The formulas dealerships trusted, now in your garage»', d: 'Формулы, которым доверяли дилеры, — у вас в гараже.' },
+        { k: 'в', t: '«Know exactly what you get: concentration, coverage, one honest guarantee»', d: 'Знаете, что получаете: концентрация, расход, одна честная гарантия.' } ] },
+    { id: '3.2', g: 'struct', kind: 'closed', q: 'Состав и порядок главной',
+      done: '«Да все ок» — 30.11, к предложению слить похожие блоки. Было 13, стало 7: первый экран, подбор по задаче, хиты, «Почему Nexgen», «Доверие», «Без сюрпризов», финальный призыв.', link: 'home.html' },
+    { id: '3.3', g: 'struct', kind: 'choice', q: 'Подбор по задаче — в каком виде?',
+      why: 'Товаров много, признаков выбора три (задача, поверхность, объём) — [[квиз|Несколько вопросов подряд, по ответам — готовая подборка товаров.]] оправдан, но дороже.',
+      opts: [
+        { k: 'а', t: 'Карточки задач', d: 'Выбрал задачу — видишь товары и порядок. На первый запуск.', rec: true },
+        { k: 'б', t: 'Квиз', d: 'Несколько вопросов — точная подборка.' } ] },
+    { id: '3.4', g: 'struct', kind: 'choice', q: 'Вход для детейлеров и магазинов на главной',
+      why: 'В новой схеме из 9 блоков он уже стоит внутри финального призыва — это вариант «да, внизу». Отдельного ответа на этот пункт пока нет.',
+      opts: [
+        { k: 'а', t: 'Да, внизу главной', d: 'Внутри финального призыва, не голой ссылкой.', rec: true },
+        { k: 'б', t: 'Только в подвале' } ] },
+    { id: '3.5', g: 'struct', kind: 'choice', q: '«О компании» пока тонкая страница — что с ней?',
+      why: 'Без людей и фото производства на ней два содержательных блока.',
+      opts: [
+        { k: 'а', t: 'Оставить и запросить материалы у клиента', d: 'Люди, производство, согласие их показывать.', rec: true },
+        { k: 'б', t: 'Слить с главной' } ] },
+    { id: '3.6', g: 'struct', kind: 'accept', q: 'Записано агентом по структуре',
+      list: [
+        'Каркас: шапка, подвал, одна главная кнопка «Shop now».',
+        'Блоки всех шаблонов — на странице «Шаблоны».',
+        'Другие действия: вопрос в поддержку из каталога, заявка на опт, вступление в VIP, загрузка чека.',
+        'Липкой кнопки и призыва в середине страницы нет.',
+        'Убраны стандартные блоки: связь на главной (поддержка в шапке и подвале), отдельный блок способов доставки, команда на «О компании».' ] },
+
+    { id: 'hits', label: 'ревью пилота, п. 31', g: 'new', kind: 'choice', q: 'Карточка хита — упростить?',
+      why: 'Вы предлагали обсудить, не принимать сразу. В новой структуре записано как гипотеза.',
+      opts: [
+        { k: 'а', t: 'Упростить', d: 'Фото, название, цена, оценка; вся карточка ведёт на товар; быстрая «+ в корзину» [[ходового объёма|Размер бутылки, который покупают чаще всего и который есть в наличии.]] («+ 8 oz»).', rec: true },
+        { k: 'б', t: 'Полная карточка', d: 'Выбор объёма и кнопка «Add to cart» на самой карточке.' },
+        { k: 'в', t: 'Только переход на товар', d: 'Без кнопки в корзину на главной.' } ] }
+  ];
+  var DECIDED_ON = '30.11.2026';
+  /* Решённые пункты: v — ключ выбранного варианта, c — комментарий дизайнера, n — что это значит в макете.
+     Пункт без записи здесь работает как раньше: поля выбора, комментарий, сохранение, копирование. */
+  var ANSWERS = {
+    '1.1': { v: 'а' }, '1.2': { v: 'а' }, '1.3': { v: 'а' }, '1.4': { v: 'а' }, '1.5': { v: 'а' },
+    '1.6': { v: 'принимаю', c: 'фирменный цвет сделаем чуть насыщенней для сайта',
+      n: 'В макете: акцентный цвет сайта — новый синий #0B4FD0 вместо нынешнего голубого #00A7E1; есть переключатель «их цвет / новый».' },
+    '2.1': { v: 'а' }, '2.2': { v: 'а' }, '2.3': { v: 'а' }, '2.4': { v: 'а' }, '2.5': { v: 'принимаю' },
+    '3.1': { v: 'а' }, '3.3': { v: 'а' }, '3.4': { v: 'а' }, '3.5': { v: 'а' }, '3.6': { v: 'принимаю' },
+    'hits': { v: 'а' }
+  };
+  var ACCEPT = [
+    { k: 'принимаю', t: 'Принимаю', rec: true },
+    { k: 'кроме', t: 'Принимаю, кроме…', d: 'Какие пункты — в комментарии.' }
+  ];
+  var KEY = 'nexgen-report-decisions-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function rich(node, text) {
+    var re = /\[\[(.+?)\|(.+?)\]\]/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) node.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var t = el('span', 'term', m[1]); t.setAttribute('data-t', m[1]); t.setAttribute('data-tip', m[2]); t.tabIndex = 0;
+      node.appendChild(t); last = re.lastIndex;
+    }
+    if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
+    return node;
+  }
+  function plain(text) { return String(text).replace(/\[\[(.+?)\|.+?\]\]/g, '$1'); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function domId(id) { return 'd-' + String(id).replace(/\./g, '-'); }
+
+  var root = document.getElementById('dlist');
+  GROUPS.forEach(function (g) {
+    var sec = el('section', 'dgroup'); sec.id = 'g-' + g.id; sec.setAttribute('data-fgroup', '');
+    var h = el('h2'); h.appendChild(document.createTextNode(g.title + ' ')); h.appendChild(el('small', null, g.sub));
+    sec.appendChild(h);
+    ITEMS.filter(function (it) { return it.g === g.id; }).forEach(function (it) {
+      var card = el('article', 'dq' + (it.kind === 'closed' ? ' closed' : '')); card.id = domId(it.id);
+      var s = it.kind === 'closed' ? 'closed' : (it.kind === 'accept' ? 'accept' : 'choice');
+      if (it.g === 'new') s += ' new';
+      if (it.kind !== 'closed') card.setAttribute('data-s', s);
+      var dh = el('div', 'dh');
+      dh.appendChild(el('span', 'pn', it.label || ('п. ' + it.id)));
+      var ans = ANSWERS[it.id];
+      if (ans) card.classList.add('done');
+      var kindTag = el('span', 'tag ' + (ans ? 's-new' : it.kind === 'accept' ? 's-keep' : it.kind === 'closed' ? 's-new' : it.g === 'new' ? 's-dec' : 's-acc'),
+        ans ? 'решено' : it.kind === 'accept' ? 'подтвердить' : it.kind === 'closed' ? 'решено' : it.g === 'new' ? 'обсудить' : 'выбрать');
+      dh.appendChild(kindTag);
+      if (it.kind !== 'closed') dh.appendChild(el('span', 'state', ans ? 'решено ' + DECIDED_ON : 'нет ответа'));
+      card.appendChild(dh);
+      card.appendChild(el('h3', null, it.q));
+      if (it.why) {
+        var w = rich(el('p', 'why'), it.why + ' ');
+        if (it.link) { var a = el('a', null, 'Посмотреть'); a.href = it.link; w.appendChild(a); }
+        card.appendChild(w);
+      }
+      if (it.kind === 'closed') {
+        var d = el('div', 'decided');
+        d.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+        var p = el('p', null, it.done + ' ');
+        var a2 = el('a', null, 'Схема главной'); a2.href = it.link; p.appendChild(a2);
+        d.appendChild(p); card.appendChild(d);
+        sec.appendChild(card); return;
+      }
+      if (it.kind === 'accept') {
+        var det = el('details', 'more');
+        det.appendChild(el('summary', null, 'Что записано · ' + it.list.length + ' пунктов'));
+        var ul = el('ul', 'recorded bul in');
+        it.list.forEach(function (x) { ul.appendChild(rich(el('li'), x)); });
+        det.appendChild(ul); card.appendChild(det);
+      }
+      if (ans) {
+        var list0 = it.kind === 'accept' ? ACCEPT : it.opts;
+        var o0 = list0.filter(function (x) { return x.k === ans.v; })[0];
+        var dd = el('div', 'decided');
+        dd.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+        var dp = el('p');
+        dp.appendChild(el('b', null, (it.kind === 'accept' ? '' : o0.k + ') ') + o0.t));
+        dp.appendChild(document.createTextNode(' · ' + DECIDED_ON));
+        if (o0.rec) dp.appendChild(document.createTextNode(' · выбрана рекомендация агента'));
+        if (ans.c) { dp.appendChild(document.createElement('br')); dp.appendChild(document.createTextNode('Комментарий дизайнера: «' + ans.c + '»')); }
+        if (ans.n) { dp.appendChild(document.createElement('br')); dp.appendChild(document.createTextNode(ans.n)); }
+        dd.appendChild(dp); card.appendChild(dd);
+        sec.appendChild(card); return;
+      }
+      var opts = el('div', 'opts'); opts.setAttribute('role', 'radiogroup'); opts.setAttribute('aria-label', it.q);
+      (it.kind === 'accept' ? ACCEPT : it.opts).forEach(function (o) {
+        var lab = el('label', 'opt');
+        var inp = el('input'); inp.type = 'radio'; inp.name = 'q-' + it.id; inp.value = o.k;
+        if (state[it.id] && state[it.id].v === o.k) inp.checked = true;
+        inp.addEventListener('change', function () {
+          state[it.id] = state[it.id] || {}; state[it.id].v = o.k; save(); refresh();
+        });
+        lab.appendChild(inp); lab.appendChild(el('span', 'rb'));
+        var ot = el('span', 'ot');
+        var b = el('b', null, (it.kind === 'accept' ? '' : o.k + ') ') + o.t); ot.appendChild(b);
+        if (o.rec) ot.appendChild(el('span', 'rec', 'рекомендую'));
+        if (o.d) ot.appendChild(rich(el('span', 'od'), o.d));
+        lab.appendChild(ot); opts.appendChild(lab);
+      });
+      card.appendChild(opts);
+      var cm = el('div', 'cmt');
+      var tid = 'c-' + domId(it.id);
+      var l = el('label', null, 'Комментарий'); l.setAttribute('for', tid);
+      var ta = el('textarea'); ta.id = tid; ta.rows = 2; ta.placeholder = 'Почему так, что поправить, вопрос агенту…';
+      ta.value = (state[it.id] && state[it.id].c) || '';
+      var tmr;
+      ta.addEventListener('input', function () {
+        clearTimeout(tmr);
+        tmr = setTimeout(function () { state[it.id] = state[it.id] || {}; state[it.id].c = ta.value; save(); refresh(); }, 250);
+      });
+      cm.appendChild(l); cm.appendChild(ta); card.appendChild(cm);
+      sec.appendChild(card);
+    });
+    root.appendChild(sec);
+  });
+
+  var answerable = ITEMS.filter(function (it) { return it.kind !== 'closed'; });
+  var closedCount = ITEMS.length - answerable.length;
+  document.getElementById('p-all').textContent = ITEMS.length;
+  var onlyOpen = document.getElementById('only-open');
+
+  function refresh() {
+    var done = 0;
+    answerable.forEach(function (it) {
+      var card = document.getElementById(domId(it.id));
+      var has = !!ANSWERS[it.id] || !!(state[it.id] && state[it.id].v);
+      if (has) done++;
+      card.classList.toggle('done', has);
+      var st = card.querySelector('.state');
+      if (st && !ANSWERS[it.id]) st.textContent = has ? 'отвечено' : 'нет ответа';
+      card.style.display = (onlyOpen.checked && has) ? 'none' : '';
+    });
+    var pressed = document.querySelector('.filter .fbtn[aria-pressed="true"]');
+    var fAll = !pressed || pressed.getAttribute('data-f') === 'all';
+    root.querySelectorAll('.dq.closed').forEach(function (c) { c.style.display = fAll && !onlyOpen.checked ? '' : 'none'; });
+    document.getElementById('p-done').textContent = done + closedCount;
+    document.getElementById('p-bar').style.width = (100 * (done + closedCount) / ITEMS.length) + '%';
+    var anyVisible = Array.prototype.some.call(root.querySelectorAll('.dq[data-s]'), function (c) {
+      return c.style.display !== 'none' && !c.classList.contains('is-hidden');
+    });
+    document.getElementById('none-left').classList.toggle('is-hidden', anyVisible);
+  }
+  onlyOpen.addEventListener('change', refresh);
+  document.addEventListener('report:filtered', refresh);
+
+  function buildText() {
+    var d = new Date();
+    var lines = ['Решения дизайнера — Nexgen, отчёт «было → стало»', 'Ответы от ' + d.toLocaleDateString('ru-RU') + '; решено ' + DECIDED_ON + '; рекомендация агента помечена [рек.]', ''];
+    var missing = [];
+    GROUPS.forEach(function (g) {
+      lines.push('— ' + g.title + ' —');
+      ITEMS.filter(function (it) { return it.g === g.id; }).forEach(function (it) {
+        var name = it.label ? ('п. ' + it.label) : ('п. ' + it.id);
+        if (it.kind === 'closed') { lines.push(name + ' ' + it.q + ': решено ранее — ' + it.done); return; }
+        var s = state[it.id] || {};
+        if (ANSWERS[it.id]) s = ANSWERS[it.id];
+        var list = it.kind === 'accept' ? ACCEPT : it.opts;
+        var o = list.filter(function (x) { return x.k === s.v; })[0];
+        var ans = o ? ((it.kind === 'accept' ? '' : o.k + ') ') + o.t + (o.rec ? ' [рек.]' : '')) : 'нет ответа';
+        if (!o) missing.push(name);
+        if (ANSWERS[it.id] && o) ans += ' — решено ' + DECIDED_ON;
+        lines.push(name + ' ' + it.q + ' → ' + plain(ans));
+        if (s.c && s.c.trim()) lines.push('   Комментарий: ' + s.c.trim().replace(/\s*\n\s*/g, ' / '));
+      });
+      lines.push('');
+    });
+    lines.push(missing.length ? 'Без ответа: ' + missing.join(', ') : 'Отвечено всё.');
+    return lines.join('\n');
+  }
+  var toast = document.getElementById('toast'), tt;
+  function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 2600); }
+  function fallback(text) {
+    var box = document.getElementById('copybox'), wrap = document.getElementById('fallback');
+    box.value = text; wrap.hidden = false;
+    var ok = false;
+    try { box.select(); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) { wrap.hidden = true; say('Ответы скопированы — можно вставить в чат'); return; }
+    box.focus(); box.select();
+    say('Текст ответов — ниже, скопируйте вручную');
+  }
+  document.getElementById('btn-copy').addEventListener('click', function () {
+    var text = buildText();
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { say('Ответы скопированы — можно вставить в чат'); }, function () { fallback(text); });
+      } else { fallback(text); }
+    } catch (e) { fallback(text); }
+  });
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    if (!window.confirm('Стереть все ответы и комментарии в этом браузере?')) return;
+    state = {}; save();
+    root.querySelectorAll('input[type=radio]').forEach(function (i) { i.checked = false; });
+    root.querySelectorAll('textarea').forEach(function (t) { t.value = ''; });
+    refresh(); say('Ответы стёрты');
+  });
+  refresh();
+})();
+</script>
+<script src="report.js"></script>
+</body>
+</html>

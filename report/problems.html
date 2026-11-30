@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexgen: проблемы старого сайта → решение</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>К обзору</a>
+    <nav class="tabs" aria-label="Страницы отчёта">
+      <a href="index.html">Обзор</a>
+      <a href="map.html">Карта сайта</a>
+      <a href="home.html">Главная</a>
+      <a href="templates.html">Шаблоны</a>
+      <a href="problems.html" aria-current="page">Проблемы</a>
+      <a href="client.html">Что уточним после старта</a>
+      <a href="decisions.html">Решения<span class="cnt" title="Все решения закрыты">✓</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="phead">
+    <div class="eyebrow">Подробно · проблемы</div>
+    <h1>Проблемы старого сайта → как их решает новый</h1>
+    <p class="lead">Только проверяемые факты: у каждой проблемы указано, где её видно (в раскрывающемся блоке). Снимок сайта — 29.11.2026, седьмой день распродажи Black Friday. Все факты взяты с их сайта; где он противоречит сам себе, это показано ниже, а в макете выбрана версия, верная в обоих случаях.</p>
+    <nav class="toc" aria-label="На этой странице">
+      <span class="lbl">На странице</span>
+      <a href="#price"><span class="n">1</span>Цены и распродажа</a>
+      <a href="#contra"><span class="n">2</span>Сайт спорит сам с собой</a>
+      <a href="#dup"><span class="n">3</span>Дубли и битые ссылки</a>
+      <a href="#nav"><span class="n">4</span>Порядок и навигация</a>
+      <a href="#ask"><span class="n">5</span>На что сайт не отвечает</a>
+    </nav>
+  </div>
+
+  <div class="filter" data-for="#plist" role="group" aria-label="Фильтр по теме" style="margin-top:28px">
+    <span class="lbl">Тема:</span>
+    <button class="fbtn" type="button" data-f="all" aria-pressed="true">Все <span class="c"></span></button>
+    <button class="fbtn s-del" type="button" data-f="money" aria-pressed="false"><i class="dot"></i>деньги покупателя <span class="c"></span></button>
+    <button class="fbtn s-mrg" type="button" data-f="trust" aria-pressed="false"><i class="dot"></i>доверие к бренду <span class="c"></span></button>
+    <button class="fbtn s-keep" type="button" data-f="order" aria-pressed="false"><i class="dot"></i>порядок на сайте <span class="c"></span></button>
+    <button class="fbtn s-dec" type="button" data-f="client" aria-pressed="false"><i class="dot"></i>уточним после старта <span class="c"></span></button>
+  </div>
+
+  <div id="plist">
+    <section class="sec" id="price" data-fgroup style="padding-top:12px">
+      <div class="shead"><h2><span class="n">1</span>Цены и распродажа</h2></div>
+      <div class="grid g2">
+        <article class="card" data-s="money">
+          <h3>Цена «от» — распроданного объёма</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span><span class="term" data-t="Starting at" data-tip="«От» — самая низкая цена среди объёмов товара.">«Starting at»</span> берёт цену объёма, которого нет: Glass Cleaner — $20.95 в меню, а доступно от $31.95. Interior Cleaner — $14.95 на главной и $19.95 в меню.</span></div><div class="row"><span class="k now">стало</span><span>Везде цена доступного объёма из одного источника.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Главная, мега-меню, /collections/all · пункты 1.1–1.3 списка проблем.</p></div></details>
+        </article>
+        <article class="card" data-s="money">
+          <h3>Скидку видно только в корзине</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Скидка Black Friday 25–40% не видна в ценах: Ceramic Spray — «$34.95» без зачёркнутой цены.</span></div><div class="row"><span class="k now">стало</span><span>Цена распродажи зачёркнутой — в карточке и каталоге; режим «Sale».</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Карточка Ceramic Spray, все разделы каталога · пункт 1.5.</p></div></details>
+        </article>
+        <article class="card" data-s="money order">
+          <h3>Распродажа без единой ссылки</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Акция идёт седьмой день из девяти, но на главной, в шапке, полосе и карточках нет ни одной ссылки на страницу Black Friday.</span></div><div class="row"><span class="k now">стало</span><span>Акция видна в полосе объявлений, строкой на первом экране и в каталоге «Sale».</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Главная · пункт 8.</p></div></details>
+        </article>
+        <article class="card" data-s="money">
+          <h3>Продвигается распроданное</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Распроданный Ceramic Clay Bar Detail Kit: «Order now» на главной, пункты меню, 7 кнопок «Buy Now» на рекламной странице.</span></div><div class="row"><span class="k now">стало</span><span>В хитах и подборе — только то, что можно купить; рекламные страницы убраны.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Главная, меню, /pages/nexgen-clay-bar-detail-kit-offer · пункты 2.1–2.2.</p></div></details>
+        </article>
+        <article class="card" data-s="money client">
+          <h3>Подарок обещан, но не работает</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Подарок Black Friday обещан на странице акции, а скрипт подарка стоит в тестовом режиме.</span></div><div class="row"><span class="k now">стало</span><span>Это не структура — проверить перед каждой акцией (в списке клиенту).</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>/pages/black-friday · пункт 2.4.</p></div></details>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="contra" data-fgroup>
+      <div class="shead"><h2><span class="n">2</span>Сайт спорит сам с собой</h2></div>
+      <p class="sub">18 тем, где на разных страницах — разные версии. Принцип нового сайта: одно утверждение — одна версия.</p>
+      <div class="grid g2">
+        <article class="card" data-s="trust client">
+          <h3>Пять разных чисел отзывов</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>«thousands», «10,000+», «7,000+», «2,000+»; виджет — 2 216 отзывов, 4.52. В заголовке карточки «Rated 5 Stars» при 4.67.</span></div><div class="row"><span class="k now">стало</span><span>Одно число из виджета, с отрицательными отзывами; какие числа настоящие — уточним после старта. Правила <span class="term" data-t="FTC" data-tip="Федеральная торговая комиссия США. Следит, чтобы реклама и отзывы были подтверждены.">FTC</span> об отзывах.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Главная, /pages/black-friday, рекламные страницы, карточка · пункты 5.1–5.2.</p></div></details>
+        </article>
+        <article class="card" data-s="trust client">
+          <h3>Концентрация керамики</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>13% <span class="term" data-t="SiO2" data-tip="Диоксид кремния — «керамика» в составе спрея.">SiO2</span> и «10x More Ceramic», а рядом «Others — 2% or less»; на одной странице одновременно 13% и 6%.</span></div><div class="row"><span class="k now">стало</span><span>Одно число — 13% — и только с протоколом испытаний; «10x» и «Others» не используются.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Карточка Ceramic Spray, /pages/ceramic-detailer · пункт 5.3.</p></div></details>
+        </article>
+        <article class="card" data-s="trust">
+          <h3>Сколько хватает и сколько держится</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Пять ответов про расход («5-6 applications», «4-5 mid-sized cars»…) и столько же про стойкость («6 weeks to a full year», «up to 6 months»…).</span></div><div class="row"><span class="k now">стало</span><span>Один расход и честный диапазон стойкости по условиям: от месяца до девяти, в зависимости от погоды и мойки.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Карточка, справка, блог · пункты 5.4–5.5.</p></div></details>
+        </article>
+        <article class="card" data-s="trust client">
+          <h3>Сколько лет бренду</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>«Over 20 years» и «over a decade» на одной главной; на странице O'Reilly — «started as a direct-to-consumer brand»; юрлицо зарегистрировано в 2020.</span></div><div class="row"><span class="k now">стало</span><span>Одна точная формулировка истории после подтверждения клиента.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Главная, /pages/oreilly-receipt · пункт 5.6.</p></div></details>
+        </article>
+        <article class="card" data-s="money client">
+          <h3>Гарантия против политики</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Главная: «100% money-back guarantee, no questions asked». Политика: «partial refund or a denial of claim», обратная доставка за счёт покупателя.</span></div><div class="row"><span class="k now">стало</span><span>Одна гарантия теми же словами на главной, в карточке и в политике; слова уточним после старта.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Главная ↔ /pages/return-policy · пункт 5.7.</p></div></details>
+        </article>
+        <article class="card" data-s="money client">
+          <h3>Доставка: две версии и обещание без записи</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>«USPS 3-8 Day» в одной политике, «UPS 4-5 Day» в другой. Порог $75 есть в полосе, но нет ни в одной политике.</span></div><div class="row"><span class="k now">стало</span><span>Одна страница «Доставка и возврат»; в корзине — сколько осталось до бесплатной доставки.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>/pages/shipping-policy ↔ /policies/shipping-policy · пункты 5.8–5.9.</p></div></details>
+        </article>
+        <article class="card" data-s="order">
+          <h3>Сроки поддержки, отмены и проверки чека</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Ответ поддержки «24-72 hours» и «4 - 8 hours»; три разных правила отмены заказа; два срока проверки чека на одной странице.</span></div><div class="row"><span class="k now">стало</span><span>Одна версия в «Поддержке», «Спасибо» и «Где купить».</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Политики, /pages/oreilly-receipt · пункты 5.10–5.12.</p></div></details>
+        </article>
+        <article class="card" data-s="trust">
+          <h3>Адрес, часы и название компании</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Офис во Флориде, почтовый адрес в Неваде, часы «9-5 PST»; три названия компании.</span></div><div class="row"><span class="k now">стало</span><span>Один подвал с юрлицом и адресом, один часовой пояс.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Контакты, политики, подвал · пункты 5.13–5.14.</p></div></details>
+        </article>
+        <article class="card" data-s="money client">
+          <h3>VIP: месяц или год</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>На странице «$12.57/month», в условиях — автопродление на год и программы, которых на сайте нет. Все 8 отзывов на <span class="term" data-t="BBB" data-tip="Better Business Bureau — американский сайт жалоб и рейтингов компаний.">BBB</span> — о списаниях.</span></div><div class="row"><span class="k now">стало</span><span>Честная страница VIP, строка в блоке «Без сюрпризов» и пустая галочка в корзине; условия переписать.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>/pages/vip-login, условия VIP · пункт 5.16.</p></div></details>
+        </article>
+        <article class="card" data-s="trust">
+          <h3>Чужой логотип над цитатой</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Над цитатой Jim Thomas — логотип Motorhead Garage, а подписан он как Onsite Shine.</span></div><div class="row"><span class="k now">стало</span><span>Цитата с правильной подписью и раскрытием связи с брендом.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Главная · пункт 5.17.</p></div></details>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="dup" data-fgroup>
+      <div class="shead"><h2><span class="n">3</span>Дубли, пустые и битые страницы</h2></div>
+      <div class="grid g2">
+        <article class="card" data-s="order">
+          <h3>Дубли страниц и разделов</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>10 рекламных страниц O'Reilly парами-дублями, копия главной под чужим названием, пустой второй поиск магазинов, две коллекции полировки, «Best Sellers» в трёх составах.</span></div><div class="row"><span class="k now">стало</span><span>213 адресов → 15 шаблонов; дубли убраны или слиты. <a href="map.html#all">Полная таблица</a></span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>/pages/*, /collections/* · пункты 3.1–3.12.</p></div></details>
+        </article>
+        <article class="card" data-s="order">
+          <h3>Частые вопросы — ошибка</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>/pages/faq открывается ошибкой; частые вопросы — только на отдельном сайте, туда ведёт одна ссылка в подвале.</span></div><div class="row"><span class="k now">стало</span><span>«Поддержка» на основном сайте: ответы, инструкции, паспорта безопасности, «где мой заказ».</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>/pages/faq · пункт 4.1.</p></div></details>
+        </article>
+        <article class="card" data-s="trust">
+          <h3>Отзывы-заглушки на живых страницах</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Шаблонные отзывы конструктора — «Magic Box… Aric the Magnificent»; черновая тема на живом сайте, опечатки.</span></div><div class="row"><span class="k now">стало</span><span>Страницы с заглушками убраны; тексты пишутся заново на этапе текстов.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>/pages/ceramic-detailer, -soap, -waterlesswash · пункты 6.1–6.8.</p></div></details>
+        </article>
+        <article class="card" data-s="order">
+          <h3>Кнопки и ссылки в никуда</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Кнопка «FIND A STORE» на рекламных страницах никуда не ведёт; 4 якоря на странице чека указывают на несуществующие разделы.</span></div><div class="row"><span class="k now">стало</span><span>У каждого старого адреса — замена или <span class="term" data-t="404" data-tip="Страница «такой страницы нет».">404</span> с кнопкой на главную.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>/pages/ceramic-spray, /pages/oreilly-receipt · пункты 4.3–4.4.</p></div></details>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="nav" data-fgroup>
+      <div class="shead"><h2><span class="n">4</span>Порядок и навигация</h2></div>
+      <div class="grid g2">
+        <article class="card" data-s="order">
+          <h3>Главный заголовок — не о том</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Единственный главный заголовок главной — «Will you be our next amazing review?»; на странице VIP их девять.</span></div><div class="row"><span class="k now">стало</span><span>Один главный заголовок на страницу; на главной — обещание первого экрана.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Главная, /pages/vip-login · пункт 6.9.</p></div></details>
+        </article>
+        <article class="card" data-s="order money">
+          <h3>Пять призывов, ни одного в корзину</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Пять призывов на главной, два ведут на одну витрину, ни одного — на распродажу; кнопок «в корзину» нет.</span></div><div class="row"><span class="k now">стало</span><span>«+ в корзину» у хитов, один финальный призыв, распродажа в полосе и на первом экране.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Главная · пункт 8.</p></div></details>
+        </article>
+        <article class="card" data-s="order">
+          <h3>Нет логотипа на телефоне</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>В мобильной шапке нет логотипа.</span></div><div class="row"><span class="k now">стало</span><span>Логотип в шапке и на телефоне.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><img loading="lazy" src="img/screen-home-hero-mobile.jpg" alt="Старая главная на телефоне: в шапке нет логотипа" style="max-width:200px;border:1px solid var(--line);border-radius:8px"><p style="margin-top:6px">Пункт 6.10.</p></div></details>
+        </article>
+        <article class="card" data-s="order">
+          <h3>Два подвала, два виджета отзывов</h3>
+          <div class="ba"><div class="row"><span class="k was">было</span><span>Подвалы для компьютера и телефона с разными ссылками; на карточке — два приложения отзывов, одно пустое.</span></div><div class="row"><span class="k now">стало</span><span>Один подвал и один виджет отзывов.</span></div></div>
+          <details class="more"><summary>Где видно</summary><div class="in"><p>Все страницы, /products/* · пункты 7, 6.11.</p></div></details>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="ask" data-fgroup>
+      <div class="shead"><h2><span class="n">5</span>На что сайт не отвечает</h2></div>
+      <p class="sub">Очевидные вопросы покупателя, ответа на которые нет или он спрятан. Справа — где ответ в новой структуре.</p>
+      <div class="grid g3">
+        <div class="card" data-s="trust"><h3 style="font-size:var(--fs-m)">Чем лучше конкурентов?</h3><p class="small muted" style="margin-top:4px">Главная, «Почему Nexgen»: числа, тест, сравнение.</p></div>
+        <div class="card" data-s="order"><h3 style="font-size:var(--fs-m)">Как пользоваться?</h3><p class="small muted" style="margin-top:4px">Карточка, «Как нанести без разводов».</p></div>
+        <div class="card" data-s="order"><h3 style="font-size:var(--fs-m)">Что выбрать?</h3><p class="small muted" style="margin-top:4px">Главная, «Подбор по задаче».</p></div>
+        <div class="card" data-s="trust"><h3 style="font-size:var(--fs-m)">Сколько держится?</h3><p class="small muted" style="margin-top:4px">Карточка, «Сколько это держится».</p></div>
+        <div class="card" data-s="money"><h3 style="font-size:var(--fs-m)">Сколько стоит доставка?</h3><p class="small muted" style="margin-top:4px">Карточка у кнопки и «Доставка и возврат».</p></div>
+        <div class="card" data-s="money"><h3 style="font-size:var(--fs-m)">Есть ли скидка?</h3><p class="small muted" style="margin-top:4px">Режим «Sale», полоса объявлений.</p></div>
+        <div class="card" data-s="order"><h3 style="font-size:var(--fs-m)">Что продаётся в O'Reilly?</h3><p class="small muted" style="margin-top:4px">«Где купить», «На полке и на сайте».</p></div>
+        <div class="card" data-s="trust"><h3 style="font-size:var(--fs-m)">Кто за брендом?</h3><p class="small muted" style="margin-top:4px">Главная, «Доверие», и «О компании».</p></div>
+        <div class="card" data-s="money"><h3 style="font-size:var(--fs-m)">Как вступить в VIP и выйти?</h3><p class="small muted" style="margin-top:4px">VIP, «Цена, списание, отмена».</p></div>
+        <div class="card" data-s="order"><h3 style="font-size:var(--fs-m)">Условия опта?</h3><p class="small muted" style="margin-top:4px">«Для бизнеса», «Что получает партнёр».</p></div>
+        <div class="card" data-s="order"><h3 style="font-size:var(--fs-m)">Где частые вопросы и где мой заказ?</h3><p class="small muted" style="margin-top:4px">«Поддержка» и «Спасибо».</p></div>
+      </div>
+    </section>
+    <p class="empty-msg is-hidden">По этой теме проблем нет.</p>
+  </div>
+
+  <nav class="pnav" aria-label="Соседние страницы">
+    <a href="templates.html"><small>← Назад</small>Шаблоны</a>
+    <a class="next" href="client.html"><small>Дальше →</small>Что уточним после старта</a>
+  </nav>
+</main>
+
+<footer class="foot"><div class="wrap">Источник: input/site/issues.md (номера пунктов — оттуда); out/03-before-after.md, раздел (г). 30.11.2026.</div></footer>
+<script src="report.js"></script>
+</body>
+</html>

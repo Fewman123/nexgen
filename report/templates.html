@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexgen: шаблоны — было → стало</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>К обзору</a>
+    <nav class="tabs" aria-label="Страницы отчёта">
+      <a href="index.html">Обзор</a>
+      <a href="map.html">Карта сайта</a>
+      <a href="home.html">Главная</a>
+      <a href="templates.html" aria-current="page">Шаблоны</a>
+      <a href="problems.html">Проблемы</a>
+      <a href="client.html">Что уточним после старта</a>
+      <a href="decisions.html">Решения<span class="cnt" title="Все решения закрыты">✓</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="phead">
+    <div class="eyebrow">Подробно · шаблоны</div>
+    <h1>Что меняется на остальных страницах</h1>
+    <p class="lead">Рисуется пока только главная, остальные ссылки на макете — заглушки. Но схема описана для каждого <span class="term" data-t="Шаблон" data-tip="Одна схема страницы, по которой собираются все похожие страницы.">шаблона</span>: что было, что стало и из каких блоков страница состоит сверху вниз.</p>
+    <nav class="toc" aria-label="На этой странице">
+      <span class="lbl">На странице</span>
+      <a href="#buy"><span class="n">1</span>Покупка</a>
+      <a href="#trust"><span class="n">2</span>Бренд и условия</a>
+      <a href="#content"><span class="n">3</span>Блог и поддержка</a>
+      <a href="#service"><span class="n">4</span>Служебные</a>
+    </nav>
+  </div>
+
+  <div class="filter" data-for="#tpl-list" role="group" aria-label="Фильтр по метке" style="margin-top:28px">
+    <span class="lbl">Показать:</span>
+    <button class="fbtn" type="button" data-f="all" aria-pressed="true">Все <span class="c"></span></button>
+    <button class="fbtn s-keep" type="button" data-f="keep" aria-pressed="false"><i class="dot"></i>остаётся, переделан <span class="c"></span></button>
+    <button class="fbtn s-mrg" type="button" data-f="mrg" aria-pressed="false"><i class="dot"></i>слит из нескольких <span class="c"></span></button>
+    <button class="fbtn s-acc" type="button" data-f="cli" aria-pressed="false"><i class="dot"></i>уточним после старта <span class="c"></span></button>
+  </div>
+
+  <div id="tpl-list">
+    <section class="sec" id="buy" data-fgroup style="padding-top:12px">
+      <div class="shead"><h2><span class="n">1</span>Покупка</h2></div>
+      <div class="grid g2">
+        <article class="card" data-s="mrg">
+          <div class="ctop"><h3>Каталог</h3><span class="tag s-mrg">слит</span></div>
+          <p class="small">Один шаблон для всех разделов вместо двух разных.</p>
+          <div class="ba">
+            <div class="row"><span class="k was">было</span><span>Ни фильтров, ни сортировки; «Starting at» берёт распроданный объём; заголовок «Ceramics Ceramics»; скидка не видна.</span></div>
+            <div class="row"><span class="k now">стало</span><span>Фильтр по задаче, поверхности и размеру бутылки; цена, которую реально заплатишь; распроданное — в конце с пометкой; короткое руководство по разделу; режим «Sale» с условиями акции.</span></div>
+          </div>
+          <details class="more"><summary>Блоки сверху вниз · 5</summary><div class="in"><ol class="bul"><li>Заголовок раздела — для какой задачи</li><li>Фильтр по задаче</li><li>Список товаров с реальной ценой и кнопкой в корзину</li><li>Как выбрать здесь — короткое руководство</li><li>Не нашли своё — вопрос в поддержку</li></ol></div></details>
+        </article>
+
+        <article class="card" data-s="keep cli">
+          <div class="ctop"><h3>Карточка товара</h3><span class="chips"><span class="tag s-keep">остаётся</span> <span class="tag s-acc">уточним после старта</span></span></div>
+          <p class="small">58 товаров — одна схема, по порядку сомнений покупателя.</p>
+          <div class="ba">
+            <div class="row"><span class="k was">было</span><span>«Rated 5 Stars» в заголовке при оценке 4.67; скидка Black Friday видна только в корзине; инструкция и паспорт безопасности — на отдельном сайте; таблица «Nexgen vs Others» с безымянными «Others».</span></div>
+            <div class="row"><span class="k now">стало</span><span>Наверху — реальная оценка, зачёркнутая цена распродажи, строка о доставке у кнопки. Дальше: цена одного нанесения → как нанести без разводов → сколько держится честным диапазоном → состав → условия → отзывы с плохими → с чем сочетается.</span></div>
+          </div>
+          <details class="more"><summary>Блоки сверху вниз · 9</summary><div class="in"><ol class="bul"><li>Главное о товаре: фото, оценка, цена, кнопка</li><li>Цена одного нанесения</li><li>Как нанести без разводов — с видео</li><li>Сколько это держится</li><li>Состав и поверхности</li><li>Условия рядом с кнопкой</li><li>Отзывы покупателей</li><li>С чем сочетается</li><li>Положить в корзину</li></ol><p>10 вопросов старого FAQ разложены по этим блокам. Число 13% <span class="term" data-t="SiO2" data-tip="Диоксид кремния — «керамика» в составе спрея.">SiO2</span> — только с протоколом испытаний от клиента.</p></div></details>
+        </article>
+
+        <article class="card" data-s="keep cli">
+          <div class="ctop"><h3>Корзина</h3><span class="chips"><span class="tag s-keep">остаётся</span> <span class="tag s-acc">уточним после старта</span></span></div>
+          <p class="small">Сюда переезжают ответы на два самых злых сомнения — про доставку и подписку.</p>
+          <div class="ba">
+            <div class="row"><span class="k was">было</span><span>Бесплатная доставка обещана, но условия не видны — на BBB это называют «bate &amp; switch free shipping scam»; подписки VIP пугают.</span></div>
+            <div class="row"><span class="k now">стало</span><span>Сколько стоит доставка и сколько осталось до бесплатной; VIP — только пустой галочкой с ценой, датой списания и отменой; пустая корзина показывает хиты.</span></div>
+          </div>
+          <details class="more"><summary>Блоки сверху вниз · 5</summary><div class="in"><ol class="bul"><li>Ваша корзина</li><li>До бесплатной доставки</li><li>VIP только галочкой</li><li>Что добавить к заказу</li><li>Оформить заказ</li></ol><p>Галочку так требуют закон <span class="term" data-t="ROSCA" data-tip="Федеральный закон США о подписках: цена и условия — до оплаты, согласие — отдельной галочкой, отмена — простая.">ROSCA</span> и закон Калифорнии.</p></div></details>
+        </article>
+
+        <article class="card" data-s="mrg cli">
+          <div class="ctop"><h3>Доставка и возврат</h3><span class="chips"><span class="tag s-mrg">слит</span> <span class="tag s-acc">уточним после старта</span></span></div>
+          <p class="small">Одна версия вместо четырёх текстов.</p>
+          <div class="ba">
+            <div class="row"><span class="k was">было</span><span>«USPS 3–8 дней» в одном тексте, «UPS 4–5 дней» в другом; порога $75 нет ни в одной политике; три разных правила отмены заказа.</span></div>
+            <div class="row"><span class="k now">стало</span><span>Срок обработки, перевозчик и дни, порог бесплатной доставки, Канада и пошлины, битая посылка, способы оплаты, возврат и гарантия — теми же словами, что на главной.</span></div>
+          </div>
+          <details class="more"><summary>Блоки сверху вниз · 6</summary><div class="in"><ol class="bul"><li>Доставка и возврат — всё одной версией</li><li>Сроки и стоимость</li><li>Если посылка повреждена</li><li>Способы оплаты</li><li>Возврат и гарантия</li><li>Вернуться к покупкам</li></ol></div></details>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="trust" data-fgroup>
+      <div class="shead"><h2><span class="n">2</span>Бренд и условия</h2></div>
+      <div class="grid g2">
+        <article class="card" data-s="keep cli">
+          <div class="ctop"><h3>О компании</h3><span class="chips"><span class="tag s-keep">остаётся</span> <span class="tag s-acc">уточним после старта</span></span></div>
+          <div class="ba">
+            <div class="row"><span class="k was">было</span><span>Пустой блок «Our Mission»; история в разных версиях.</span></div>
+            <div class="row"><span class="k now">стало</span><span>История и партнёры точными формулировками, где и как делают формулы; люди и основатели — только с согласия клиента. Страница пока тонкая — нужны материалы.</span></div>
+          </div>
+          <details class="more"><summary>Блоки сверху вниз · 4</summary><div class="in"><ol class="bul"><li>О компании</li><li>Откуда Nexgen</li><li>Где и как делаем</li><li>Выбрать свою формулу</li></ol></div></details>
+        </article>
+
+        <article class="card" data-s="mrg cli">
+          <div class="ctop"><h3>Для бизнеса</h3><span class="chips"><span class="tag s-mrg">слит</span> <span class="tag s-acc">уточним после старта</span></span></div>
+          <div class="ba">
+            <div class="row"><span class="k was">было</span><span>Только анкета с вопросом об обороте; программа <span class="term" data-t="CARFAX" data-tip="Сервис истории автомобиля; детейлеры-партнёры вносят туда свои работы.">CARFAX</span> — отдельной страницей без пояснения.</span></div>
+            <div class="row"><span class="k now">стало</span><span>Сначала — что получает партнёр и как начать; рабочие материалы: <span class="term" data-t="Паспорт безопасности (SDS)" data-tip="Документ о составе и безопасном обращении с химией.">паспорта безопасности</span>, инструкции, CARFAX; заявка короче.</span></div>
+          </div>
+          <details class="more"><summary>Блоки сверху вниз · 5</summary><div class="in"><ol class="bul"><li>Для бизнеса</li><li>Что получает партнёр</li><li>Как начать</li><li>Материалы для работы</li><li>Заявка на опт</li></ol></div></details>
+        </article>
+
+        <article class="card" data-s="keep cli">
+          <div class="ctop"><h3>VIP</h3><span class="chips"><span class="tag s-keep">остаётся</span> <span class="tag s-acc">уточним после старта</span></span></div>
+          <div class="ba">
+            <div class="row"><span class="k was">было</span><span>На странице «$12.57 в месяц», в условиях — автопродление на год и чужие программы; каждый блок выведен дважды; девять главных заголовков.</span></div>
+            <div class="row"><span class="k now">стало</span><span>Что даёт, кому выгодно, цена, дата первого списания и отмена онлайн — до вступления; осознанное вступление вместо «напишите в поддержку».</span></div>
+          </div>
+          <details class="more"><summary>Блоки сверху вниз · 5</summary><div class="in"><ol class="bul"><li>Членство VIP честно</li><li>Что даёт VIP</li><li>Кому это выгодно</li><li>Цена, списание, отмена</li><li>Вступить в VIP</li></ol><p>Клиент может решить закрыть программу — тогда страница уходит целиком.</p></div></details>
+        </article>
+
+        <article class="card" data-s="mrg cli">
+          <div class="ctop"><h3>Где купить</h3><span class="chips"><span class="tag s-mrg">слит</span> <span class="tag s-acc">уточним после старта</span></span></div>
+          <div class="ba">
+            <div class="row"><span class="k was">было</span><span>Голая карта с 6 467 точками, пустой дубль, 10 рекламных страниц и страница чека с двумя разными сроками проверки.</span></div>
+            <div class="row"><span class="k now">стало</span><span>Поиск по индексу; чем полка <span class="term" data-t="O'Reilly Auto Parts" data-tip="Сеть автомагазинов в США, 6 400+ точек.">O'Reilly</span> отличается от сайта; официальные продавцы — сайт, витрина Amazon, O'Reilly; кредит за чек с одним сроком.</span></div>
+          </div>
+          <details class="more"><summary>Блоки сверху вниз · 5</summary><div class="in"><ol class="bul"><li>Где купить</li><li>Магазин рядом</li><li>На полке и на сайте</li><li>Официальные продавцы</li><li>Кредит за чек</li></ol></div></details>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="content" data-fgroup>
+      <div class="shead"><h2><span class="n">3</span>Блог и поддержка</h2></div>
+      <div class="grid g2">
+        <article class="card" data-s="keep">
+          <div class="ctop"><h3>Блог и статья</h3><span class="tag s-keep">остаётся</span></div>
+          <div class="ba">
+            <div class="row"><span class="k was">было</span><span>86 статей без рубрик на 15 страницах ленты; дубли тем; в статье два главных заголовка с разными названиями.</span></div>
+            <div class="row"><span class="k now">стало</span><span>Рубрики по задачам и «с чего начать»; в статье — товары руководства с кнопкой в корзину, шаги со ссылками на товары, похожие руководства, автор и дата.</span></div>
+          </div>
+          <details class="more"><summary>Блоки сверху вниз · 5 + 5</summary><div class="in"><p><b>Блог:</b> руководства Nexgen → темы → с чего начать → все руководства → купить для задачи.</p><p><b>Статья:</b> заголовок с автором и датой → что понадобится → руководство по шагам → похожие руководства → купить для задачи.</p></div></details>
+        </article>
+
+        <article class="card" data-s="mrg">
+          <div class="ctop"><h3>Поддержка</h3><span class="tag s-mrg">слит</span></div>
+          <div class="ba">
+            <div class="row"><span class="k was">было</span><span>Частые вопросы открываются ошибкой; справка — на отдельном сайте; «9-5 PST» при офисе во Флориде.</span></div>
+            <div class="row"><span class="k now">стало</span><span>Частые вопросы, инструкции и паспорта безопасности на основном сайте; «где мой заказ»; форма с номером заказа; один часовой пояс.</span></div>
+          </div>
+          <details class="more"><summary>Блоки сверху вниз · 7</summary><div class="in"><ol class="bul"><li>Центр поддержки</li><li>Частые вопросы и инструкции</li><li>Способы связи</li><li>Написать в поддержку</li><li>Адрес для возврата</li><li>Купить в магазине</li><li>Вернуться к покупкам</li></ol></div></details>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="service" data-fgroup>
+      <div class="shead"><h2><span class="n">4</span>Служебные</h2></div>
+      <div class="grid g2">
+        <article class="card" data-s="mrg">
+          <div class="ctop"><h3>Документы</h3><span class="tag s-mrg">слит</span></div>
+          <div class="ba">
+            <div class="row"><span class="k was">было</span><span>Дубли на двух адресах с разными текстами; в условиях VIP — чужие программы «NEXGEN GETAWAYS» и «Last Updated 2021».</span></div>
+            <div class="row"><span class="k now">стало</span><span>По одной версии каждого текста с датой редакции; условия VIP переписать.</span></div>
+          </div>
+        </article>
+        <article class="card" data-s="keep">
+          <div class="ctop"><h3>Спасибо и 404</h3><span class="tag s-keep">остаётся</span></div>
+          <div class="ba">
+            <div class="row"><span class="k was">было</span><span>Стандартное подтверждение платформы; старые адреса ведут в никуда.</span></div>
+            <div class="row"><span class="k now">стало</span><span>Что дальше с заказом и до какого момента можно поменять адрес; для старых адресов — <span class="term" data-t="404" data-tip="Страница «такой страницы нет».">404</span> с одной кнопкой на главную.</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <p class="empty-msg is-hidden">Под эту метку шаблонов нет.</p>
+  </div>
+
+  <nav class="pnav" aria-label="Соседние страницы">
+    <a href="home.html"><small>← Назад</small>Главная по блокам</a>
+    <a class="next" href="problems.html"><small>Дальше →</small>Проблемы</a>
+  </nav>
+</main>
+
+<footer class="foot"><div class="wrap">Источник: out/03-before-after.md, раздел (в); out/03-structure.md, «Блоки». 30.11.2026.</div></footer>
+<script src="report.js"></script>
+</body>
+</html>
